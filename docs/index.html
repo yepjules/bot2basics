@@ -360,6 +360,15 @@ aside { position: sticky; top: 16px; min-width: 0; }
   #preview[data-layout=line] .bot2basics { max-height: max(155px, 100svh - 435px); }
 }
 #preview details:focus-within { scroll-margin: 8px; }
+#preview[data-layout=card] .bot2basics:focus-visible { outline-color: var(--cream); }
+#preview summary, #preview[data-layout=line] .bot2basics,
+.enlarged summary, #reader summary { --ring: var(--blue); }
+#preview[data-style=dark] summary, #preview[data-style=dark][data-layout=line] .bot2basics,
+.enlarged[data-style=dark] summary, #reader[data-style=dark] summary { --ring: var(--cyan); }
+/* The enlarged byline can sit on the opposite editor theme. Keep focus inside. */
+.enlarged .b2b-line > summary, #preview .b2b-line > summary { position: relative; }
+.enlarged .b2b-line > summary:focus-visible { outline-offset: 1px; box-shadow: 0 0 0 5px var(--cream); }
+.enlarged[data-style=dark] .b2b-line > summary:focus-visible { box-shadow: 0 0 0 5px #282521; }
 .styles { justify-content: center; gap: 0; width: fit-content; margin: 16px auto; border: var(--key); }
 .styles label { min-height: 38px; padding-inline: 18px; }
 .swatch { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; }
@@ -411,6 +420,7 @@ footer a svg { width: 1.1em; height: 1.1em; }
   .canvas { padding: 29px 24px 32px; }
   #preview .bot2basics { max-height: none; }
   .out-bar {
+    container-type: inline-size;
     position: fixed;
     inset: auto 0 0;
     margin: 0;
@@ -421,8 +431,8 @@ footer a svg { width: 1.1em; height: 1.1em; }
   }
   .out-bar .primary { min-height: 46px; font-size: 1rem; box-shadow: var(--small-shadow); }
   .mobile-preview { display: inline-flex; min-height: 46px; }
-  html { scroll-padding-bottom: 104px; }
-  body:has(#workspace:not([hidden])) { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(var(--bar-height, 80px) + 24px); }
+  body:has(#workspace:not([hidden])) { padding-bottom: calc(var(--bar-height, 80px) + 8px); }
   nav { gap: 0; }
   .intro { margin-block: 24px 18px; }
   .intro p { max-width: none; }
@@ -467,6 +477,10 @@ footer a svg { width: 1.1em; height: 1.1em; }
   #preview-controls .styles label { padding-inline: 6px; }
   .canvas { padding-inline: 18px; }
   .styles label { font-size: .79rem; padding-inline: 6px; }
+}
+@container (max-width: 11rem) {
+  .out-bar .mobile-preview, .out-bar .primary { min-width: 0; flex: 1 1 0; padding-inline: 4px; overflow-wrap: anywhere; }
+  .out-bar .mobile-preview svg, .out-bar .primary svg { display: none; }
 }
 @media (forced-colors: active) {
   button, .button, .segments label, .choices label, .styles label, .layouts label { border: 1px solid ButtonText; }
@@ -544,7 +558,25 @@ input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; t
 .classification legend { margin-bottom: 5px; }
 #label-intro { margin-bottom: 12px; }
 #save-info { margin-bottom: 18px; }
-#offline { margin-top: 3px; }
+#offline { margin-top: 3px; scroll-margin-block-start: min(65vh, 440px); }
+.label-actions { flex-wrap: wrap; gap: 0 18px; }
+#access-guide { margin: 0 0 14px; }
+#access-guide button { min-height: 30px; }
+.advice {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--faint);
+  border-inline-start: 4px solid var(--active);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  font-size: .95rem;
+}
+.advice > * + * { margin-top: 6px; }
+.advice .actions { flex-wrap: wrap; }
+#incomplete-options label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+#publish-incomplete { width: 20px; height: 20px; flex: none; margin: 0; }
+#caption { min-height: 3.8em; }
+#dialog-title:focus { outline: 0; }
 #offline:target { outline: 3px solid var(--ring); outline-offset: 3px; }
 #save-info p + p, #note-hint, #quick-gaps p { margin-top: 6px; }
 #quick-gaps .link { display: flex; text-align: left; overflow-wrap: anywhere; max-width: 100%; }
@@ -764,6 +796,9 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   .segments label { font-size: 1rem; }
   .choices label span { min-height: 2.5em; display: flex; align-items: center; justify-content: center; }
 }
+@media (max-width: 860px) {
+  #notice:not(:empty) { bottom: calc(var(--bar-height, 80px) + 12px); }
+}
 @media(max-width:640px) {
   input:not([type="radio"],[type="range"],[type="checkbox"],[type="file"]), textarea, select { font-size: 1rem; }
   .wide { display: none; }
@@ -779,7 +814,6 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   .heading h2, h2, .classification legend { font-size: 1.27rem; }
   #dialog-body { padding: 18px 16px; }
   .dialog-head { padding: 8px 10px 8px 16px; }
-  #notice:not(:empty) { bottom: 96px; }
   .sample { padding: 12px 8px; }
 }
 
@@ -852,13 +886,16 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
 .weights strong, .part strong { font-size: .88rem; font-variant-numeric: tabular-nums; }
 .invalid { color: var(--danger); }
 .weight-row { margin-block: 4px 12px; }
+.weight-row p { min-width: 0; overflow-wrap: anywhere; }
 .weight-row .weight input[type="number"] { width: 76px; padding: 4px 8px; margin: 0; min-height: 38px; }
 .weight-row .weight input:disabled { opacity: .7; }
 .auto-weight { font-size: .89rem; color: var(--active); }
 .rating { display: grid; grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr); align-items: center; gap: 20px; margin: 8px 0; }
 /* Keep the native picker and its keyboard interaction. The visible selection
    wraps even when the reader increases font size, letter or word spacing. */
-.level-picker { position: relative; min-width: 0; }
+/* WebKit can include the invisible native option text in scrollWidth at
+   large text sizes. The wrapping readout sizes this container and stays visible. */
+.level-picker { position: relative; min-width: 0; overflow: clip; }
 .level-readout {
   display: flex;
   align-items: center;
@@ -874,15 +911,16 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   overflow-wrap: anywhere;
 }
 .level-readout svg { flex: none; }
-.level-picker select { position: absolute; inset: 0; height: 100%; opacity: 0; margin: 0; }
+.level-picker select { position: absolute; inset: 0; width: 100%; max-width: 100%; min-width: 0; height: 100%; overflow: hidden; text-overflow: ellipsis; opacity: 0; margin: 0; }
 .level-picker:has(:focus-visible) { outline: 3px solid var(--ring); outline-offset: 3px; }
 .level-picker:has([aria-invalid=true]) .level-readout { border-color: var(--danger); }
 @media (forced-colors: active) {
   .level-readout { border-color: ButtonText; }
   .level-picker:has(:focus-visible) { outline-color: Highlight; }
 }
-.slider { font-family: var(--mono); display: grid; grid-template-columns: auto auto; justify-content: space-between; font-size: .78rem; font-weight: 610; gap: 0; font-variant-numeric: tabular-nums; }
-.slider input { grid-column: 1/-1; width: 100%; min-width: 0; height: 30px; margin: 0; }
+.slider { font-family: var(--mono); display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); align-items: start; font-size: .78rem; font-weight: 610; gap: 0 8px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.slider span:last-child { text-align: end; }
+.slider input { grid-column: 1/-1; width: 100%; min-width: 0; height: 30px; margin: 0 0 6px; }
 .stage-help { margin-block: 8px; }
 [data-stage-action=undo] { margin: 6px 8px 6px 0; }
 #number-help { padding: 10px 14px; border-left: 4px solid var(--gold); background: var(--faint); }
@@ -906,6 +944,13 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   .part { padding-left: 6px; }
   .part-name { grid-template-columns: minmax(0, 1fr) max(82px,5.2rem); }
   .weights { padding: 12px; }
+}
+@container (max-width: 15rem) {
+  .part-name { grid-template-columns: minmax(0,1fr); }
+  .weight-row, .controls { flex-wrap: wrap; }
+  .weight-row > p { flex-basis: 100%; }
+  .weight-row .weight input[type="number"] { width: 4.4rem; max-width: 65%; }
+  .slider { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
 </style>
@@ -950,23 +995,32 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
               <p id="save-hint" class="subtle">No account or upload. Nothing saves automatically. Use <strong>Save draft</strong> to keep editing.</p>
               <a id="offline" class="button link" download="Bot-to-Basics.html" aria-label="Download editor for offline use" hidden><i data-icon="download"></i>Download editor</a>
               <p id="quick-info" class="subtle" hidden>Quick badge leaves out your detailed answers. A private draft keeps them.</p>
+              <div id="quick-warning" class="advice" hidden></div>
               <div id="quick-gaps" hidden></div>
+            </div>
+            <div class="advice" id="earlier-method" hidden>
+              <strong>This file uses the earlier method.</strong>
+              <p>Human-Created and 0 mean no AI use. The updated method treats access support separately and lets you publish unknown steps without a label.</p>
+              <button class="link" data-do="upgrade" id="upgrade">Use updated method</button>
             </div>
             <div class="heading"><h2>About the work</h2><button class="link" data-do="jump" id="jump" hidden>Stages <i data-icon="down"></i></button></div>
             <div class="work-grid">
               <label for="work">Work title <span class="subtle" aria-hidden="true">Required</span>
-                <input id="work" data-field="work" required placeholder="e.g. A Map of the Night Sky" autocomplete="off" dir="auto">
+                <input id="work" data-field="work" required placeholder="e.g. Night Sky" autocomplete="off" dir="auto">
               </label>
               <div><label for="scope">Scope <span class="subtle">Optional</span></label> <button class="hint" aria-label="What does scope mean?" data-do="scope"><i data-icon="info"></i></button>
-                <input id="scope" data-field="scope" placeholder="e.g. Article text only" autocomplete="off" dir="auto">
+                <input id="scope" data-field="scope" placeholder="e.g. Article text only" autocomplete="off" dir="auto" aria-describedby="scope-hint">
+                <p id="scope-hint" class="subtle">Leave blank for the whole work.</p>
               </div>
             </div>
             <fieldset class="classification" aria-describedby="label-intro">
-              <legend>Who led the work? <span class="subtle">Choose one</span></legend>
+              <legend>Who led the work? <span class="subtle" id="label-rule">Choose one</span></legend>
               <p class="subtle" id="label-intro">Base your choice on who made the main creative decisions in the finished work.</p>
+              <p id="access-guide" class="subtle">You never need to disclose a disability. Tools that only help you read, dictate or communicate your own words count as access. Count any AI writing or editing separately. <button class="link" data-do="access">Access tools and unknown steps</button></p>
               <div class="choices" id="choices"></div>
-              <p class="subtle" id="definition" aria-live="polite"></p>
-              <button class="link" data-do="compare">Compare the five labels</button>
+              <p class="subtle" id="definition"></p>
+              <div class="actions label-actions"><button class="link" data-do="compare">Compare the five labels</button>
+                <button class="link" data-do="show-gaps" id="show-gaps" hidden>Review unknown steps</button></div>
             </fieldset>
             <div class="description">
               <label for="contribution">What did AI do? <span class="subtle">Optional</span></label>
@@ -975,11 +1029,18 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
               <div id="notes" hidden>
                 <label for="note">Public note <span class="subtle">Optional</span></label>
                 <textarea data-field="note" id="note" rows="2" dir="auto" placeholder="Add context about your process or your choice of label." aria-describedby="note-hint"></textarea>
-                <p class="subtle" id="note-hint">Full disclosures include this note, even in card image metadata. Only include details you want to share.</p>
+                <p class="subtle" id="note-hint">Readers can see this note on the full card. It also travels inside the card image file. Only write what you want to share.</p>
                 <button class="link" data-do="remove-note">Remove note</button>
               </div>
             </div>
             <section id="stages" tabindex="-1" hidden aria-label="Production stages"></section>
+            <div id="incomplete-options" class="advice" hidden>
+              <p id="incomplete-hint"></p>
+              <label><input type="checkbox" id="publish-incomplete" aria-describedby="incomplete-hint incomplete-explainer"> Publish as incomplete</label>
+              <p class="subtle" id="incomplete-explainer">Share your answers and the gaps without an overall label. This clears any label you chose. Unanswered steps still need a rating or Unknown.</p>
+              <div class="actions"><button class="link" data-do="review-scope">Review scope</button>
+                <button class="link" data-do="save-incomplete">Save draft</button></div>
+            </div>
             <div id="problems" tabindex="-1" hidden></div>
           </div>
         </div>
@@ -1032,7 +1093,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     <span id="new-tab-note" hidden>Opens in a new tab.</span>
   </footer>
   <dialog id="modal" aria-labelledby="dialog-title">
-    <div class="dialog-head"><h2 id="dialog-title">Editor options</h2><button class="quiet square" data-do="close" aria-label="Close dialog"><i data-icon="close"></i></button></div>
+    <div class="dialog-head"><h2 id="dialog-title" tabindex="-1">Editor options</h2><button class="quiet square" data-do="close" aria-label="Close dialog"><i data-icon="close"></i></button></div>
     <div id="dialog-body"></div>
     <div id="dialog-status" role="status"></div>
   </dialog>
@@ -1125,9 +1186,17 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   }
 
   // editor/model.mjs
-  var VERSION = "0.1.0-draft.3";
-  var METHODOLOGY = "0.1.0-draft.2";
-  var supportedVersion = (version) => version === VERSION || version === "0.1.0-draft.2";
+  var VERSION = "0.1.0-draft.4";
+  var METHODOLOGY = "0.1.0-draft.3";
+  var LEGACY_METHOD = "0.1.0-draft.2";
+  var LEGACY_VERSION = "0.1.0-draft.3";
+  var supportedVersion = (version) => [VERSION, LEGACY_VERSION, "0.1.0-draft.2"].includes(version);
+  var usesEarlierMethod = (record) => record?.methodologyVersion === LEGACY_METHOD;
+  var validVersions = (record) => supportedVersion(record.schemaVersion) && record.methodologyVersion === (record.schemaVersion === VERSION ? METHODOLOGY : LEGACY_METHOD);
+  var ACCESS_GUIDE = "You never need to disclose a disability. Tools used only to help you read, type, dictate or communicate your own words count as access. If a tool also creates content, rewrites your words or edits the work, rate that contribution separately.";
+  var scopeMarker = (record) => record.scope?.trim() ? usesEarlierMethod(record) ? "See scope" : "Part only" : "";
+  var isUnlabelled = (record) => record.assessmentStatus === "incomplete";
+  var displayLabel = (record) => isUnlabelled(record) ? "Incomplete assessment" : record.reviewNeeded ? "Review label" : record.selectedLabel || "Choose a label";
   var VERSION_HELP = "This editor can’t open this version of the file. Ask the creator for a newer export.";
   var STAGES = {
     brainstorming: ["Brainstorming", "Who came up with the ideas?"],
@@ -1138,18 +1207,29 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   };
   var KEYS = Object.keys(STAGES);
   var LABELS = [
-    ["Human-Created", "People made this work without AI."],
+    ["Human-Created", "People made this work. Any AI use was limited to access."],
     ["Human-Led", "People made the main creative decisions. AI helped carry them out."],
     ["Collaborative", "People and AI both made major creative decisions. Neither clearly led."],
     ["Bot-Led", "AI made most of the main decisions. People shaped the result through direction, selection or revision."],
     ["Bot-Generated", "AI chose the direction and content with little input from people."]
   ];
-  function labelMeaning({ selectedLabel, scope }) {
-    if (selectedLabel === "Human-Created" && scope?.trim()) return "People made this part of the work without AI.";
+  function labelMeaning(record) {
+    if (record.reviewNeeded) return "Check the label and your step answers before sharing.";
+    if (isUnlabelled(record)) {
+      const known = Object.values(record.profile || {}).flatMap(rowsOf).filter((row) => isRated(row.level));
+      if (!known.length) return "AI use is unknown for every included step. No overall label was chosen.";
+      return known.some((row) => row.level > 0) ? "AI helped on some steps. Other steps are unknown. No overall label was chosen." : "No AI use beyond access was reported for the known steps. No overall label was chosen.";
+    }
+    const { selectedLabel, scope } = record;
+    if (selectedLabel === "Human-Created") {
+      const subject = scope?.trim() ? "this part of the work" : "this work";
+      if (usesEarlierMethod(record)) return scope?.trim() ? "People made the work in this scope without AI." : "People made this work without AI.";
+      return `People made ${subject}. Any AI use was limited to access.`;
+    }
     return LABELS.find(([label]) => label === selectedLabel)?.[1] || "";
   }
   var LEVELS = [
-    ["No AI used", "People did this step without AI."],
+    ["No AI beyond access", "People did this step themselves. Tools used only for access count as 0."],
     ["AI followed directions", "A person specified exactly what to do. AI followed those instructions."],
     ["AI made routine edits", "AI made small adjustments within rules a person set."],
     ["AI suggested options", "AI suggested small changes. A person picked which ones to use."],
@@ -1178,7 +1258,10 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   }
   var isRated = (level) => Number.isInteger(level) && level >= 0 && level <= 10;
   var levelText = (level) => isRated(level) ? `Level ${level}` : level === NA ? "Not applicable" : level === UNKNOWN ? "Unknown" : "Unrated";
-  var levelChoice = (level) => level == null ? "Choose a level" : isRated(level) ? `${level} — ${LEVELS[level][0]}` : levelText(level);
+  function levelInfo(level, record) {
+    return level === 0 && usesEarlierMethod(record) ? ["No AI used", "People did this step without AI."] : LEVELS[level];
+  }
+  var levelChoice = (level, record) => level == null ? "Choose a level" : isRated(level) ? `${level} — ${levelInfo(level, record)[0]}` : levelText(level);
   var rowsOf = (stage) => stage.parts || [stage];
   var activeKeys = ({ order, profile }) => order.filter((key) => profile[key].level !== NA);
   var isIncomplete = (record) => Object.values(record.profile || {}).some(
@@ -1197,7 +1280,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   });
   function fromRecord(record) {
     const { profile = freshProfile(), displayOrder = [...KEYS], ...base } = structuredClone(record);
-    if (base.schemaVersion === "0.1.0-draft.2") base.schemaVersion = VERSION;
+    if (base.schemaVersion === "0.1.0-draft.2") base.schemaVersion = LEGACY_VERSION;
     return { base, profile, order: displayOrder, detailed: !!record.profile };
   }
   function publishedFields(source, optional = ["name", "task"]) {
@@ -1209,6 +1292,10 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   }
   function toRecord({ base, profile, order, detailed }) {
     const record = publishedFields(base, ["scope", "contribution", "note"]);
+    if (!detailed && isUnlabelled(record)) {
+      delete record.assessmentStatus;
+      record.selectedLabel = "";
+    }
     if (detailed) {
       record.profile = Object.fromEntries(Object.entries(profile).map(([key, stage]) => {
         const copy = publishedFields(stage);
@@ -1375,38 +1462,46 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     const ticks = Array.from({ length: 11 }, (_, i) => `<circle cx="${8 + 16 * i}" cy="8" r="${i === level ? 6 : 2.1}" fill="${i === level ? t.accent : t.muted}"/>`);
     return ticks.join("");
   }
+  function stageTitle(record, key) {
+    const title = titleFor(key, record.profile[key]);
+    const repeated = KEYS.some((k) => k !== key && nameKey(titleFor(k, record.profile[k])) === nameKey(title));
+    return repeated ? `${title} (stage ${KEYS.indexOf(key) + 1})` : title;
+  }
   function breakdown(record) {
     if (!record.profile) return [];
     const weights = allocations(record.profile);
     return (record.displayOrder || KEYS).filter((key) => record.profile[key].level !== NA).map((key) => {
       const stage = record.profile[key];
       const amounts = percentages(stage, weights[key]);
-      const title = titleFor(key, stage);
+      const title = stageTitle(record, key);
       const names = stage.parts ? partTitles(stage.parts) : [];
       const rows = rowsOf(stage).map((part, i) => ({
         name: names[i] || "",
         level: part.level,
-        rating: (isRated(part.level) ? "Level " : "") + levelChoice(part.level),
+        rating: (isRated(part.level) ? "Level " : "") + levelChoice(part.level, record),
         task: part.task?.trim() ? part.task : "",
         weight: percent(amounts[i])
       }));
       return { key, title, weight: percent(weights[key]), rows };
     });
   }
-  function exclusions(record) {
+  var isolate = (value) => `<bdi dir="auto">${escape(value)}</bdi>`;
+  function exclusions(record, format = String) {
     if (!record.profile) return "";
-    const names = (record.displayOrder || KEYS).filter((k) => record.profile[k].level === NA).map((k) => titleFor(k, record.profile[k]));
+    const names = (record.displayOrder || KEYS).filter((k) => record.profile[k].level === NA).map((k) => format(stageTitle(record, k)));
     return names.length ? "Not applicable · " + names.join(", ") : "";
   }
   function statusText(record) {
-    return "Creator-reported" + (isIncomplete(record) ? " · Incomplete" : "");
+    return "Creator-reported" + (isIncomplete(record) && !isUnlabelled(record) ? " · Incomplete" : "");
   }
-  function uncertainty(record) {
+  var lineStatus = (record) => [statusText(record), scopeMarker(record)].filter(Boolean).join(" · ");
+  var caption = (record) => [record.work, record.scope, displayLabel(record)].filter((s) => s?.trim()).join(" · ");
+  function uncertainty(record, format = String) {
     if (!isIncomplete(record)) return "";
     const unknown = [];
     for (const { title, rows } of breakdown(record)) {
       for (const row of rows) {
-        if (row.level === UNKNOWN) unknown.push(row.name ? `${title} (${row.name})` : title);
+        if (row.level === UNKNOWN) unknown.push(row.name ? `${format(title)} (${format(row.name)})` : format(title));
       }
     }
     return "AI use is unknown for " + unknown.join(", ") + ".";
@@ -1416,11 +1511,12 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   }
   function lineArtwork(record, theme2, { expandable = false, transparent = false } = {}) {
     const t = THEMES[theme2];
-    const label = record.selectedLabel || "Choose a label";
+    const label = displayLabel(record);
     const index = LABELS.findIndex(([name]) => name === label);
-    const labelWidth = [148, 109, 132, 75, 141][index] ?? 142;
-    const statusWidth = isIncomplete(record) ? 232 : 122;
-    const statusX = 127 + labelWidth;
+    const labelWidth = [148, 109, 132, 75, 141][index] ?? 222;
+    const statusWidth = 122 + (isIncomplete(record) && !isUnlabelled(record) ? 110 : 0) + (record.scope?.trim() ? 82 : 0);
+    const labelX = index < 0 ? 6 : 116;
+    const statusX = labelX + 11 + labelWidth;
     const dividerX = statusX + statusWidth + 8;
     const width2 = dividerX + 28 + (expandable ? 21 : 2);
     const height = 24;
@@ -1430,27 +1526,42 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       return i === index ? `<circle cx="${x}" cy="12" r="5.5" fill="${t.paper}" stroke="${t.accent}" stroke-width="1.8"/><circle cx="${x}" cy="12" r="3" fill="${t.accent}"/>` : `<circle cx="${x}" cy="12" r="2.4" fill="${t.paper}" stroke="${t.ink}" stroke-width="1.5"/>`;
     }).join("");
     const artwork = `<rect width="${width2}" height="${height}" rx="4" fill="${transparent ? "none" : t.paper}"/>
-    ${emojiText(HUMAN, 12, 19, 18, mono)}<path d="M28 12H84" stroke="${t.ink}" stroke-width="1.5"/>${dots}
-    ${emojiText(BOT, 100, 19, 18, mono)}
+    ${index < 0 ? "" : `${emojiText(HUMAN, 12, 19, 18, mono)}<path d="M28 12H84" stroke="${t.ink}" stroke-width="1.5"/>${dots}
+    ${emojiText(BOT, 100, 19, 18, mono)}`}
     <g font-family="system-ui,sans-serif" letter-spacing="0">
-      <text x="116" y="19" fill="${t.ink}" font-size="19" font-weight="750" textLength="${labelWidth}" lengthAdjust="spacingAndGlyphs">${escape(label)}</text>
-      <text x="${statusX}" y="18" fill="${t.muted}" font-size="15" font-weight="550" textLength="${statusWidth}" lengthAdjust="spacingAndGlyphs">${statusText(record)}</text>
+      <text x="${labelX}" y="19" fill="${t.ink}" font-size="19" font-weight="750" textLength="${labelWidth}" lengthAdjust="spacingAndGlyphs">${escape(label)}</text>
+      <text x="${statusX}" y="18" fill="${t.muted}" font-size="15" font-weight="550" textLength="${statusWidth}" lengthAdjust="spacingAndGlyphs">${lineStatus(record)}</text>
     </g>
     <path d="M${dividerX} 4v16" stroke="${t.line}"/>
     ${compactMark(theme2, dividerX + 4)}
     ${expandable ? `<path d="M${width2 - 17} 10l5 5 5-5" stroke="${t.ink}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}`;
     return { width: width2, height, artwork };
   }
-  function oneLine(record, theme2, plain, body2) {
+  function oneLine(record, theme2, plain, body2, standalone) {
     const t = THEMES[theme2];
-    const label = record.selectedLabel || "Choose a label";
-    const name = escape(`${label} · ${statusText(record)} · AI disclosure for ${record.work || "Untitled work"} · Bot to Basics`);
-    const { width: width2, height, artwork } = lineArtwork(record, theme2, { expandable: true });
-    const ratio = width2 / height;
-    const textWidth = 30 + (label.length - 9) * 0.6 + (isIncomplete(record) ? 6.5 : 0);
-    const graphic = plain ? `<span style="container-type:inline-size;width:${textWidth}em;max-width:100%;display:block;line-height:1"><span style="font:600 .8em/1 system-ui,sans-serif;font-size:min(.8em,${80 / textWidth}cqi);${theme2 === "mono" ? "filter:grayscale(1)" : ""}">${textScale(label)} ${escape(label)} · ${statusText(record)} · bot2basics ▾</span></span>` : `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="${ratio}em" height="1em" viewBox="0 0 ${width2} ${height}" style="display:block;max-width:100%;height:1em">${artwork}</svg>`;
+    const label = displayLabel(record);
+    const scope = record.scope?.trim();
+    const name = escape(`${label} · ${lineStatus(record)} · AI disclosure for ${record.work || "Untitled work"}${scope ? " · Scope: " + scope : ""} · Bot to Basics`);
+    const gap = isIncomplete(record);
+    const lead = scopeMarker(record) || (gap ? "Incomplete" : label);
+    const more = [scope && gap ? "Incomplete" : "", (gap || scope) && !isUnlabelled(record) ? label : ""].filter(Boolean);
+    const detail = scope && scope.length <= 64 ? scope : "";
+    const dots = !record.selectedLabel ? "" : plain ? textScale(label) : `<svg viewBox="0 0 320 80" width="4em" height="1em" style="display:block">${scale(label, theme2)}</svg>`;
+    const mark = plain ? "bot2basics" : `<svg viewBox="0 0 24 24" width="1em" height="1em" style="display:block">${compactMark(theme2, 0)}</svg>`;
+    const item = "flex:none;display:inline-flex;align-items:center;" + (standalone ? "min-height:1em;max-width:100%" : "height:1em");
+    const box = standalone ? "min-height:44px;box-sizing:border-box;padding:.65em .8em;border:1px solid currentColor;border-radius:.5em" : "height:1em;min-height:0;padding:0;border:0;border-radius:.16em";
+    const row = standalone ? "white-space:normal;row-gap:.55em;justify-content:center" : "height:1em;overflow:hidden;white-space:nowrap";
     return `<details class="b2b-line" style="display:inline-block;vertical-align:middle;max-width:100%;line-height:1;text-align:left;margin:0;padding:0;border:0">
-    <summary aria-label="${name}" style="cursor:pointer;display:flex;align-items:center;white-space:nowrap;list-style:none;width:fit-content;max-width:100%;height:1em;min-height:0;line-height:1;margin:0;padding:0;border:0;color:${t.ink};background:${t.paper};border-radius:.16em">${graphic}</summary>
+    <summary aria-label="${name}" style="cursor:pointer;display:flex;align-items:center;list-style:none;width:fit-content;max-width:100%;${box};line-height:1;margin:0;color:${t.ink};background:${t.paper}">
+      <span aria-hidden="true" style="display:flex;min-width:0;align-content:flex-start;flex-wrap:wrap;column-gap:.4em;${row};font:normal 1em/1 system-ui,sans-serif;${theme2 === "mono" ? "filter:grayscale(1)" : ""}">
+        <span style="${item};max-width:100%"><span style="font-size:.83em;font-weight:750;overflow:hidden;text-overflow:ellipsis">▾ ${escape(lead)}</span></span>
+        ${more.map((value) => `<span style="${item}"><span style="font-size:.83em;font-weight:750">· ${escape(value)}</span></span>`).join("")}
+        <span style="${item}">${mark}</span>
+        ${dots ? `<span style="${item}">${dots}</span>` : ""}
+        <span style="${item}"><span style="font-size:.81em;color:${t.muted}">Creator-reported</span></span>
+        ${detail && !standalone ? `<span style="${item}"><bdi dir="auto" style="font-size:.81em">${escape(detail)}</bdi></span>` : ""}
+      </span>
+    </summary>
     <div style="padding-top:8px;max-width:420px">${body2}</div>
   </details>`;
   }
@@ -1458,23 +1569,23 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     const groups = breakdown(record).map(({ title, weight, rows }) => {
       const details = rows.map(({ name, level, rating: rating2, task, weight: partWeight }) => {
         const dots = !plain && isRated(level) ? `<svg aria-hidden="true" viewBox="0 0 176 16" width="176" height="16" style="display:block;max-width:100%;height:auto;margin:5px 0;forced-color-adjust:auto">${levelScale(level, t)}</svg>` : "";
-        return `<div style="margin:6px 0 0;padding-inline-start:${name ? 16 : 0}px;white-space:pre-wrap">${name ? escape(name) + " · " + escape(partWeight) + " · " : ""}${rating2}${dots}${task ? (dots ? "" : " — ") + escape(task) : ""}</div>`;
+        return `<div style="margin:6px 0 0;padding-inline-start:${name ? 16 : 0}px;white-space:pre-wrap">${name ? isolate(name) + " · " + escape(partWeight) + " · " : ""}${rating2}${dots}${task ? (dots ? "" : " — ") + isolate(task) : ""}</div>`;
       }).join("");
-      return `<div style="border-top:1px solid ${t.line};padding:10px 0"><strong style="color:inherit">${escape(title)} · ${escape(weight)}</strong>${details}</div>`;
+      return `<div style="border-top:1px solid ${t.line};padding:10px 0"><strong style="color:inherit">${isolate(title)} · ${escape(weight)}</strong>${details}</div>`;
     }).join("");
-    const skipped = exclusions(record);
-    const content = `<div style="color:${t.muted};margin:8px 0 12px">${DISCLAIMER} Weights show each stage’s importance. Tasks divide that weight.</div>${groups}${skipped ? `<div style="color:${t.muted};margin-top:8px">${escape(skipped)}</div>` : ""}`;
+    const skipped = exclusions(record, isolate);
+    const content = `<div style="color:${t.muted};margin:8px 0 12px">${DISCLAIMER} Weights show each stage’s importance. Tasks divide that weight.</div>${groups}${skipped ? `<div style="color:${t.muted};margin-top:8px">${skipped}</div>` : ""}`;
     if (expanded) return `<div style="margin-top:14px"><strong>Production stages</strong>${content}</div>`;
     return `<details style="text-align:left;margin:14px 0 0;border-top:1px solid ${t.line};color:inherit"><summary style="display:list-item;cursor:pointer;font-weight:700;padding:12px 0 0;list-style-position:inside;color:inherit">Production stages</summary>${content}</details>`;
   }
-  function embed(record, theme2 = "light", plain = false, layout2 = "card") {
+  function embed(record, theme2 = "light", plain = false, layout2 = "card", standalone = false) {
     const t = THEMES[theme2];
     const title = record.work.trim() || "Untitled work";
-    const label = record.selectedLabel || "Choose a label";
-    const graphic = plain ? `<div aria-hidden="true" style="font-size:21px;line-height:2;letter-spacing:1px;${theme2 === "mono" ? "filter:grayscale(1)" : ""}">${textScale(label)}</div>` : `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto;forced-color-adjust:auto">${scale(label, theme2)}</svg>`;
+    const label = displayLabel(record);
+    const graphic = isUnlabelled(record) || record.reviewNeeded ? "" : plain ? `<div aria-hidden="true" style="font-size:21px;line-height:2;letter-spacing:1px;${theme2 === "mono" ? "filter:grayscale(1)" : ""}">${textScale(label)}</div>` : `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto;forced-color-adjust:auto">${scale(label, theme2)}</svg>`;
     const paragraph = (value) => `<div dir="auto" style="white-space:pre-wrap;margin-top:8px">${escape(value)}</div>`;
     const meaning = labelMeaning(record);
-    const unknown = uncertainty(record);
+    const unknown = uncertainty(record, isolate);
     const card = `<div class="bot2basics" role="group" aria-label="AI disclosure" style="box-sizing:border-box;width:100%;max-width:420px;min-width:0;padding:20px 6%;padding-inline:clamp(12px,5%,24px);background:${t.paper};color:${t.ink};border:1.5px solid ${t.ink};border-radius:14px;font:14px/1.48 system-ui,sans-serif;letter-spacing:normal;text-align:left;overflow-wrap:anywhere">
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin:0 0 12px">
     ${plain ? '<strong style="font-size:16px;letter-spacing:-.02em">bot2basics</strong>' : wordmark(theme2)}
@@ -1487,13 +1598,63 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   <div style="border-top:1px dashed ${t.line};padding-top:14px">
     <div dir="auto" style="font-size:16px;font-weight:750;white-space:pre-wrap">${escape(title)}</div>
     ${record.scope?.trim() ? `<div dir="auto" style="color:${t.muted};white-space:pre-wrap">${escape(record.scope)}</div>` : ""}
-    ${unknown ? `<div style="margin-top:8px;font-weight:650">${escape(unknown)}</div>` : ""}
+    ${unknown ? `<div style="margin-top:8px;font-weight:650">${unknown}</div>` : ""}
     ${record.contribution?.trim() ? paragraph(record.contribution) : ""}
     ${record.note?.trim() ? paragraph(record.note) : ""}
   </div>
   ${record.profile ? htmlDetails(record, t, plain, layout2 === "line") : ""}
 </div>`;
-    return layout2 === "line" ? oneLine(record, theme2, plain, card) : card;
+    return layout2 === "line" ? oneLine(record, theme2, plain, card, standalone) : card;
+  }
+
+  // editor/review.mjs
+  function evidence(profile) {
+    const rows = Object.values(profile).flatMap(rowsOf).filter((row) => row.level !== NA);
+    return {
+      positive: rows.some((row) => isRated(row.level) && row.level > 0),
+      unknown: rows.some((row) => row.level === UNKNOWN),
+      allUnknown: rows.length > 0 && rows.every((row) => row.level === UNKNOWN),
+      answered: rows.length > 0 && rows.every((row) => isRated(row.level) || row.level === UNKNOWN)
+    };
+  }
+  function conflicts(label, { positive, unknown, answered }) {
+    if (!label) return false;
+    return label === "Human-Created" ? positive || unknown : answered && !positive;
+  }
+  function previewRecord(record) {
+    if (!record.profile || !conflicts(record.selectedLabel, evidence(record.profile))) return record;
+    return { ...record, selectedLabel: "", reviewNeeded: true };
+  }
+  function quickWarning({ base, detailed, profile }) {
+    if (detailed || !base.selectedLabel) return "";
+    const facts = evidence(profile);
+    if (facts.unknown) return "At least one step is marked Unknown. The Quick badge leaves out those steps and the uncertainty.";
+    if (conflicts(base.selectedLabel, facts)) return "Your detailed answers conflict with this label. The Quick badge leaves those answers out.";
+    return "";
+  }
+  function incompleteHint(record) {
+    if (!isIncomplete(record)) return "";
+    const { positive, answered, allUnknown } = evidence(record.profile);
+    const missing = allUnknown ? "AI use is unknown for every included step." : uncertainty(record);
+    if (!answered) return missing + " Finish the remaining steps or save a draft.";
+    if (isUnlabelled(record)) return missing + " The badge will show the details without an overall label.";
+    return missing + (positive ? " Choose a supported label or share the details without an overall label." : " No overall label fits these answers. Publish as incomplete, review the scope or save a draft while you check.");
+  }
+  function disclosureReview(record) {
+    if (!record.profile || isUnlabelled(record)) return "";
+    const rows = breakdown(record).flatMap(({ title, rows: rows2 }) => rows2.map(({ name, level }) => ({ title: name ? title + " (" + name + ")" : title, level })));
+    const rated = rows.filter((row) => isRated(row.level));
+    if (!rated.length) return "";
+    const high = rated.reduce((a, b) => a.level >= b.level ? a : b);
+    const low = rated.reduce((a, b) => a.level <= b.level ? a : b);
+    const label = record.selectedLabel;
+    if (rated.length === rows.length && (label === "Human-Led" && low.level >= 8 || ["Bot-Led", "Bot-Generated"].includes(label) && high.level <= 2)) {
+      return `You chose ${label}. All your steps are rated ${high.level <= 2 ? "2 or lower" : "8 or higher"}. Check who shaped the finished work. You can keep your label or explain your choice.`;
+    }
+    if (high.level - low.level >= 5 && !record.contribution?.trim() && !record.note?.trim()) {
+      return `${high.title} is rated ${high.level}. ${low.title} is rated ${low.level}. Consider explaining what you kept or changed under “What did AI do?”`;
+    }
+    return "";
   }
 
   // editor/dialogs.mjs
@@ -1512,23 +1673,83 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     byId("dialog-status").textContent = message;
     byId("dialog-status").scrollIntoView({ block: "nearest" });
   }
-  function close() {
-    modal.close();
+  var parents = [];
+  var opener;
+  var trigger;
+  var cleanup;
+  function onDismiss(run) {
+    cleanup = run;
   }
-  function show(title, content) {
-    byId("notice").textContent = "";
-    byId("dialog-title").textContent = title;
+  document.addEventListener("click", (event) => {
+    const button2 = event.target.closest("button");
+    if (button2) trigger = button2;
+  }, true);
+  function restore(target) {
+    if (target?.isConnected && target.getClientRects().length && !target.disabled) {
+      target.focus({ preventScroll: true });
+    } else {
+      (modal.open ? byId("dialog-title") : byId("work")).focus();
+    }
+  }
+  function close() {
+    if (!modal.open) return;
+    cleanup?.();
+    cleanup = null;
+    for (const previous of parents) previous.cleanup?.();
+    parents.length = 0;
+    modal.close();
+    body.replaceChildren();
     byId("dialog-status").textContent = "";
+    restore(opener);
+    trigger = opener = null;
+  }
+  function dismiss() {
+    const previous = parents.pop();
+    if (!previous) return close();
+    cleanup?.();
+    cleanup = previous.cleanup;
+    byId("dialog-title").textContent = previous.title;
+    byId("dialog-status").textContent = previous.status;
+    body.replaceChildren(...previous.children);
+    modal.scrollTop = previous.scroll;
+    restore(previous.focus);
+    trigger = null;
+  }
+  function show(title, content, replace2 = false) {
+    const heading = byId("dialog-title");
+    const status = byId("dialog-status");
+    const focus = trigger?.isConnected ? trigger : document.activeElement;
+    if (!modal.open) opener = focus;
+    else if (!replace2) {
+      parents.push({
+        focus,
+        cleanup,
+        scroll: modal.scrollTop,
+        title: heading.textContent,
+        status: status.textContent,
+        children: [...body.childNodes]
+      });
+    } else cleanup?.();
+    cleanup = null;
+    trigger = null;
+    byId("notice").textContent = "";
+    heading.textContent = title;
+    status.textContent = "";
     body.innerHTML = content;
     if (!modal.open) modal.showModal();
-    else modal.querySelector('[data-do="close"]').focus();
     modal.scrollTop = 0;
+    const first = body.querySelector("#format,#json-file,#medium,#answer") || heading;
+    first.focus({ preventScroll: true });
     return body;
   }
+  modal.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    dismiss();
+  });
   modal.addEventListener("click", (event) => {
     if (event.target !== modal) return;
     const r = modal.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) close();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dismiss();
   });
   function actions(label) {
     return `<div class="actions confirm"><button class="quiet" type="button" data-do="close">Cancel</button>
@@ -1566,7 +1787,6 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       run(next);
     };
   }
-  var levelList = `<p>${DISCLAIMER}</p><ol start="0" class="guidelist">${LEVELS.map(([short, detail]) => `<li><strong>${short}</strong><br>${detail}</li>`).join("")}</ol>`;
   var articles = [
     "You wrote and edited an article without AI.",
     "You chose the argument and evidence. AI tightened a few paragraphs.",
@@ -1574,20 +1794,30 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     "AI chose the angle and structure. You selected evidence and rewrote the ending.",
     "You asked for an article on a topic and accepted what AI wrote."
   ];
-  var comparisons = LABELS.map(([label, description], i) => `<div class="guide-row">${portrait(i)}<div><strong>${label}</strong>${description}
-    <p class="subtle">${articles[i]}</p></div></div>`).join("");
-  function guide(section) {
+  function guide(section, record) {
+    const earlier = usesEarlierMethod(record);
+    const access = earlier ? "<p>This file uses an earlier method. Human-Created and level 0 mean no AI use. Choose Use updated method to review your answers with access support treated separately.</p>" : `<p>${ACCESS_GUIDE}</p>
+       <p>A screen reader reading your text, dictation that transcribes your own words, or an augmentative and alternative communication (AAC) device speaking a message you chose can all support access. You can leave the tool unnamed. If AI also writes, generates images or makes edits, describe that work with a level of 1 or higher.</p>
+       <p>If a step happened and you don’t know what tools were used, mark it Unknown. Choose <strong>Publish as incomplete</strong> to share the known answers and gaps without an overall label. If you know AI helped elsewhere, you can also choose a label that reflects its role. Unknown steps stay visible.</p>`;
+    const levelList = `<p>${DISCLAIMER}</p><ol start="0" class="guidelist">${LEVELS.map((_, i) => {
+      const [short, detail] = levelInfo(i, record);
+      return `<li><strong>${short}</strong><br>${detail}</li>`;
+    }).join("")}</ol>`;
+    const comparisons = LABELS.map(([selectedLabel], i) => `<div class="guide-row">${portrait(i)}<div><strong>${selectedLabel}</strong>${labelMeaning({ selectedLabel, methodologyVersion: record?.methodologyVersion })}
+      <p class="subtle">${i === 0 && !earlier ? "You dictated your own words and chose every edit." : articles[i]}</p></div></div>`).join("");
+    if (section === "access") return show("Access tools and unknown steps", access);
     if (section === "compare") return show(
       "Compare the five labels",
-      `<p>Imagine five ways to write the same article. Who made the decisions that shaped the finished piece?</p>${comparisons}
+      `<p>Imagine five ways to write the same article. Who made the decisions that shaped the finished piece?</p>${comparisons}${access}
     <p>Choose the label for the part your badge covers. If you’re unsure, save a draft and come back later.</p>`
     );
-    if (section === "scale") return show("AI control levels", levelList);
+    if (section === "scale") return show("AI control levels", levelList + access);
     if (section === "scope") return show(
       "What does scope mean?",
-      "<p>Say which part of the work this badge covers. For example, use “Article text only” if the illustrations were made separately, or “Entire film, including audio” for a complete production.</p>"
+      "<p>Leave Scope blank if the badge covers the whole work. For just one part, enter what the badge covers. For example, use “Article text only” if the illustrations were made separately. A new one-line badge then says “Part only”. Earlier files with a scope say “See scope”.</p>"
     );
     show("How it works", `<p>For a <strong>quick badge</strong>, enter a work title and choose who led the work. All other text is optional. Choose <strong>detailed assessment</strong> to rate individual production stages. Switching to quick keeps those ratings here but omits them from exports.</p>
+    <h3>Access tools and unknown steps</h3>${access}
     <h3>Choose who made the creative decisions</h3>
     <p>These examples compare five ways to write the same article.</p>${comparisons}
     <p>A person can direct every shot while a model renders every frame. You can add what AI produced under “What did AI do?” Disclosures are self-reported.</p>
@@ -1602,15 +1832,15 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       <p>For Human-Created, rate every applicable task zero. All other detailed labels need at least one positive rating. A rating change clears its description. Use Undo rating change to bring back both before closing this draft.</p>
     </details>
     <details><summary>Saving and privacy</summary>
-      <p>The editor works in your browser with no account or server upload. Save draft downloads a private working file with all answers, including hidden stages. Export JSON for a finished disclosure. Open saved file reopens either type of JSON file. A public note goes into full disclosures and card image descriptions. Nothing is saved automatically.</p>
+      <p>The editor works in your browser with no account or server upload. Your draft includes unfinished answers and details hidden by Quick badge. Keep it private. Skipped answers are left out. Export JSON for a finished disclosure. Open saved file reopens either type of JSON file. A public note goes into full disclosures and card image descriptions. Nothing is saved automatically.</p>
       <p>Only share public information. A share link includes the complete disclosure in its address. Anyone with the link can read it. Your browser or messaging service may retain it.</p>
     </details>
     <div id="guide-logo">${wordmark(document.documentElement.dataset.mode)}</div>`);
   }
   function chooseExample(examples, run) {
-    show("Load an example", `<p>Try a complete disclosure, then change any field.</p>${examples.map((record, i) => `
-    <button class="outline sample" data-example="${i}">${portrait(LABELS.findIndex(([name]) => name === record.selectedLabel))}
-    <span><strong>${escape(record.work)}</strong><span class="subtle">${["Quick badge · Animation", "Detailed assessment · Article", "Custom weights · Audio"][i]}</span></span>${icon("arrow")}</button>`).join("")}`);
+    show("Load an example", `<p>Choose an example to edit. Market Walk shows how to mark a step you’re unsure about.</p>${examples.map((record, i) => `
+    <button class="outline sample" data-example="${i}">${record.selectedLabel ? portrait(LABELS.findIndex(([name]) => name === record.selectedLabel)) : icon("info")}
+    <span><strong>${escape(record.work)}</strong><span class="subtle">${["Quick badge · Animation", "Detailed assessment · Article", "Custom weights · Audio", "Human-Created · Dictation", "Incomplete assessment · Audio"][i]}</span></span>${icon("arrow")}</button>`).join("")}`);
     body.querySelectorAll("[data-example]").forEach((button2) => {
       button2.onclick = () => run(examples[Number(button2.dataset.example)]);
     });
@@ -1626,6 +1856,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     "work",
     "scope",
     "selectedLabel",
+    "assessmentStatus",
     "contribution",
     "note",
     "profile",
@@ -1642,13 +1873,18 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   }
   function check(record, draft) {
     if (!object(record) || !only(record, topFields)) return [issue("work", "Use a Bot to Basics disclosure JSON file.")];
-    if (!supportedVersion(record.schemaVersion) || record.methodologyVersion !== METHODOLOGY || record.reportedBy !== "creator") return [issue("work", VERSION_HELP)];
+    if (!validVersions(record) || record.reportedBy !== "creator") return [issue("work", VERSION_HELP)];
     const errors = [];
     const flag = (id, message) => errors.push(issue(id, message));
     const optionalText = (obj, key) => !(key in obj) || typeof obj[key] === "string";
     if (draft ? typeof record.work !== "string" : !text(record.work)) flag("work", "Enter the title of your work.");
     if (!optionalText(record, "scope")) flag("scope", "Scope must be text.");
-    if (!(draft && record.selectedLabel === "") && !LABELS.some(([name]) => name === record.selectedLabel)) {
+    const unlabelled = isUnlabelled(record);
+    if ("assessmentStatus" in record) {
+      if (!unlabelled || usesEarlierMethod(record) || "selectedLabel" in record || !record.profile) {
+        flag("label-0", "An incomplete assessment needs the current method, detailed answers and no overall label.");
+      }
+    } else if (!(draft && record.selectedLabel === "") && !LABELS.some(([name]) => name === record.selectedLabel)) {
       flag("label-0", "Choose who led the work.");
     }
     if (!optionalText(record, "contribution")) flag("contribution", "The AI contribution must be text.");
@@ -1725,12 +1961,19 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
         rating2(part, id, `${title}, task ${i + 1}`, true);
       });
     }
+    if (unlabelled && !unknown) flag("label-0", "Choose a label. An incomplete assessment needs at least one step marked Unknown.");
     if (draft) return errors;
     if (!applicable) flag("stages", "At least one stage must apply to this work.");
-    if (manual && canTotal && total !== 100) flag("weights", `Stage weights must total 100%. They currently total ${total}%.`);
+    if (manual && canTotal && total !== 100) flag("weights", `Stage weights must total 100%. They currently total ${total}%. ${total < 100 ? "Add" : "Remove"} ${Math.abs(100 - total)} percentage point${Math.abs(100 - total) === 1 ? "" : "s"} across your stages.`);
+    if (!unanswered && applicable && unknown && !positive && !unlabelled && !usesEarlierMethod(record)) {
+      return [...errors.filter((e) => e.id !== "label-0"), issue(
+        "publish-incomplete",
+        "No overall label fits these answers. Publish as incomplete, review the scope or save a draft while you check."
+      )];
+    }
     if (record.selectedLabel && !unanswered && applicable) {
       if (record.selectedLabel === "Human-Created") {
-        if (positive || unknown) flag("label-0", "Choose 0 for every step only if you know no AI was used. Otherwise, review your label or save a draft.");
+        if (positive || unknown) flag("label-0", usesEarlierMethod(record) ? "Choose 0 for every step only if you know no AI was used. Otherwise, review your label or save a draft." : "Choose 0 only when there was no AI use beyond access. Review your label or the step answers.");
       } else if (!positive) {
         flag("label-0", "This label needs at least one step where you know AI helped (1–10). If you’re unsure, save a draft until you know more.");
       }
@@ -1764,12 +2007,12 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     problems.hidden = false;
     problems.innerHTML = `<h2>Before exporting</h2><ul>${errors.map(({ id, message }, i) => `<li><button id="error-${i}" data-go="${id}">${escape(message)}</button></li>`).join("")}</ul>`;
     errors.forEach(({ id }, i) => {
-      const targets = id === "label-0" ? document.querySelectorAll("[name=classification]") : [byId(id)];
+      const targets = id === "label-0" ? document.querySelectorAll("[name=classification]") : id === "weights" ? document.querySelectorAll("[data-edit=weight]") : [byId(id)];
       for (const field of targets) {
         if (!field) continue;
         const previous = field.getAttribute("aria-describedby");
         if (!descriptions.has(field)) descriptions.set(field, previous);
-        field.setAttribute("aria-invalid", "true");
+        if (id !== "weights" && field.matches("input,select,textarea")) field.setAttribute("aria-invalid", "true");
         field.setAttribute("aria-describedby", [previous, `error-${i}`].filter(Boolean).join(" "));
       }
     });
@@ -1778,7 +2021,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   problems.addEventListener("click", (event) => {
     const id = event.target.closest("[data-go]")?.dataset.go;
     if (!id) return;
-    const field = id === "label-0" ? document.querySelector("[name=classification]:checked") || byId(id) : byId(id);
+    const field = id === "label-0" ? document.querySelector("[name=classification]:checked") || byId(id) : id === "weights" ? document.querySelector("[data-edit=weight]") : byId(id);
     field?.focus({ preventScroll: true });
     const target = field?.closest("label") || field;
     target?.scrollIntoView({ block: "center" });
@@ -1789,29 +2032,29 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   var arrows = (noun, i, length) => button("up", "up", `Move ${noun} up`, !i) + button("down", "down", `Move ${noun} down`, i === length - 1);
   var grip = (noun, type) => `<span class="grip" data-drag="${type}" aria-hidden="true" title="Drag to move ${escape(noun)}">${icon("grip", 21)}</span>`;
   var option = (value, label, current) => `<option value="${value}" ${current === value ? "selected" : ""}>${label}</option>`;
-  function guideFor(level) {
-    return isRated(level) ? LEVELS[level][1] : level === UNKNOWN ? "This step happened, but you don’t know whether AI was used. Its weight still counts." : level === NA ? "This stage is excluded from the weights." : "Choose 0–10 if you know what happened, or choose Unknown if you’re unsure.";
+  function guideFor(level, base) {
+    return isRated(level) ? levelInfo(level, base)[1] : level === UNKNOWN ? "This step happened, but you don’t know whether AI was used. Its weight still counts." : level === NA ? "This stage is excluded from the weights." : "Choose 0–10 if you know what happened, or choose Unknown if you’re unsure.";
   }
-  function rating(row, id, noun, canSkip = false) {
+  function rating(row, id, noun, base, canSkip = false) {
     const { level } = row;
     const name = escape(noun);
     const showTask = isRated(level) && level > 0;
     return `<div class="rating">
     <div class="level-picker">
-    <div class="level-readout" aria-hidden="true"><span id="${id}-choice">${escape(levelChoice(level))}</span>${icon("down", 16)}</div>
+    <div class="level-readout" aria-hidden="true"><span id="${id}-choice">${escape(levelChoice(level, base))}</span>${icon("down", 16)}</div>
     <select data-edit="level" id="${id}-level" aria-label="${name} level" aria-describedby="${id}-hint">
       ${option("", "Choose a level", level ?? "")}
-      ${LEVELS.map((_, i) => option(i, levelChoice(i), level)).join("")}
+      ${LEVELS.map((_, i) => option(i, levelChoice(i, base), level)).join("")}
       ${option(UNKNOWN, "Unknown", level)}
       ${canSkip ? option(NA, "Skip stage · Not applicable", level) : ""}
     </select>
     </div>
     <div class="slider" ${isRated(level) ? "" : "hidden"}>
-      <input type="range" min="0" max="10" step="1" value="${isRated(level) ? level : 0}" data-edit="range" id="${id}-range" aria-label="${name} AI creative control" aria-valuetext="${escape(levelChoice(level))}" aria-describedby="${id}-choice ${id}-hint">
-      <span aria-hidden="true">0 · No AI</span><span aria-hidden="true">10 · AI decides</span>
+      <input type="range" min="0" max="10" step="1" value="${isRated(level) ? level : 0}" data-edit="range" id="${id}-range" aria-label="${name} AI creative control" aria-valuetext="${escape(levelChoice(level, base))}" aria-describedby="${id}-choice ${id}-hint">
+      <span aria-hidden="true">0 · ${usesEarlierMethod(base) ? "No AI" : levelInfo(0, base)[0]}</span><span aria-hidden="true">10 · AI decides</span>
     </div>
   </div>
-  <p class="subtle" id="${id}-hint">${guideFor(level)}</p>
+  <p class="subtle" id="${id}-hint">${guideFor(level, base)}</p>
   <label class="task" ${showTask ? "" : "hidden"}>What did AI do here?
     <span class="subtle" id="${id}-warning">Optional. Changing the level clears this answer. You can undo that change here.</span>
     <textarea id="${id}-task" aria-label="What did AI do here? ${name}" aria-describedby="${id}-warning" data-edit="task" dir="auto" rows="2" placeholder="Describe this specific task.">${escape(row.task)}</textarea>
@@ -1819,7 +2062,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   <button id="${id}-undo" class="link small" data-stage-action="undo" ${hasRatingUndo(row) ? "" : "hidden"}
     aria-label="Undo rating change for ${name}">${icon("undo", 16)}Undo rating change</button>`;
   }
-  function partsView(key, stage, amount) {
+  function partsView(key, stage, amount, base) {
     const weights = percentages(stage, amount);
     const names = partTitles(stage.parts);
     return `<p class="subtle" id="${key}-shares">Relative shares divide the stage’s weight. For a 40% stage, two equal shares give each task 20%. Shares of 1 and 3 give the tasks 10% and 30%.</p>` + stage.parts.map((part, i) => {
@@ -1838,19 +2081,19 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
           <label>Name <span class="subtle">Optional</span><input data-edit="name" id="${id}-name" value="${escape(part.name)}" placeholder="${escape(names[i])}" aria-label="${escape(noun)} name (optional)" dir="auto"></label>
           <label>Relative share<input data-edit="share" id="${id}-share" aria-describedby="${key}-shares" value="${part.share === null ? "" : part.share ?? 1}" type="number" min="1" step="1" inputmode="numeric" aria-label="Relative share for ${escape(noun)}"></label>
         </div>
-        ${rating(part, id, noun)}
+        ${rating(part, id, noun, base)}
       </div>`;
     }).join("") + `<div class="controls task-actions">
       ${button("add", "plus", "Add task", false, "Add task")}
       ${button("equal", "sliders", "Give tasks equal shares", false, "Equal shares")}
     </div>`;
   }
-  function stageView(key, i, stage, amount, manual, count) {
+  function stageView(key, i, stage, amount, manual, count, base) {
     const name = titleFor(key, stage);
-    const question = name === STAGES[key][0] ? STAGES[key][1] : name === "Review & testing" ? "Who chose the tests and decided which issues to fix?" : `What did AI decide during ${name}?`;
+    const question = name === STAGES[key][0] ? STAGES[key][1] : name === "Review & testing" ? "Who chose the tests and decided which issues to fix?" : `What did AI decide during <bdi dir="auto">${escape(name)}</bdi>?`;
     return `<div class="stage" data-stage="${key}" id="${key}" tabindex="-1" role="group" aria-labelledby="${key}-title">
     <div class="heading">
-      <div class="row-title">${count > 1 ? grip(name, "stage") : ""}<h3 id="${key}-title"><span class="ordinal">${i + 1}</span>${escape(name)}</h3></div>
+      <div class="row-title">${count > 1 ? grip(name, "stage") : ""}<h3 id="${key}-title"><span class="ordinal">${i + 1}</span><bdi dir="auto">${escape(name)}</bdi></h3></div>
       <div class="controls">
         ${button("rename", "edit", `Rename ${name}`)}
         ${arrows(name, i, count)}
@@ -1858,13 +2101,13 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       </div>
     </div>
     <div class="weight-row">
-      <p class="subtle">${escape(question)}</p>
+      <p class="subtle">${question}</p>
       ${manual ? `<label class="weight"><input data-edit="weight" type="number" id="${key}-weight" inputmode="numeric" min="1" max="100" step="1" value="${stage.weight ?? ""}" aria-describedby="weight-guidance" aria-label="${escape(name)} weight percent">%</label>` : `<strong class="auto-weight">${escape(percent(amount))}</strong>`}
     </div>
-    ${stage.parts ? partsView(key, stage, amount) : rating(stage, key, name, count > 1) + button("split", "split", `Split into tasks for ${name}`, false, "Split into tasks")}
+    ${stage.parts ? partsView(key, stage, amount, base) : rating(stage, key, name, base, count > 1) + button("split", "split", `Split into tasks for ${name}`, false, "Split into tasks")}
   </div>`;
   }
-  function stagesView({ profile, order }) {
+  function stagesView({ profile, order, base }) {
     const amounts = allocations(profile);
     const manual = isManual(profile);
     const active = activeKeys({ profile, order });
@@ -1872,7 +2115,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     return `<div class="heading"><h2>Production stages</h2>
       <button class="link" data-do="scale">Level guide ${icon("info", 16)}</button></div>
     <p>Rate each step as it happened, even if you later replaced the result. A level of 6 means AI made more of the important decisions in that step. It doesn’t mean AI did 60% of the work.</p>
-    <p class="subtle stage-help"><strong>0</strong> means you know no AI was used. Choose <strong>Unknown</strong> if you’re unsure. <strong>Skip stage</strong> if it didn’t happen. Its name will appear as not applicable.</p>
+    <p class="subtle stage-help"><strong>0</strong> means ${usesEarlierMethod(base) ? "you know no AI was used." : "no AI beyond access. Count AI edits or generated content at 1 or higher, even if you gave exact instructions."} Choose <strong>Unknown</strong> if you’re unsure. <strong>Skip stage</strong> only if it didn’t happen within this scope. Its name will appear as not applicable.</p>
     <p class="subtle stage-help">Drag the dotted handles or use the arrows to reorder steps.</p>
     <div class="actions stage-buttons">
       <button class="outline small" data-do="templates">${icon("stack", 16)}Templates</button>
@@ -1887,10 +2130,10 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     <div id="number-help" aria-live="polite" hidden></div>
     <p class="subtle">${manual ? "Use whole percentages totaling 100%. Check the total after removing or restoring a stage." : "Each included stage has equal weight."}</p>
     ${skipped.length ? `<div class="removed"><strong>Skipped stages</strong>${skipped.map(
-      (key) => `<button class="outline small" data-restore="${key}" id="restore-${key}">${icon("undo", 15)}Restore ${escape(titleFor(key, profile[key]))}</button>`
+      (key) => `<button class="outline small" data-restore="${key}" id="restore-${key}">${icon("undo", 15)}Restore <bdi dir="auto">${escape(titleFor(key, profile[key]))}</bdi></button>`
     ).join("")}</div>` : ""}
     ${active.length === 1 ? '<p class="subtle last-stage">Keep at least one stage, or switch to Quick badge.</p>' : ""}
-    ${active.map((key, i) => stageView(key, i, profile[key], amounts[key], manual, active.length)).join("")}`;
+    ${active.map((key, i) => stageView(key, i, profile[key], amounts[key], manual, active.length, base)).join("")}`;
   }
   function unfinishedNumbers({ profile, order }) {
     const manual = isManual(profile);
@@ -1971,8 +2214,8 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     }
     function scroll() {
       if (!drag || !drag.handle.isConnected) return cancel();
-      const bar = document.querySelector(".out-bar");
-      const bottom = getComputedStyle(bar).position === "fixed" ? bar.getBoundingClientRect().top : innerHeight;
+      const bar2 = document.querySelector(".out-bar");
+      const bottom = getComputedStyle(bar2).position === "fixed" ? bar2.getBoundingClientRect().top : innerHeight;
       const edge = Math.min(72, bottom / 4);
       const speed = drag.y < edge ? drag.y - edge : Math.max(0, drag.y - bottom + edge);
       if (speed && drag.to >= 0) {
@@ -2095,13 +2338,13 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       setLevel(row, next);
       const get = (suffix) => document.getElementById(`${id}-${suffix}`);
       get("level").value = next ?? "";
-      get("choice").textContent = levelChoice(next);
+      get("choice").textContent = levelChoice(next, state2().base);
       const range = get("range");
       range.value = isRated(next) ? next : 0;
-      range.setAttribute("aria-valuetext", levelChoice(next));
+      range.setAttribute("aria-valuetext", levelChoice(next, state2().base));
       range.parentElement.hidden = !isRated(next);
       get("undo").hidden = !hasRatingUndo(row);
-      get("hint").textContent = guideFor(next);
+      get("hint").textContent = guideFor(next, state2().base);
       get("task").parentElement.hidden = !isRated(next) || !next;
       get("task").value = row.task || "";
       changed2();
@@ -2146,9 +2389,9 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       }
     });
     container2.addEventListener("click", (event) => {
-      const restore = event.target.closest("[data-restore]");
-      if (restore) {
-        const key2 = restore.dataset.restore;
+      const restore2 = event.target.closest("[data-restore]");
+      if (restore2) {
+        const key2 = restore2.dataset.restore;
         restoreStage(state2(), key2);
         draw2(key2);
         const profile = state2().profile;
@@ -2197,7 +2440,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
         }
         case "split": {
           const split = () => {
-            const children = [{ name: `${name} 1`, level: null }, { name: `${name} 2`, level: null }];
+            const children = [{ name: "", level: null }, { name: "", level: null }];
             try {
               splitRow(stage, index, children);
             } catch (error) {
@@ -2218,10 +2461,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
           break;
         }
         case "add": {
-          let number = stage.parts.length + 1;
-          const names = new Set(partTitles(stage.parts).map(nameKey));
-          while (names.has(`task ${number}`)) number++;
-          const added = { level: null, name: `Task ${number}` };
+          const added = { level: null, name: "" };
           if (stage.parts.some((p) => "share" in p)) added.share = 1;
           stage.parts.push(added);
           draw2(`${key}-${stage.parts.length - 1}-name`);
@@ -2255,8 +2495,8 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   // editor/examples.mjs
   var EXAMPLES = [
     {
-      "schemaVersion": "0.1.0-draft.3",
-      "methodologyVersion": "0.1.0-draft.2",
+      "schemaVersion": "0.1.0-draft.4",
+      "methodologyVersion": "0.1.0-draft.3",
       "reportedBy": "creator",
       "work": "Window Seat",
       "scope": "Animation only, excluding the soundtrack",
@@ -2264,8 +2504,8 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       "contribution": "I storyboarded every shot and specified the timing and motion. AI rendered every frame from those instructions."
     },
     {
-      "schemaVersion": "0.1.0-draft.3",
-      "methodologyVersion": "0.1.0-draft.2",
+      "schemaVersion": "0.1.0-draft.4",
+      "methodologyVersion": "0.1.0-draft.3",
       "reportedBy": "creator",
       "work": "A Map of the Night Sky",
       "scope": "Article text, excluding illustrations",
@@ -2281,8 +2521,8 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       }
     },
     {
-      "schemaVersion": "0.1.0-draft.3",
-      "methodologyVersion": "0.1.0-draft.2",
+      "schemaVersion": "0.1.0-draft.4",
+      "methodologyVersion": "0.1.0-draft.3",
       "reportedBy": "creator",
       "work": "Market Walk",
       "scope": "Field recording and mix, excluding cover art",
@@ -2301,14 +2541,37 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
         "revision": { "level": 0, "weight": 20 },
         "editing": { "name": "Mastering", "level": "unknown", "weight": 20 }
       }
+    },
+    {
+      "schemaVersion": "0.1.0-draft.4",
+      "methodologyVersion": "0.1.0-draft.3",
+      "reportedBy": "creator",
+      "work": "Postcard from the Coast",
+      "selectedLabel": "Human-Created",
+      "contribution": "I dictated my own words and chose every edit. The tool transcribed what I said."
+    },
+    {
+      "schemaVersion": "0.1.0-draft.4",
+      "methodologyVersion": "0.1.0-draft.3",
+      "reportedBy": "creator",
+      "work": "Evening Rain",
+      "assessmentStatus": "incomplete",
+      "profile": {
+        "brainstorming": { "level": 0 },
+        "planning": { "level": 0 },
+        "creation": { "level": 0 },
+        "revision": { "level": 0 },
+        "editing": { "name": "Mastering", "level": "unknown" }
+      }
     }
   ];
 
   // editor/formats.mjs
   var markdownEscape = (value) => String(value).replace(/[\\!"#$%&'()*+,\-./:;<=>?@[\]^_`{|}~]/g, "\\$&").replace(/\r\n?|\n/g, "  \n").replace(/^[ \t]+/gm, "");
   function asText(record, markdown = false, layout2 = "card") {
+    const label = displayLabel(record);
     if (layout2 === "line") {
-      const row = `${textScale(record.selectedLabel)} ${record.selectedLabel} · ${statusText(record)} · bot2basics`;
+      const row = `${record.selectedLabel ? textScale(label) + " " : ""}${label} · ${lineStatus(record)} · bot2basics`;
       if (!markdown) return row;
       return `<details><summary>${escape(row)}</summary>
 
@@ -2319,7 +2582,7 @@ ${asText(record, true)}
     const safe = markdown ? markdownEscape : String;
     const lines = [
       `bot2basics · ${statusText(record)}`,
-      markdown ? `**${record.selectedLabel}**` : record.selectedLabel,
+      markdown ? `**${label}**` : label,
       labelMeaning(record),
       safe(record.work)
     ];
@@ -2352,9 +2615,10 @@ ${asText(record, true)}
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(record.work)} · Bot to Basics</title>${tabIcon}</head>
-<body style="background:#f7f4eb;margin:0"><main style="max-width:420px;margin:32px auto;padding:12px">
-${layout2 === "line" ? `<p style="font:16px/1.5 system-ui;overflow-wrap:anywhere">AI disclosure for <strong>${escape(record.work)}</strong><br>${escape(record.selectedLabel)} · ${statusText(record)}<br>Open the line to read the full disclosure.</p>` : ""}
-${embed(record, style2, plain, layout2)}
+<body style="background:#f7f4eb;margin:0;font:100%/1.5 system-ui,sans-serif;color:#282521;overflow-wrap:anywhere"><main style="max-width:420px;margin:32px auto;padding:12px">
+<h1 style="font-size:1.35em;line-height:1.25">AI disclosure for <bdi dir="auto">${escape(record.work)}</bdi></h1>
+${layout2 === "line" ? `<p><strong>${escape(displayLabel(record))}</strong><br>${statusText(record)}${record.scope?.trim() ? `<br>Scope: <bdi dir="auto">${escape(record.scope)}</bdi>` : ""}</p><p>Open the line to read the full disclosure.</p>` : ""}
+${embed(record, style2, plain, layout2, true)}
 </main></body></html>`;
   }
   function download(blob, filename) {
@@ -2409,12 +2673,13 @@ ${embed(record, style2, plain, layout2)}
   var inline = (value) => clean(value).replace(/\s+/gu, " ");
   var sentence = (value) => /[.!?。！？]$/u.test(value) ? value : value + ".";
   function imageText(record, layout2 = "card") {
-    const label = record.selectedLabel;
+    const label = displayLabel(record);
     const title = `Bot to Basics · ${label} · ${statusText(record)}`;
-    const incomplete = isIncomplete(record) ? " Incomplete assessment." : "";
+    const incomplete = isIncomplete(record) && !isUnlabelled(record) ? " Incomplete assessment." : "";
     const meaning = labelMeaning(record);
     if (layout2 === "line") {
-      return { title, alt: `${label}. Creator-reported AI disclosure.${incomplete} ${meaning}`.trim(), full: "" };
+      const detail = scopeMarker(record) ? scopeMarker(record) + ". The accompanying caption gives the scope." : isUnlabelled(record) ? "Some or all steps are unknown. No overall label was chosen." : meaning;
+      return { title, alt: `${label}. Creator-reported AI disclosure.${incomplete} ${detail}`.trim(), full: "" };
     }
     const work = inline(record.work);
     const subject = work.length <= 100 && work.length + label.length + meaning.length + incomplete.length + 45 <= 240 ? ` for “${work}”` : "";
@@ -2518,11 +2783,11 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       y += Math.ceil(size * 0.42);
       if (y > limit) throw Error("This badge is too tall for an image. Choose HTML, Markdown or JSON.");
     }
-    function block(value, size = 15, weight = 425, color = t.ink, indent = 0) {
+    function block(value, size = 15, weight = 425, color = t.ink, indent = 0, centered = false) {
       const available = inner - indent;
       ctx.font = `${weight} ${size}px ${family}`;
       const fits = (s) => ctx.measureText(s).width <= available - 14;
-      const write = (s) => line(s, size, weight, color, margin + indent, "start", available);
+      const write = (s) => line(s, size, weight, color, centered ? width / 2 : margin + indent, centered ? "middle" : "start", available);
       for (const paragraph of value.split(/\r\n?|\n/)) {
         let row = "";
         for (const word of paragraph.split(/\s+/)) {
@@ -2554,12 +2819,14 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     ctx.font = `550 13px ${family}`;
     y += 4;
     line(statusText(record), 13, 550, t.muted, width - margin, "end", inner - logoWidth - 12);
-    content.push(`<g transform="translate(70 ${y + 9})">${scale(record.selectedLabel, style2)}</g>`);
-    y += 91;
+    if (record.selectedLabel) {
+      content.push(`<g transform="translate(70 ${y + 9})">${scale(record.selectedLabel, style2)}</g>`);
+      y += 91;
+    } else y += 22;
     ctx.font = `800 26px ${family}`;
-    line(record.selectedLabel, 26, 800, t.ink, width / 2, "middle", inner);
+    line(displayLabel(record), 26, 800, t.ink, width / 2, "middle", inner);
     y += 7;
-    block(labelMeaning(record), 15, 500, t.muted);
+    block(labelMeaning(record), 15, 500, t.muted, 0, true);
     divider();
     block(record.work, 18, 750);
     if (record.scope?.trim()) block(record.scope, 14, 500, t.muted);
@@ -2594,7 +2861,10 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
           if (row.task) block(row.task, 14, 425, t.muted, 12);
         }
       }
-      if (exclusions(record)) block(exclusions(record), 14, 500, t.muted);
+      if (exclusions(record)) {
+        y += 8;
+        block(exclusions(record), 14, 500, t.muted);
+      }
     }
     const height = y + 22;
     return svgFile(text2, width, height, `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="16" fill="${transparent ? "none" : t.paper}" stroke="${t.ink}" stroke-width="2"/>
@@ -2644,12 +2914,21 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     md: "An expandable one-line summary for GitHub and Markdown editors that allow HTML."
   };
   function showExport(record, style2, layout2, preferences, keepDraft2) {
+    const review = disclosureReview(record);
+    const scopedLine = layout2 === "line" && record.scope?.trim();
     const offline = !["https:", "http:"].includes(location.protocol);
     show("Export badge", `<label>Where will you use your badge?
     <select id="format" aria-describedby="format-info${offline ? " offline-hint" : ""}">${Object.entries(formats).map(([key, [title]]) => `<option value="${key}" ${offline && key === "link" ? "disabled" : ""}>${title}</option>`).join("")}</select></label>
     ${offline ? '<p class="subtle" id="offline-hint">Share links need the online editor. Choose Website or blog to download an HTML badge for offline reading.</p>' : ""}
     <p id="format-info" class="subtle"></p>
-    <label id="fallback"><input type="checkbox" id="emoji"> Use text dots for sites that remove inline SVG</label>
+    ${review ? `<div class="advice" id="label-review"><strong>Optional check</strong>
+      <p>${escape(review)}</p><button class="link" id="explain">Add an explanation</button></div>` : ""}
+    ${scopedLine ? `<div class="advice" id="caption-box">
+      <label for="caption">Caption for a one-line badge</label>
+      <p class="subtle">The short badge says “${scopeMarker(record)}”. Post this caption beside it to explain what’s covered.</p>
+      <textarea dir="auto" id="caption" readonly rows="2"></textarea>
+      <button class="link" id="copy-caption">Copy caption</button></div>` : ""}
+    <label id="fallback"><input type="checkbox" id="emoji"> Use text dots if the graphic disappears on your site.</label>
     <details id="export-content"><summary>Show HTML code</summary>
       <textarea id="code" rows="6" aria-label="Export content" readonly spellcheck="false"></textarea>
     </details>
@@ -2687,6 +2966,15 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     const preview2 = byId("image-preview");
     const contentBox = byId("export-content");
     byId("edit-later").onclick = keepDraft2;
+    if (review) byId("explain").onclick = () => {
+      close();
+      byId("contribution").focus();
+    };
+    if (scopedLine) {
+      const field = byId("caption");
+      field.value = caption(record);
+      byId("copy-caption").onclick = () => copyField(field, field.value);
+    }
     const renderImage = (text2) => imageSVG(record, style2, layout2, text2, { transparent: transparent.checked });
     const options = byId("image-options"), alt = byId("image-alt");
     const suggested = imageText(record, layout2);
@@ -2701,10 +2989,10 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       if (currentURL) URL.revokeObjectURL(currentURL);
       currentURL = null;
     }
-    byId("modal").addEventListener("close", () => {
+    onDismiss(() => {
       revision++;
       revoke();
-    }, { once: true });
+    });
     function describe2() {
       byId("dialog-status").textContent = "";
       const text2 = editedText(suggested, alt.value);
@@ -2732,6 +3020,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       byId("dialog-status").textContent = "";
       byId("format-info").textContent = layout2 === "line" ? lineInfo[format] ?? info : info;
       byId("fallback").hidden = format !== "html";
+      if (scopedLine) byId("caption-box").hidden = ["link", "json"].includes(format);
       code.value = "";
       save.disabled = copy.disabled = page.disabled = true;
       warning.hidden = true;
@@ -2787,9 +3076,8 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       preferences.transparent = transparent.checked;
       update();
     };
-    copy.onclick = async () => {
-      const field = isImage() ? alt : code;
-      const value = isImage() ? describe2().alt : code.value;
+    copy.onclick = () => copyField(isImage() ? alt : code, isImage() ? describe2().alt : code.value);
+    async function copyField(field, value) {
       if (!value) return;
       try {
         await navigator.clipboard.writeText(value);
@@ -2801,7 +3089,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
         field.select();
         tell("Text selected. Use the Copy command on your device.");
       }
-    };
+    }
     async function saveFile(asPage) {
       if (!file) return;
       let output = file;
@@ -2830,7 +3118,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
 
   // editor/draft.mjs
   function readDraft(data) {
-    if (!supportedVersion(data?.draftVersion) || typeof data.detailed !== "boolean" || typeof data.style !== "string" || !Object.hasOwn(THEMES, data.style) || "layout" in data && !["card", "line"].includes(data.layout) || Object.keys(data).some((key) => !["draftVersion", "detailed", "style", "layout", "record"].includes(key))) {
+    if (!supportedVersion(data?.draftVersion) || data.draftVersion !== data.record?.schemaVersion || typeof data.detailed !== "boolean" || typeof data.style !== "string" || !Object.hasOwn(THEMES, data.style) || "layout" in data && !["card", "line"].includes(data.layout) || Object.keys(data).some((key) => !["draftVersion", "detailed", "style", "layout", "record"].includes(key))) {
       throw Error(VERSION_HELP);
     }
     const [error] = draftIssues(data.record);
@@ -2839,7 +3127,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   }
   function draftJSON(state2, style2, layout2 = "card") {
     const data = {
-      draftVersion: VERSION,
+      draftVersion: state2.base.schemaVersion,
       detailed: state2.detailed,
       style: style2,
       ...layout2 === "card" ? {} : { layout: layout2 },
@@ -2927,7 +3215,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   function saveDraft(state2, style2, layout2, started) {
     try {
       const file = new Blob([draftJSON(state2, style2, layout2)], { type: "application/json" });
-      confirmEdit("Save a private draft?", "This file includes unfinished answers and hidden steps. Keep it private. Use Open saved file to resume or Export badge to share.", "Save draft", () => {
+      confirmEdit("Save a private draft?", "Your draft includes unfinished answers and details hidden by Quick badge. Keep it private. Skipped answers are left out. Use Open saved file to resume or Export badge to share.", "Save draft", () => {
         download(file, "bot-to-basics-draft.json");
         started();
       });
@@ -3007,7 +3295,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   function bindReader(hasDraft, edit) {
     const reader = byId("reader");
     const workspace = byId("workspace");
-    function restore() {
+    function restore2() {
       if (location.hash.startsWith("#b2b=")) history.replaceState(null, "", location.pathname + location.search);
       reader.hidden = true;
       workspace.hidden = byId("import").hidden = false;
@@ -3017,7 +3305,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     function use(record, style2, layout2) {
       const replace2 = () => {
         close();
-        restore();
+        restore2();
         edit(record, style2, layout2);
       };
       if (hasDraft()) confirmEdit("Replace your draft?", "This replaces your current work with a copy of the shared disclosure.", "Replace", replace2);
@@ -3025,7 +3313,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     }
     function route() {
       if (!location.hash.startsWith("#b2b=")) {
-        if (!reader.hidden) restore();
+        if (!reader.hidden) restore2();
         return;
       }
       close();
@@ -3034,6 +3322,8 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       const back = hasDraft() ? "Return to your draft" : "Create your own";
       try {
         const { record, style: style2, layout: layout2 } = readLink(location.hash);
+        reader.dataset.style = style2;
+        reader.dataset.methodologyVersion = record.methodologyVersion;
         reader.innerHTML = `<h1>AI disclosure for <bdi>${escape(record.work)}</bdi></h1>
         ${embed(record, style2)}
         <div class="actions"><button id="edit-copy" class="outline">Edit a copy</button>
@@ -3042,9 +3332,10 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
         if (details) details.open = true;
         byId("edit-copy").onclick = () => use(record, style2, layout2);
       } catch {
+        delete reader.dataset.methodologyVersion;
         reader.innerHTML = `<div class="paper"><h1>Link unavailable</h1><p>This link is incomplete or uses a format this editor can’t open. Ask the creator for a new link or a downloaded HTML badge. Keep draft files private.</p><button class="primary" id="new-badge">${back}</button></div>`;
       }
-      byId("new-badge").onclick = restore;
+      byId("new-badge").onclick = restore2;
       const title = reader.querySelector("h1");
       title.tabIndex = -1;
       title.focus({ preventScroll: true });
@@ -3068,6 +3359,8 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   var imageOptions = {};
   var initialHint = byId("save-hint").innerHTML;
   var fields = document.querySelectorAll("[data-field]");
+  var bar = document.querySelector(".out-bar");
+  new ResizeObserver(() => root.style.setProperty("--bar-height", bar.getBoundingClientRect().height + "px")).observe(bar);
   if (root.hasAttribute("data-standalone") && /^https?:$/.test(location.protocol)) {
     const link = byId("offline");
     link.href = "./index.html";
@@ -3127,7 +3420,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     if (panel.innerHTML !== html) panel.innerHTML = html;
   }
   function lineHelp(record) {
-    return `${record.selectedLabel || "Choose a label"} · ${statusText(record)}. Open the line to read the full disclosure.`;
+    return `${displayLabel(record)} · ${lineStatus(record)}. Open the line to read the full disclosure.`;
   }
   function changed(edit = true) {
     if (edit) {
@@ -3137,7 +3430,26 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     byId("reset").hidden = !hasWork;
     byId("quick-info").hidden = state.detailed || state.order.join() === KEYS.join() && JSON.stringify(state.profile) === JSON.stringify(freshProfile());
     byId("jump").hidden = !state.detailed;
-    const record = toRecord(state);
+    if (isUnlabelled(state.base) && !isIncomplete(state)) {
+      delete state.base.assessmentStatus;
+      state.base.selectedLabel = "";
+      notify("All Unknown steps have been resolved. Choose who led the work.");
+    }
+    const source = toRecord(state);
+    const record = previewRecord(source);
+    const earlier = usesEarlierMethod(source);
+    byId("earlier-method").hidden = !earlier;
+    byId("scope-hint").textContent = earlier ? "Check the scope saved with this file." : "Leave blank for the whole work.";
+    byId("access-guide").hidden = earlier;
+    byId("label-rule").hidden = state.detailed && !earlier && isIncomplete(source);
+    byId("show-gaps").hidden = !byId("label-rule").hidden;
+    byId("incomplete-options").hidden = earlier || !isIncomplete(source);
+    byId("incomplete-hint").textContent = earlier ? "" : incompleteHint(source);
+    byId("publish-incomplete").checked = isUnlabelled(source);
+    const warning = quickWarning(state);
+    byId("quick-warning").hidden = !warning;
+    byId("quick-warning").textContent = warning;
+    describe(record);
     const open = preview.querySelector("details")?.open;
     const scroll = preview.querySelector(".bot2basics")?.scrollTop || 0;
     preview.dataset.layout = layout;
@@ -3151,7 +3463,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     const card = preview.querySelector(".bot2basics");
     if (layout === "line" || !record.profile) card.tabIndex = 0;
     card.scrollTop = scroll;
-    if (attempted) errorsFor(record);
+    if (attempted) errorsFor(source);
   }
   function draw(focus, edit = true) {
     container.hidden = !state.detailed;
@@ -3159,17 +3471,17 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     changed(edit);
     if (focus) byId(focus)?.focus();
   }
-  function describe() {
+  function describe(record) {
     LABELS.forEach(([selectedLabel], i) => {
       const description = byId("label-meaning-" + i);
-      const wording = labelMeaning({ selectedLabel, scope: state.base.scope });
+      const wording = labelMeaning({ selectedLabel, scope: record.scope, methodologyVersion: record.methodologyVersion });
       if (description.textContent !== wording) {
         description.textContent = wording;
         description.closest("label").title = wording;
       }
     });
     const definition = byId("definition");
-    definition.textContent = labelMeaning(state.base);
+    definition.textContent = labelMeaning(record);
     definition.hidden = !definition.textContent;
   }
   function sync(isNew = false, saved = false) {
@@ -3185,7 +3497,6 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     for (const el of document.querySelectorAll('input[type="radio"]')) {
       el.checked = el.value === { classification: state.base.selectedLabel, style, layout, mode: state.detailed ? "detailed" : "quick" }[el.name];
     }
-    describe();
     preview.replaceChildren();
     draw(null, false);
   }
@@ -3218,15 +3529,24 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   for (const el of fields) {
     el.oninput = () => {
       state.base[el.dataset.field] = el.value;
-      if (el.dataset.field === "scope") describe();
       changed();
     };
   }
   document.addEventListener("change", (event) => {
     const { name, value } = event.target;
-    if (name === "classification") {
+    if (event.target.id === "publish-incomplete") {
+      if (event.target.checked) {
+        state.base.assessmentStatus = "incomplete";
+        delete state.base.selectedLabel;
+        for (const radio of document.querySelectorAll("[name=classification]")) radio.checked = false;
+      } else {
+        delete state.base.assessmentStatus;
+        state.base.selectedLabel = "";
+      }
+      changed();
+    } else if (name === "classification") {
+      delete state.base.assessmentStatus;
       state.base.selectedLabel = value;
-      describe();
       changed();
     } else if (name === "mode") {
       state.detailed = value === "detailed";
@@ -3250,29 +3570,56 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     attempted = true;
     const record = toRecord(state);
     if (errorsFor(record)) {
+      close();
       problems2.focus();
       notify("Check the highlighted fields before exporting.");
       return;
     }
     imageOptions[layout] ??= {};
-    showExport(record, style, layout, imageOptions[layout], keepDraft);
+    const proceed = () => showExport(record, style, layout, imageOptions[layout], keepDraft);
+    const warning = quickWarning(state);
+    if (!warning) return proceed();
+    show("Check your Quick badge", `<p>${escape(warning)}</p>
+    <p>This is what readers will see.</p>${embed(record, style, false, layout)}
+    <div class="actions confirm"><button class="outline" id="review-steps">Review steps</button>
+      <button class="primary" id="continue-quick">Continue with Quick badge</button></div>`);
+    byId("review-steps").onclick = () => {
+      close();
+      document.querySelector("[name=mode][value=detailed]").click();
+      container.focus();
+    };
+    byId("continue-quick").onclick = proceed;
   }
-  function expand() {
-    const record = toRecord(state);
+  function upgrade() {
+    confirmEdit(
+      "Review with the updated method?",
+      "Your text and ratings will stay. Clear Scope if the badge covers the whole work. Check every step again. Use 0 for access alone and 1 or higher for creative AI help. You’ll need to choose a label again or publish as incomplete if a step is unknown.",
+      "Use updated method",
+      () => {
+        Object.assign(state.base, { schemaVersion: VERSION, methodologyVersion: METHODOLOGY, selectedLabel: "" });
+        sync();
+        byId("label-0").focus();
+        notify("Updated method selected. Review your answers and choose how to share them.");
+      }
+    );
+  }
+  function expand(replace2 = false) {
+    const record = previewRecord(toRecord(state));
     const controls = document.querySelector(".preview-panel .styles").cloneNode(true);
     controls.querySelectorAll("input").forEach((input) => {
       input.name = "preview-style";
       input.checked = input.value === style;
     });
     show("Badge preview", `<div id="preview-controls"><button class="link" data-do="toggle-layout">Switch to ${layout === "card" ? "one line" : "card"}</button></div>
-    <div class="enlarged">${embed(record, style, false, layout)}</div>
+    <div class="enlarged" data-style="${style}">${embed(record, style, false, layout)}</div>
     ${layout === "line" ? `<p class="preview-hint">${escape(lineHelp(record))}</p>` : ""}
-    <div class="actions confirm"><button class="outline" data-do="close">Back to editor</button><button class="primary" data-do="preview-export">Export badge</button></div>`);
+    <div class="actions confirm"><button class="outline" data-do="close">Back to editor</button><button class="primary" data-do="preview-export">Export badge</button></div>`, replace2);
     byId("preview-controls").append(controls);
     controls.onchange = (event) => {
       const proof = document.querySelector(".enlarged");
       const open = proof.querySelector("details")?.open;
       document.querySelector(`[name=style][value="${event.target.value}"]`).click();
+      proof.dataset.style = style;
       proof.innerHTML = embed(record, style, false, layout);
       if (open) proof.querySelector("details").open = true;
     };
@@ -3286,15 +3633,20 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     changed();
   }
   var actions2 = {
-    close,
+    close: dismiss,
     theme: switchTheme,
+    upgrade,
+    "review-scope": () => byId("scope").focus(),
+    "show-gaps": () => byId("publish-incomplete").focus(),
     reset: () => replace(blank(), true),
-    guide: () => guide(),
-    compare: () => guide("compare"),
-    scale: () => guide("scale"),
-    scope: () => guide("scope"),
+    guide: () => guide(null, byId("reader").hidden ? state.base : byId("reader").dataset),
+    compare: () => guide("compare", state.base),
+    scale: () => guide("scale", state.base),
+    scope: () => guide("scope", state.base),
+    access: () => guide("access", state.base),
     import: () => importFile(replace, applyTemplate, (draft) => replace(null, false, draft)),
     draft: keepDraft,
+    "save-incomplete": keepDraft,
     jump: () => {
       container.focus({ preventScroll: true });
       container.scrollIntoView({ block: "start" });
@@ -3315,13 +3667,10 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     expand,
     "toggle-layout": () => {
       document.querySelector("[name=layout]:not(:checked)").click();
-      expand();
+      expand(true);
       document.querySelector("[data-do=toggle-layout]").focus();
     },
-    "preview-export": () => {
-      close();
-      exportBadge();
-    },
+    "preview-export": exportBadge,
     export: exportBadge
   };
   document.addEventListener("click", (event) => {

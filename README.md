@@ -5,30 +5,42 @@
 
 ## [Open the editor ↗](https://yepjules.github.io/bot2basics/)
 
-Make a badge that tells readers who made the creative decisions and how AI helped. No account or installation is needed.
+Make a badge that tells readers who made the creative decisions and how AI helped. It runs in your browser without an account.
 
-1. Enter a **Work title**, or choose **Load example** to explore a finished badge.
-2. Choose **Who led the work?** Select **Compare the five labels** for examples. All other text is optional.
+1. Enter a **Work title**. It’s the only required text. Choose **Load example** to try one of five examples.
+2. Choose **Who led the work?** for a Quick badge. Choose **Detailed assessment** to describe individual steps and any gaps.
 3. Pick **Card** or **One line**, then choose **Export badge** and where you’ll use it.
 
 **To work offline**, open [Download editor](https://yepjules.github.io/bot2basics/#offline), select **Download editor** on the page and open `Bot-to-Basics.html` in your browser. If you have a copy of this repository, open `docs/index.html`.
 
-**To keep editing**, use **Save draft** before closing the tab. Nothing saves automatically. Keep that file private and use **Open saved file** to continue. Export a badge to share.
+**To keep editing**, use **Save draft** before closing the tab. Nothing saves automatically. Your draft includes unfinished answers and details hidden by Quick badge. Keep it private. Skipped answers are left out. Use **Open saved file** to continue.
 
-### How to read a badge
+### What counts as AI help?
 
-The creator chooses the label for the work or part named on the card. It describes who made the main creative decisions. For example, **Human-Led** means people made those decisions and AI helped carry them out. **Incomplete** means the creator doesn’t know whether AI was used for at least one step. Open the full disclosure to see which one.
+You never need to disclose a disability. Tools that only help you read, dictate or communicate your own words count as access. That can include a screen reader, faithful transcription or a communication device speaking a message you chose. Access alone fits **Human-Created** and **0**. If AI also rewrites text, creates material or cleans up a recording, rate that work separately at **1** or higher.
 
-In a detailed disclosure, the 0–10 level describes how much AI decided during a step. A percentage shows how important the step was. The editor never calculates an overall score.
+A **0–10** rating describes how much AI decided at a step. A percentage shows the step’s importance. The creator chooses the label. The editor never calculates an overall score.
+
+Earlier files keep their original meaning. Choose **Use updated method** to review your answers and make a fresh choice.
+
+### What if a step is unknown?
+
+Choose **Unknown** for a step that happened when you can’t confirm AI use. **Skip stage** is for a step that didn’t happen within the stated scope.
+
+- Choose **Publish as incomplete** to show the known steps, gaps and weights without an overall label. Try **Evening Rain** to see this. Use this option when some steps are unknown and none confirms AI help beyond access.
+- If you know AI helped on another step, you can choose a supported label. The badge still says **Incomplete** and the full card names the unknown steps. Try **Market Walk**.
+- A Quick badge leaves out detailed answers. Review any warning before sharing it.
 
 ### Sharing a badge
 
-Use **Website or blog** for HTML, **Social post** for PNG, or **Email or caption** for plain text. A one-line HTML badge expands when readers open it. A static image needs the details alongside it. Paste the suggested alt text into the publishing site’s alt field and include **Full description (.txt)** nearby.
-
-Use **Send a link** in the online editor to share the full disclosure. The link and full cards include public notes. Remove anything private before exporting.
+- **HTML** lets readers open a one-line badge to read the full disclosure. Use text dots if the graphic disappears on your site.
+- Leave **Scope** blank for the whole work. **Part only** means the badge covers a named part. Older files with a scope say **See scope**. Use **Copy caption** to share the title, scope and label or status beside a one-line image.
+- **PNG and SVG** have solid backgrounds by default. Check **Transparent background** to remove the fill in either layout. Use Light or Mono on light surfaces and Dark on dark surfaces.
+- **Alt text** is suggested for both images. Edit it as needed and paste it into the publishing site’s alt field. For offline reading, choose **Image with alt text (.html)**. Include **Full description (.txt)** beside the image.
+- **Send a link** in the online editor shares the full disclosure. Anyone with the link can read it. Remove private details before exporting. A public note travels in full cards and card image files even if you change the short alt text.
 
 ## License
 
-Bot to Basics is dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). You can use, change and share it, including commercially, without giving credit. You keep your rights in your own work and disclosures.
+Bot to Basics is dedicated to the public domain under [CC0 1.0 Universal](./LICENSE). You can use, change and share it, including commercially, without giving credit. You keep your rights in your own work and disclosures.
 
 The Dyekon, Dyekon Text and Dyekon Mono webfonts in the editor are © 2026 Life Nerds LLC and licensed separately under the [SIL Open Font License 1.1](https://openfontlicense.org/). The download includes the fonts and their license.
