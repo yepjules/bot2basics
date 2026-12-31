@@ -16,7 +16,8 @@ Use **Save draft** before closing the tab. You can reopen the file with **Import
 ### Sharing a badge
 
 - **HTML** lets readers open a one-line badge to read the full disclosure.
-- **PNG and SVG** use suggested alt text unless you write your own. Paste the alt text into the publishing site’s alt field too. For offline reading, choose **Image with alt text (.html)**.
+- **PNG and SVG** have a solid background by default. Check **Transparent background** to remove the fill from either layout. Use Light or Mono on light surfaces and Dark on dark surfaces.
+- **Alt text** is suggested for both images. You can edit it before downloading. Paste it into the publishing site’s alt field too. For offline reading, choose **Image with alt text (.html)**.
 - **Share link** includes the full disclosure. Anyone with the link can read it.
 
 [Project notes](../README.md) · [CC0 1.0 license](../LICENSE)
