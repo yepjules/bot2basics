@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-standalone>
 <head>
   <meta charset="utf-8">
   <!-- Bot to Basics is dedicated to the public domain under CC0 1.0 Universal.
@@ -382,6 +382,9 @@ footer a svg { width: 1.1em; height: 1.1em; }
 #reader { margin: 48px auto; max-width: 600px; }
 #reader .paper { padding: var(--pad); }
 #reader p { margin: 12px 0 20px; }
+#reader h1 { overflow-wrap: anywhere; font-size: clamp(1.65rem,5vw,2.35rem); }
+#reader .bot2basics { font-size: 1rem !important; }
+#reader .bot2basics summary { min-height: 44px; }
 #reader .bot2basics { margin: 22px auto; box-shadow: 4px 4px 0 var(--ink); }
 #reader .actions { justify-content: center; }
 
@@ -441,6 +444,11 @@ footer a svg { width: 1.1em; height: 1.1em; }
 }
 @media (max-width: 640px) {
   nav button span { display: none; }
+  .header-row:has(#draft:not([hidden])) { gap: 4px; }
+  nav:has(#draft:not([hidden])) { width: 100%; gap: 4px 8px; justify-content: space-between; }
+  nav #draft.quiet, nav #import.quiet { width: auto; max-width: 100%; gap: 5px; }
+  #draft span, #import span { display: inline; }
+  #draft, #import { font-size: .87rem; }
   nav .quiet { min-width: 38px; padding: 0; }
   #theme { margin: 0; border: 0; }
   .brand { max-width: 170px; }
@@ -455,6 +463,8 @@ footer a svg { width: 1.1em; height: 1.1em; }
   .out-bar .mobile-preview, .out-bar .primary { padding-inline: 8px; gap: 6px; font-size: .94rem; }
   :root { --pad: 14px; --shadow: 3px 3px 0 var(--ink); }
   nav .quiet, nav .square { width: 34px; min-width: 34px; }
+  nav #draft i, nav #import i { display:none; }
+  #preview-controls .styles label { padding-inline: 6px; }
   .canvas { padding-inline: 18px; }
   .styles label { font-size: .79rem; padding-inline: 6px; }
 }
@@ -531,7 +541,20 @@ input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; t
 }
 .classification { margin-top: 24px; container-type: inline-size; }
 .classification:has([aria-invalid]) legend { color: var(--danger); }
-.classification legend { margin-bottom: 14px; }
+.classification legend { margin-bottom: 5px; }
+#label-intro { margin-bottom: 12px; }
+#save-info { margin-bottom: 18px; }
+#offline { margin-top: 3px; }
+#offline:target { outline: 3px solid var(--ring); outline-offset: 3px; }
+#save-info p + p, #note-hint, #quick-gaps p { margin-top: 6px; }
+#quick-gaps .link { display: flex; text-align: left; overflow-wrap: anywhere; max-width: 100%; }
+#quick-info { font-weight: 700; }
+#preview-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+#preview-controls .styles { margin: 0; max-width: 100%; }
+#preview-controls .styles label { padding-inline: 10px; }
+.enlarged:has(details[open]) + .preview-hint { display: none; }
+.preview-hint { text-align: center; }
+.guide-row p { margin-top: 5px; }
 .choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .choices label {
   border: 1.5px solid var(--control);
@@ -561,8 +584,9 @@ input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; t
   box-shadow: inset 0 0 0 1px var(--black), var(--small-shadow);
   color: var(--black);
 }
-.choices label:has(:checked)::after {
-  content: '✓';
+.choice-check { display: none; }
+.choices label:has(:checked) .choice-check {
+  font-style: normal;
   display: grid;
   place-items: center;
   position: absolute;
@@ -667,7 +691,50 @@ dialog { scroll-padding-top: 72px; }
   cursor: pointer;
 }
 #transparent { width: 20px; height: 20px; flex: none; margin: 0; cursor: pointer; }
-#export-image { display: block; width: 100%; max-height: 24svh; object-fit: contain; }
+@media (min-width: 950px) {
+  dialog:has(#image-options:not([hidden])) { width: min(1030px, 100% - 52px); }
+  #dialog-body:has(#image-options:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    column-gap: 26px;
+    align-items: start;
+  }
+  #dialog-body:has(#image-options:not([hidden])) > * { grid-column: 1; min-width: 0; }
+  #dialog-body:has(#image-options:not([hidden])) #image-preview {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    max-height: min(65svh, 640px);
+    margin-top: 0;
+    position: sticky;
+    top: 86px;
+  }
+  #dialog-body:has(#image-options:not([hidden])) #export-actions { grid-column: 1 / -1; }
+}
+#image-preview { overflow: auto; max-height: min(43svh,26rem); padding: 6px; border: 1px solid var(--line); }
+#export-image { display: block; width: 100%; max-width: 460px; height: auto; margin: auto; }
+#export-content { margin-top: 8px; }
+#export-content summary { padding-block: 6px; }
+#export-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  border-top: var(--key);
+  padding-block: 12px;
+  gap: 8px;
+  z-index: 1;
+}
+dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
+#dialog-body:has(#export-actions) { padding-bottom: 0; }
+#dialog-body #offline-hint { margin-top: 6px; }
+#dialog-body #format-info { margin-top: 10px; }
+#dialog-body .alternatives { flex-wrap: wrap; }
+@media (max-height: 500px) {
+  #export-actions, dialog:has(#export-actions) .dialog-head { position: static; }
+}
+@media (max-width: 420px) {
+  #export-actions button { font-size: .87rem; padding-inline: 7px; gap: 4px; }
+  #export-actions svg { display: none; }
+}
 #export-image:not([data-surface="solid"]) {
   --tile: #e8e2d6;
   --base: var(--cream);
@@ -680,6 +747,13 @@ dialog { scroll-padding-top: 72px; }
 #image-options .heading { flex-wrap: wrap; gap: 0 6px; }
 #image-options .small { padding-inline: 0; }
 #image-alt { margin: 3px 0 8px; }
+#alt-hint + p { margin-top: 8px; }
+#image-options .alternatives { margin-top: 10px; }
+@media (max-width: 500px) {
+  .guide-row { align-items: flex-start; gap: 8px; }
+  .guide-row svg { width: 42px; }
+  .guide-row div { min-width: 0; overflow-wrap: anywhere; }
+}
 .alternatives { margin-top: 4px; gap: 0 18px; }
 .alternatives .link { font-size: .85rem; text-align: left; }
 #dialog-body .alert { color: var(--danger); font-weight: 550; }
@@ -700,7 +774,7 @@ dialog { scroll-padding-top: 72px; }
   .choices label { min-height: 48px; flex-direction: row; justify-content: start; padding: 4px 12px; gap: 15px; font-size: 1rem; }
   .choices label svg { width: 52px; height: 39px; }
   .choices label::before { content: ''; width: 16px; height: 16px; border: 1.5px solid var(--control); border-radius: 50%; order: 1; margin-left: auto; }
-  .choices label:has(:checked)::after { content: none; }
+  .choices label:has(:checked) .choice-check { display: none; }
   .choices label:has(:checked)::before { box-shadow: inset 0 0 0 3px var(--gold); background: var(--black); border-color: var(--black); }
   .heading h2, h2, .classification legend { font-size: 1.27rem; }
   #dialog-body { padding: 18px 16px; }
@@ -809,11 +883,14 @@ dialog { scroll-padding-top: 72px; }
 }
 .slider { font-family: var(--mono); display: grid; grid-template-columns: auto auto; justify-content: space-between; font-size: .78rem; font-weight: 610; gap: 0; font-variant-numeric: tabular-nums; }
 .slider input { grid-column: 1/-1; width: 100%; min-width: 0; height: 30px; margin: 0; }
-.slider.unrated { color: var(--muted); }
-.slider.unrated input { accent-color: var(--control); }
+.stage-help { margin-block: 8px; }
+[data-stage-action=undo] { margin: 6px 8px 6px 0; }
+#number-help { padding: 10px 14px; border-left: 4px solid var(--gold); background: var(--faint); }
+#number-help .link { display: flex; text-align: left; margin-top: 5px; max-width: 100%; overflow-wrap: anywhere; }
+#number-help p + p { margin-top: 8px; }
 .task { display: block; margin-top: 12px; }
 .part { padding: 12px 0 8px 16px; border-left: 3px solid var(--gold); margin-top: 14px; }
-.part-name { display: grid; align-items: end; grid-template-columns: minmax(0, 1fr) max(90px,3.75rem); gap: 12px; margin-block: 6px 12px; }
+.part-name { display: grid; align-items: end; grid-template-columns: minmax(0, 1fr) max(105px,6.8rem); gap: 12px; margin-block: 6px 12px; }
 .task-actions { gap: 16px; flex-wrap: wrap; }
 @container (max-width: 31rem) {
   .rating { grid-template-columns: minmax(0,1fr); gap: 5px; }
@@ -827,7 +904,7 @@ dialog { scroll-padding-top: 72px; }
 @media(max-width: 550px) {
   .controls { gap: 0; }
   .part { padding-left: 6px; }
-  .part-name { grid-template-columns: minmax(0, 1fr) max(74px,3.75rem); }
+  .part-name { grid-template-columns: minmax(0, 1fr) max(82px,5.2rem); }
   .weights { padding: 12px; }
 }
 
@@ -839,8 +916,8 @@ dialog { scroll-padding-top: 72px; }
     <div class="frame header-row">
       <div class="brand" id="logo">Bot to Basics</div>
       <nav aria-label="Editor tools">
-        <button class="quiet" data-do="draft" id="draft" aria-label="Save draft" title="Save draft" hidden><i data-icon="save"></i><span>Save draft</span></button>
-        <button class="quiet" data-do="import" id="import" aria-label="Import JSON" title="Import JSON"><i data-icon="import"></i><span>Import JSON</span></button>
+        <button class="quiet" data-do="draft" id="draft" aria-label="Save draft" title="Save draft"><i data-icon="save"></i><span>Save draft</span></button>
+        <button class="quiet" data-do="import" id="import" aria-label="Open saved file" title="Open saved file"><i data-icon="import"></i><span>Open saved file</span></button>
         <button class="quiet" data-do="guide" aria-label="How it works" title="How it works"><i data-icon="help"></i><span>How it works</span></button>
         <button id="theme" class="quiet square" data-do="theme" aria-label="Toggle dark mode"></button>
       </nav>
@@ -869,6 +946,12 @@ dialog { scroll-padding-top: 72px; }
             <label><input type="radio" name="mode" value="detailed"><i data-icon="sliders"></i>Detailed<span class="wide"> assessment</span></label>
           </fieldset>
           <div class="fields">
+            <div id="save-info">
+              <p id="save-hint" class="subtle">No account or upload. Nothing saves automatically. Use <strong>Save draft</strong> to keep editing.</p>
+              <a id="offline" class="button link" download="Bot-to-Basics.html" aria-label="Download editor for offline use" hidden><i data-icon="download"></i>Download editor</a>
+              <p id="quick-info" class="subtle" hidden>Quick badge leaves out your detailed answers. A private draft keeps them.</p>
+              <div id="quick-gaps" hidden></div>
+            </div>
             <div class="heading"><h2>About the work</h2><button class="link" data-do="jump" id="jump" hidden>Stages <i data-icon="down"></i></button></div>
             <div class="work-grid">
               <label for="work">Work title <span class="subtle" aria-hidden="true">Required</span>
@@ -878,18 +961,21 @@ dialog { scroll-padding-top: 72px; }
                 <input id="scope" data-field="scope" placeholder="e.g. Article text only" autocomplete="off" dir="auto">
               </div>
             </div>
-            <fieldset class="classification">
+            <fieldset class="classification" aria-describedby="label-intro">
               <legend>Who led the work? <span class="subtle">Choose one</span></legend>
+              <p class="subtle" id="label-intro">Base your choice on who made the main creative decisions in the finished work.</p>
               <div class="choices" id="choices"></div>
               <p class="subtle" id="definition" aria-live="polite"></p>
+              <button class="link" data-do="compare">Compare the five labels</button>
             </fieldset>
             <div class="description">
               <label for="contribution">What did AI do? <span class="subtle">Optional</span></label>
               <textarea id="contribution" rows="3" data-field="contribution" placeholder="Describe what AI helped with, or state that you didn’t use AI." dir="auto"></textarea>
-              <button class="link" id="add-note" data-do="note"><i data-icon="plus"></i>Add a note</button>
+              <button class="link" id="add-note" data-do="note"><i data-icon="plus"></i>Add a public note</button>
               <div id="notes" hidden>
-                <label for="note">Creator note <span class="subtle">Optional</span></label>
-                <textarea data-field="note" id="note" rows="2" dir="auto" placeholder="Add context about your process or your choice of label."></textarea>
+                <label for="note">Public note <span class="subtle">Optional</span></label>
+                <textarea data-field="note" id="note" rows="2" dir="auto" placeholder="Add context about your process or your choice of label." aria-describedby="note-hint"></textarea>
+                <p class="subtle" id="note-hint">Full disclosures include this note, even in card image metadata. Only include details you want to share.</p>
                 <button class="link" data-do="remove-note">Remove note</button>
               </div>
             </div>
@@ -925,7 +1011,7 @@ dialog { scroll-padding-top: 72px; }
             <button class="outline mobile-preview" data-do="expand"><i data-icon="eye"></i>Preview</button>
             <button class="primary" data-do="export" id="export"><i data-icon="download"></i>Export badge</button>
           </div>
-          <p class="privacy"><i data-icon="lock"></i>Your work stays in this browser.</p>
+          <p class="privacy"><i data-icon="lock"></i>Only share details you want others to read.</p>
         </aside>
       </div>
     </div>
@@ -1042,6 +1128,7 @@ dialog { scroll-padding-top: 72px; }
   var VERSION = "0.1.0-draft.3";
   var METHODOLOGY = "0.1.0-draft.2";
   var supportedVersion = (version) => version === VERSION || version === "0.1.0-draft.2";
+  var VERSION_HELP = "This editor can’t open this version of the file. Ask the creator for a newer export.";
   var STAGES = {
     brainstorming: ["Brainstorming", "Who came up with the ideas?"],
     planning: ["Planning", "Who decided on the structure and approach?"],
@@ -1051,12 +1138,16 @@ dialog { scroll-padding-top: 72px; }
   };
   var KEYS = Object.keys(STAGES);
   var LABELS = [
-    ["Human-Created", "People made this work without AI assistance."],
-    ["Human-Led", "People directed the work. AI helped or followed instructions."],
-    ["Collaborative", "People and AI shared major creative decisions. Neither clearly led."],
-    ["Bot-Led", "AI made most defining choices. People shaped the result through direction or revision."],
-    ["Bot-Generated", "AI decided the direction and content with minimal human input."]
+    ["Human-Created", "People made this work without AI."],
+    ["Human-Led", "People made the main creative decisions. AI helped carry them out."],
+    ["Collaborative", "People and AI both made major creative decisions. Neither clearly led."],
+    ["Bot-Led", "AI made most of the main decisions. People shaped the result through direction, selection or revision."],
+    ["Bot-Generated", "AI chose the direction and content with little input from people."]
   ];
+  function labelMeaning({ selectedLabel, scope }) {
+    if (selectedLabel === "Human-Created" && scope?.trim()) return "People made this part of the work without AI.";
+    return LABELS.find(([label]) => label === selectedLabel)?.[1] || "";
+  }
   var LEVELS = [
     ["No AI used", "People did this step without AI."],
     ["AI followed directions", "A person specified exactly what to do. AI followed those instructions."],
@@ -1087,7 +1178,7 @@ dialog { scroll-padding-top: 72px; }
   }
   var isRated = (level) => Number.isInteger(level) && level >= 0 && level <= 10;
   var levelText = (level) => isRated(level) ? `Level ${level}` : level === NA ? "Not applicable" : level === UNKNOWN ? "Unknown" : "Unrated";
-  var levelChoice = (level) => isRated(level) ? `${level} — ${LEVELS[level][0]}` : levelText(level);
+  var levelChoice = (level) => level == null ? "Choose a level" : isRated(level) ? `${level} — ${LEVELS[level][0]}` : levelText(level);
   var rowsOf = (stage) => stage.parts || [stage];
   var activeKeys = ({ order, profile }) => order.filter((key) => profile[key].level !== NA);
   var isIncomplete = (record) => Object.values(record.profile || {}).some(
@@ -1128,15 +1219,23 @@ dialog { scroll-padding-top: 72px; }
     }
     return record;
   }
+  var validWeight = (n) => Number.isInteger(n) && n >= 1 && n <= 100;
+  var validShare = (n) => Number.isSafeInteger(n) && n >= 1;
   function allocations(profile) {
+    const manual = isManual(profile);
     const count = Object.values(profile).filter((s) => s.level !== NA).length;
     return Object.fromEntries(KEYS.map((key) => {
       const stage = profile[key];
-      return [key, stage.level === NA ? 0 : stage.weight ?? 100 / count];
+      if (stage.level === NA) return [key, 0];
+      if (!manual) return [key, 100 / count];
+      return [key, validWeight(stage.weight) ? stage.weight : null];
     }));
   }
   function percentages(stage, weight) {
     const rows = rowsOf(stage);
+    if (!Number.isFinite(weight) || rows.some((p) => "share" in p && !validShare(p.share))) {
+      return rows.map(() => null);
+    }
     const total = rows.reduce((sum, part) => sum + (part.share ?? 1), 0);
     return rows.map((part) => total ? weight * ((part.share ?? 1) / total) : 0);
   }
@@ -1153,8 +1252,17 @@ dialog { scroll-padding-top: 72px; }
       else profile[key].weight = profile[key].level === NA ? 0 : Math.floor(100 / active.length) + (extra-- > 0 ? 1 : 0);
     }
   }
+  var previousRatings = /* @__PURE__ */ new WeakMap();
+  var hasRatingUndo = (row) => previousRatings.has(row);
+  function undoRating(row) {
+    const previous = previousRatings.get(row);
+    if (!previous) return;
+    Object.assign(row, previous);
+    previousRatings.delete(row);
+  }
   function setLevel(row, next) {
     if (row.level === next) return;
+    if (row.task?.trim()) previousRatings.set(row, { level: row.level, task: row.task });
     row.level = next;
     delete row.task;
   }
@@ -1177,10 +1285,29 @@ dialog { scroll-padding-top: 72px; }
       return { ...p, share: n };
     });
   }
+  function splitRow(stage, index, children) {
+    if (stage.parts) {
+      const prior = stage.parts;
+      const next = subdivide(prior, index, children);
+      prior.forEach((row, i) => {
+        if (i !== index && hasRatingUndo(row)) {
+          previousRatings.set(next[i < index ? i : i + children.length - 1], previousRatings.get(row));
+        }
+      });
+      stage.parts = next;
+    } else {
+      previousRatings.delete(stage);
+      stage.parts = children;
+      delete stage.level;
+      delete stage.task;
+    }
+  }
   function removePart(stage, index) {
     stage.parts.splice(index, 1);
     if (stage.parts.length === 1) {
-      const [{ level, task, name }] = stage.parts;
+      const [last] = stage.parts;
+      const { level, task, name } = last;
+      if (hasRatingUndo(last)) previousRatings.set(stage, previousRatings.get(last));
       delete stage.parts;
       stage.level = level;
       if (task !== void 0) stage.task = task;
@@ -1218,8 +1345,9 @@ dialog { scroll-padding-top: 72px; }
     if (excluded.level !== NA) return;
     const stage = removed.get(excluded) || { level: null };
     if (excluded.name) stage.name = excluded.name;
-    if (isManual(profile)) stage.weight ??= 1;
-    else delete stage.weight;
+    if (isManual(profile)) {
+      if (!("weight" in stage)) stage.weight = 1;
+    } else delete stage.weight;
     profile[key] = stage;
     removed.delete(excluded);
   }
@@ -1273,6 +1401,16 @@ dialog { scroll-padding-top: 72px; }
   function statusText(record) {
     return "Creator-reported" + (isIncomplete(record) ? " · Incomplete" : "");
   }
+  function uncertainty(record) {
+    if (!isIncomplete(record)) return "";
+    const unknown = [];
+    for (const { title, rows } of breakdown(record)) {
+      for (const row of rows) {
+        if (row.level === UNKNOWN) unknown.push(row.name ? `${title} (${row.name})` : title);
+      }
+    }
+    return "AI use is unknown for " + unknown.join(", ") + ".";
+  }
   function textScale(label) {
     return `${HUMAN} ${LABELS.map(([name]) => name === label ? "◉" : "○").join("─")} ${BOT}`;
   }
@@ -1320,12 +1458,12 @@ dialog { scroll-padding-top: 72px; }
     const groups = breakdown(record).map(({ title, weight, rows }) => {
       const details = rows.map(({ name, level, rating: rating2, task, weight: partWeight }) => {
         const dots = !plain && isRated(level) ? `<svg aria-hidden="true" viewBox="0 0 176 16" width="176" height="16" style="display:block;max-width:100%;height:auto;margin:5px 0;forced-color-adjust:auto">${levelScale(level, t)}</svg>` : "";
-        return `<div style="margin:6px 0 0;white-space:pre-wrap">${name ? escape(name) + " · " + escape(partWeight) + " · " : ""}${rating2}${dots}${task ? (dots ? "" : " — ") + escape(task) : ""}</div>`;
+        return `<div style="margin:6px 0 0;padding-inline-start:${name ? 16 : 0}px;white-space:pre-wrap">${name ? escape(name) + " · " + escape(partWeight) + " · " : ""}${rating2}${dots}${task ? (dots ? "" : " — ") + escape(task) : ""}</div>`;
       }).join("");
       return `<div style="border-top:1px solid ${t.line};padding:10px 0"><strong style="color:inherit">${escape(title)} · ${escape(weight)}</strong>${details}</div>`;
     }).join("");
     const skipped = exclusions(record);
-    const content = `<div style="color:${t.muted};margin:8px 0 12px">${DISCLAIMER} Weights show each stage’s importance.</div>${groups}${skipped ? `<div style="color:${t.muted};margin-top:8px">${escape(skipped)}</div>` : ""}`;
+    const content = `<div style="color:${t.muted};margin:8px 0 12px">${DISCLAIMER} Weights show each stage’s importance. Tasks divide that weight.</div>${groups}${skipped ? `<div style="color:${t.muted};margin-top:8px">${escape(skipped)}</div>` : ""}`;
     if (expanded) return `<div style="margin-top:14px"><strong>Production stages</strong>${content}</div>`;
     return `<details style="text-align:left;margin:14px 0 0;border-top:1px solid ${t.line};color:inherit"><summary style="display:list-item;cursor:pointer;font-weight:700;padding:12px 0 0;list-style-position:inside;color:inherit">Production stages</summary>${content}</details>`;
   }
@@ -1335,17 +1473,21 @@ dialog { scroll-padding-top: 72px; }
     const label = record.selectedLabel || "Choose a label";
     const graphic = plain ? `<div aria-hidden="true" style="font-size:21px;line-height:2;letter-spacing:1px;${theme2 === "mono" ? "filter:grayscale(1)" : ""}">${textScale(label)}</div>` : `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto;forced-color-adjust:auto">${scale(label, theme2)}</svg>`;
     const paragraph = (value) => `<div dir="auto" style="white-space:pre-wrap;margin-top:8px">${escape(value)}</div>`;
+    const meaning = labelMeaning(record);
+    const unknown = uncertainty(record);
     const card = `<div class="bot2basics" role="group" aria-label="AI disclosure" style="box-sizing:border-box;width:100%;max-width:420px;min-width:0;padding:20px 6%;padding-inline:clamp(12px,5%,24px);background:${t.paper};color:${t.ink};border:1.5px solid ${t.ink};border-radius:14px;font:14px/1.48 system-ui,sans-serif;letter-spacing:normal;text-align:left;overflow-wrap:anywhere">
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin:0 0 12px">
     ${plain ? '<strong style="font-size:16px;letter-spacing:-.02em">bot2basics</strong>' : wordmark(theme2)}
     <span style="font-size:12px;font-weight:550;color:${t.muted}">${statusText(record)}</span>
   </div>
   <div style="text-align:center">${graphic}
-    <div style="font-size:clamp(20px,1.6em,26px);font-weight:775;line-height:1.2;letter-spacing:-.016em;margin:5px 0 16px">${escape(label)}</div>
+    <div style="font-size:clamp(20px,1.6em,26px);font-weight:775;line-height:1.2;letter-spacing:-.016em;margin:5px 0 10px">${escape(label)}</div>
+    ${meaning ? `<div style="color:${t.muted};margin:0 0 14px">${escape(meaning)}</div>` : ""}
   </div>
   <div style="border-top:1px dashed ${t.line};padding-top:14px">
     <div dir="auto" style="font-size:16px;font-weight:750;white-space:pre-wrap">${escape(title)}</div>
     ${record.scope?.trim() ? `<div dir="auto" style="color:${t.muted};white-space:pre-wrap">${escape(record.scope)}</div>` : ""}
+    ${unknown ? `<div style="margin-top:8px;font-weight:650">${escape(unknown)}</div>` : ""}
     ${record.contribution?.trim() ? paragraph(record.contribution) : ""}
     ${record.note?.trim() ? paragraph(record.note) : ""}
   </div>
@@ -1392,8 +1534,20 @@ dialog { scroll-padding-top: 72px; }
     return `<div class="actions confirm"><button class="quiet" type="button" data-do="close">Cancel</button>
     <button class="primary" id="proceed">${escape(label)}</button></div>`;
   }
-  function confirmEdit(title, description, label, run) {
-    show(title, `<p>${escape(description)}</p>${actions(label)}`);
+  function confirmEdit(title, description, label, run, previousText = "") {
+    const copy = previousText.trim() ? `<label>Copy anything you want to keep
+    <textarea id="previous-answer" readonly dir="auto" rows="3"></textarea></label>
+    <button id="select-answer" class="link">Select description</button>` : "";
+    show(title, `<p>${escape(description)}</p>${copy}${actions(label)}`);
+    if (copy) {
+      const field = byId("previous-answer");
+      field.value = previousText;
+      byId("select-answer").onclick = () => {
+        field.focus();
+        field.select();
+        tell("Text selected. Use the Copy command on your device.");
+      };
+    }
     byId("proceed").onclick = () => {
       close();
       run();
@@ -1413,7 +1567,21 @@ dialog { scroll-padding-top: 72px; }
     };
   }
   var levelList = `<p>${DISCLAIMER}</p><ol start="0" class="guidelist">${LEVELS.map(([short, detail]) => `<li><strong>${short}</strong><br>${detail}</li>`).join("")}</ol>`;
+  var articles = [
+    "You wrote and edited an article without AI.",
+    "You chose the argument and evidence. AI tightened a few paragraphs.",
+    "You chose the argument. AI proposed a structure and a counterargument that shaped the final piece.",
+    "AI chose the angle and structure. You selected evidence and rewrote the ending.",
+    "You asked for an article on a topic and accepted what AI wrote."
+  ];
+  var comparisons = LABELS.map(([label, description], i) => `<div class="guide-row">${portrait(i)}<div><strong>${label}</strong>${description}
+    <p class="subtle">${articles[i]}</p></div></div>`).join("");
   function guide(section) {
+    if (section === "compare") return show(
+      "Compare the five labels",
+      `<p>Imagine five ways to write the same article. Who made the decisions that shaped the finished piece?</p>${comparisons}
+    <p>Choose the label for the part your badge covers. If you’re unsure, save a draft and come back later.</p>`
+    );
     if (section === "scale") return show("AI control levels", levelList);
     if (section === "scope") return show(
       "What does scope mean?",
@@ -1421,20 +1589,20 @@ dialog { scroll-padding-top: 72px; }
     );
     show("How it works", `<p>For a <strong>quick badge</strong>, enter a work title and choose who led the work. All other text is optional. Choose <strong>detailed assessment</strong> to rate individual production stages. Switching to quick keeps those ratings here but omits them from exports.</p>
     <h3>Choose who made the creative decisions</h3>
-    ${LABELS.map(([label, description], i) => `<div class="guide-row">${portrait(i)}<div><strong>${label}</strong>${description}</div></div>`).join("")}
+    <p>These examples compare five ways to write the same article.</p>${comparisons}
     <p>A person can direct every shot while a model renders every frame. You can add what AI produced under “What did AI do?” Disclosures are self-reported.</p>
     <h3>Choose a layout</h3>
     <p>Use Card for a full disclosure or One line for a byline. Readers can open a one-line HTML badge or GitHub Markdown summary to see the details. A one-line image or text badge shows just the summary. Place the details nearby.</p>
     <p>To remove the background, choose PNG or SVG and check Transparent background. Use Light or Mono on a light surface and Dark on a dark surface. The checkerboard is only in the preview.</p>
-    <p>For a PNG or SVG, review the suggested alt text and copy it into the publishing site’s alt text field. With a detailed card, include the full text description nearby. To share the image with its alt text offline, choose Image with alt text (.html). Alt text edits and the background choice apply to both image formats until you close the export window.</p>
+    <p>For a PNG or SVG, review the suggested alt text and copy it into the publishing site’s alt text field. With a detailed card, include the full text description nearby. To share the image with its alt text offline, choose Image with alt text (.html). Alt text and transparency stay with this layout while the disclosure is unchanged. Editing alt text leaves the public note and full card description intact.</p>
     <details><summary>Detailed ratings and weights</summary>${levelList}
       <p>Drag the dotted handles or use the arrow buttons to move stages and tasks. Tasks stay within their stage.</p>
-      <p>Remove skips a stage that did not happen. Restore brings its answers back while you have this draft open. Saved files keep the stage name and mark it as not applicable, without those answers.</p>
-      <p>Unknown keeps a stage’s weight and marks the profile incomplete. Weights describe the importance of each stage. They never select your badge.</p>
-      <p>For Human-Created, rate every applicable task zero. All other detailed labels need at least one positive rating. AI task descriptions belong to the specific rating and clear when you change it.</p>
+      <p>Choose Skip stage when a step didn’t happen. Restore brings its answers back while you have this draft open. Saved files keep the stage name and mark it as not applicable, without those answers.</p>
+      <p>Rate each step as it happened, even if the output was discarded. Unknown keeps a step’s weight and marks the assessment incomplete. Weights describe importance. A task’s relative share divides its stage’s weight. You choose the badge.</p>
+      <p>For Human-Created, rate every applicable task zero. All other detailed labels need at least one positive rating. A rating change clears its description. Use Undo rating change to bring back both before closing this draft.</p>
     </details>
     <details><summary>Saving and privacy</summary>
-      <p>The editor works in your browser with no account or server upload. Save draft downloads a private working file with all answers, including hidden stages. Export JSON for a finished disclosure. Import JSON reopens either file. Nothing is saved automatically.</p>
+      <p>The editor works in your browser with no account or server upload. Save draft downloads a private working file with all answers, including hidden stages. Export JSON for a finished disclosure. Open saved file reopens either type of JSON file. A public note goes into full disclosures and card image descriptions. Nothing is saved automatically.</p>
       <p>Only share public information. A share link includes the complete disclosure in its address. Anyone with the link can read it. Your browser or messaging service may retain it.</p>
     </details>
     <div id="guide-logo">${wordmark(document.documentElement.dataset.mode)}</div>`);
@@ -1474,7 +1642,7 @@ dialog { scroll-padding-top: 72px; }
   }
   function check(record, draft) {
     if (!object(record) || !only(record, topFields)) return [issue("work", "Use a Bot to Basics disclosure JSON file.")];
-    if (!supportedVersion(record.schemaVersion) || record.methodologyVersion !== METHODOLOGY || record.reportedBy !== "creator") return [issue("work", "Use a draft 2 or 3 creator disclosure.")];
+    if (!supportedVersion(record.schemaVersion) || record.methodologyVersion !== METHODOLOGY || record.reportedBy !== "creator") return [issue("work", VERSION_HELP)];
     const errors = [];
     const flag = (id, message) => errors.push(issue(id, message));
     const optionalText = (obj, key) => !(key in obj) || typeof obj[key] === "string";
@@ -1495,7 +1663,7 @@ dialog { scroll-padding-top: 72px; }
       return [...errors, issue("stages", "Include all five stages. Use Not applicable for stages you skipped.")];
     }
     const manual = isManual(profile);
-    let total = 0, applicable = 0, positive = false, unknown = false, unanswered = false;
+    let total = 0, canTotal = true, applicable = 0, positive = false, unknown = false, unanswered = false;
     function rating2(row, id, title, part) {
       const { level } = row;
       if (!(draft && level === null) && !isRated(level) && level !== UNKNOWN && (part || level !== NA)) {
@@ -1524,8 +1692,11 @@ dialog { scroll-padding-top: 72px; }
       if (!skipped) applicable++;
       if (manual) {
         const n = stage.weight;
-        if (!Number.isFinite(n) || !draft && (!Number.isInteger(n) || (skipped ? n !== 0 : n < 1 || n > 100))) {
-          flag(`${key}-weight`, `${title} needs ${skipped ? "zero weight" : "a whole weight from 1 to 100"}.`);
+        if (skipped ? n !== 0 : !validWeight(n)) {
+          canTotal = false;
+          if (!draft || skipped || n !== null && !Number.isFinite(n)) {
+            flag(`${key}-weight`, skipped ? `Use 0 for the skipped stage ${title}.` : `Enter a whole number from 1 to 100 for ${title}.`);
+          }
         } else total += n;
       }
       if (!split) {
@@ -1548,20 +1719,20 @@ dialog { scroll-padding-top: 72px; }
           if (names.has(name)) flag(`${id}-name`, `Choose a different task name in ${title} or leave it blank.`);
           names.add(name);
         }
-        if (shared && (!Number.isFinite(part.share) || !draft && (!Number.isSafeInteger(part.share) || part.share < 1))) {
-          flag(`${id}-share`, `Give every task in ${title} a positive whole-number share.`);
+        if (shared && !(draft ? part.share === null || Number.isFinite(part.share) : validShare(part.share))) {
+          flag(`${id}-share`, `Enter a whole number of 1 or more for ${title}, task ${i + 1}’s relative share.`);
         }
         rating2(part, id, `${title}, task ${i + 1}`, true);
       });
     }
     if (draft) return errors;
     if (!applicable) flag("stages", "At least one stage must apply to this work.");
-    if (manual && total !== 100) flag("weights", `Stage weights must total 100%. They currently total ${total}%.`);
+    if (manual && canTotal && total !== 100) flag("weights", `Stage weights must total 100%. They currently total ${total}%.`);
     if (record.selectedLabel && !unanswered && applicable) {
       if (record.selectedLabel === "Human-Created") {
-        if (positive || unknown) flag("label-0", "Human-Created requires a known zero for every applicable stage and task.");
+        if (positive || unknown) flag("label-0", "Choose 0 for every step only if you know no AI was used. Otherwise, review your label or save a draft.");
       } else if (!positive) {
-        flag("label-0", "A label with AI involvement needs at least one confirmed level of 1–10. Unknown answers cannot establish AI use.");
+        flag("label-0", "This label needs at least one step where you know AI helped (1–10). If you’re unsure, save a draft until you know more.");
       }
     }
     return errors;
@@ -1619,7 +1790,7 @@ dialog { scroll-padding-top: 72px; }
   var grip = (noun, type) => `<span class="grip" data-drag="${type}" aria-hidden="true" title="Drag to move ${escape(noun)}">${icon("grip", 21)}</span>`;
   var option = (value, label, current) => `<option value="${value}" ${current === value ? "selected" : ""}>${label}</option>`;
   function guideFor(level) {
-    return isRated(level) ? LEVELS[level][1] : level === UNKNOWN ? "No number has been assigned. This weight stays in the profile." : level === NA ? "This stage is excluded from the weights." : "Choose a level or mark the answer unknown.";
+    return isRated(level) ? LEVELS[level][1] : level === UNKNOWN ? "This step happened, but you don’t know whether AI was used. Its weight still counts." : level === NA ? "This stage is excluded from the weights." : "Choose 0–10 if you know what happened, or choose Unknown if you’re unsure.";
   }
   function rating(row, id, noun, canSkip = false) {
     const { level } = row;
@@ -1629,27 +1800,29 @@ dialog { scroll-padding-top: 72px; }
     <div class="level-picker">
     <div class="level-readout" aria-hidden="true"><span id="${id}-choice">${escape(levelChoice(level))}</span>${icon("down", 16)}</div>
     <select data-edit="level" id="${id}-level" aria-label="${name} level" aria-describedby="${id}-hint">
-      ${option("", "Unrated", level ?? "")}
+      ${option("", "Choose a level", level ?? "")}
       ${LEVELS.map((_, i) => option(i, levelChoice(i), level)).join("")}
       ${option(UNKNOWN, "Unknown", level)}
-      ${canSkip ? option(NA, "Not applicable", level) : ""}
+      ${canSkip ? option(NA, "Skip stage · Not applicable", level) : ""}
     </select>
     </div>
-    <div class="slider ${!isRated(level) ? "unrated" : ""}">
+    <div class="slider" ${isRated(level) ? "" : "hidden"}>
       <input type="range" min="0" max="10" step="1" value="${isRated(level) ? level : 0}" data-edit="range" id="${id}-range" aria-label="${name} AI creative control" aria-valuetext="${escape(levelChoice(level))}" aria-describedby="${id}-choice ${id}-hint">
       <span aria-hidden="true">0 · No AI</span><span aria-hidden="true">10 · AI decides</span>
     </div>
   </div>
   <p class="subtle" id="${id}-hint">${guideFor(level)}</p>
   <label class="task" ${showTask ? "" : "hidden"}>What did AI do here?
-    <span class="subtle" id="${id}-warning">Optional. Changing the level clears this answer.</span>
+    <span class="subtle" id="${id}-warning">Optional. Changing the level clears this answer. You can undo that change here.</span>
     <textarea id="${id}-task" aria-label="What did AI do here? ${name}" aria-describedby="${id}-warning" data-edit="task" dir="auto" rows="2" placeholder="Describe this specific task.">${escape(row.task)}</textarea>
-  </label>`;
+  </label>
+  <button id="${id}-undo" class="link small" data-stage-action="undo" ${hasRatingUndo(row) ? "" : "hidden"}
+    aria-label="Undo rating change for ${name}">${icon("undo", 16)}Undo rating change</button>`;
   }
   function partsView(key, stage, amount) {
     const weights = percentages(stage, amount);
     const names = partTitles(stage.parts);
-    return `<p class="subtle">Shares divide this stage’s weight. Two equal shares give each task half.</p>` + stage.parts.map((part, i) => {
+    return `<p class="subtle" id="${key}-shares">Relative shares divide the stage’s weight. For a 40% stage, two equal shares give each task 20%. Shares of 1 and 3 give the tasks 10% and 30%.</p>` + stage.parts.map((part, i) => {
       const id = `${key}-${i}`;
       const noun = `${titleFor(key, stage)}, task ${i + 1}`;
       return `<div class="part" data-part="${i}" id="${id}" tabindex="-1">
@@ -1663,7 +1836,7 @@ dialog { scroll-padding-top: 72px; }
         </div>
         <div class="part-name">
           <label>Name <span class="subtle">Optional</span><input data-edit="name" id="${id}-name" value="${escape(part.name)}" placeholder="${escape(names[i])}" aria-label="${escape(noun)} name (optional)" dir="auto"></label>
-          <label>Share<input data-edit="share" id="${id}-share" value="${part.share ?? 1}" type="number" min="1" step="1" inputmode="numeric" aria-label="${escape(noun)} share"></label>
+          <label>Relative share<input data-edit="share" id="${id}-share" aria-describedby="${key}-shares" value="${part.share === null ? "" : part.share ?? 1}" type="number" min="1" step="1" inputmode="numeric" aria-label="Relative share for ${escape(noun)}"></label>
         </div>
         ${rating(part, id, noun)}
       </div>`;
@@ -1674,19 +1847,19 @@ dialog { scroll-padding-top: 72px; }
   }
   function stageView(key, i, stage, amount, manual, count) {
     const name = titleFor(key, stage);
-    const [root2, question] = STAGES[key];
+    const question = name === STAGES[key][0] ? STAGES[key][1] : name === "Review & testing" ? "Who chose the tests and decided which issues to fix?" : `What did AI decide during ${name}?`;
     return `<div class="stage" data-stage="${key}" id="${key}" tabindex="-1" role="group" aria-labelledby="${key}-title">
     <div class="heading">
       <div class="row-title">${count > 1 ? grip(name, "stage") : ""}<h3 id="${key}-title"><span class="ordinal">${i + 1}</span>${escape(name)}</h3></div>
       <div class="controls">
         ${button("rename", "edit", `Rename ${name}`)}
         ${arrows(name, i, count)}
-        ${button("remove-stage", "remove", `Remove ${name} stage`, count === 1, "Remove")}
+        ${button("remove-stage", "remove", `Skip stage ${name}`, count === 1, "Skip stage")}
       </div>
     </div>
     <div class="weight-row">
-      <p class="subtle">${stage.name?.trim() ? root2 + " · " : ""}${question}</p>
-      ${manual ? `<label class="weight"><input data-edit="weight" type="number" id="${key}-weight" inputmode="numeric" min="1" max="100" step="1" value="${stage.weight ?? ""}" aria-label="${escape(name)} weight percent">%</label>` : `<strong class="auto-weight">${escape(percent(amount))}</strong>`}
+      <p class="subtle">${escape(question)}</p>
+      ${manual ? `<label class="weight"><input data-edit="weight" type="number" id="${key}-weight" inputmode="numeric" min="1" max="100" step="1" value="${stage.weight ?? ""}" aria-describedby="weight-guidance" aria-label="${escape(name)} weight percent">%</label>` : `<strong class="auto-weight">${escape(percent(amount))}</strong>`}
     </div>
     ${stage.parts ? partsView(key, stage, amount) : rating(stage, key, name, count > 1) + button("split", "split", `Split into tasks for ${name}`, false, "Split into tasks")}
   </div>`;
@@ -1698,28 +1871,52 @@ dialog { scroll-padding-top: 72px; }
     const skipped = order.filter((key) => profile[key].level === NA);
     return `<div class="heading"><h2>Production stages</h2>
       <button class="link" data-do="scale">Level guide ${icon("info", 16)}</button></div>
-    <p class="subtle">Rate how much AI decided at each step. Drag the dotted handles or use the arrows to change the order. Remove any stage that didn’t happen.</p>
+    <p>Rate each step as it happened, even if you later replaced the result. A level of 6 means AI made more of the important decisions in that step. It doesn’t mean AI did 60% of the work.</p>
+    <p class="subtle stage-help"><strong>0</strong> means you know no AI was used. Choose <strong>Unknown</strong> if you’re unsure. <strong>Skip stage</strong> if it didn’t happen. Its name will appear as not applicable.</p>
+    <p class="subtle stage-help">Drag the dotted handles or use the arrows to reorder steps.</p>
     <div class="actions stage-buttons">
       <button class="outline small" data-do="templates">${icon("stack", 16)}Templates</button>
       <button class="link" data-do="save-template">Save template</button>
     </div>
+    <p class="subtle stage-help" id="weight-guidance">Weights show how important each step was. You choose the badge yourself. There’s no overall score.</p>
     <div class="weights" id="weights" tabindex="-1">
       <label><input type="checkbox" id="manual" ${manual ? "checked" : ""}> Custom weights</label>
       ${manual ? '<button data-do="balance" class="link">Divide evenly</button>' : ""}
-      <strong id="weight-total"></strong>
+      <strong id="weight-total" aria-live="polite"></strong>
     </div>
+    <div id="number-help" aria-live="polite" hidden></div>
     <p class="subtle">${manual ? "Use whole percentages totaling 100%. Check the total after removing or restoring a stage." : "Each included stage has equal weight."}</p>
-    ${skipped.length ? `<div class="removed"><strong>Removed stages</strong>${skipped.map(
+    ${skipped.length ? `<div class="removed"><strong>Skipped stages</strong>${skipped.map(
       (key) => `<button class="outline small" data-restore="${key}" id="restore-${key}">${icon("undo", 15)}Restore ${escape(titleFor(key, profile[key]))}</button>`
     ).join("")}</div>` : ""}
     ${active.length === 1 ? '<p class="subtle last-stage">Keep at least one stage, or switch to Quick badge.</p>' : ""}
     ${active.map((key, i) => stageView(key, i, profile[key], amounts[key], manual, active.length)).join("")}`;
   }
-  function refreshWeights(profile) {
+  function unfinishedNumbers({ profile, order }) {
+    const manual = isManual(profile);
+    const gaps = [];
+    for (const key of order) {
+      const stage = profile[key];
+      if (stage.level === NA) continue;
+      const title = titleFor(key, stage);
+      if (manual && !validWeight(stage.weight)) {
+        gaps.push({ id: key + "-weight", title: title + " weight", help: `Enter a whole number from 1 to 100 for ${title} to see the total.` });
+      }
+      stage.parts?.forEach((part, i) => {
+        if ("share" in part && !validShare(part.share)) {
+          const task = `${title}, task ${i + 1}`;
+          gaps.push({ id: `${key}-${i}-share`, title: task + " share", help: `Enter a whole number of 1 or more for ${task} to see the shares.` });
+        }
+      });
+    }
+    return gaps;
+  }
+  function refreshWeights(profile, gaps) {
     const amounts = allocations(profile);
-    const total = Math.round(Object.values(amounts).reduce((a, b) => a + b, 0));
+    const total = gaps.some((gap) => gap.id.endsWith("-weight")) ? null : Math.round(Object.values(amounts).reduce((a, b) => a + b, 0));
     const node = document.getElementById("weight-total");
-    node.textContent = `${total}% total`;
+    const text2 = total === null ? "" : `${total}% total`;
+    if (node.textContent !== text2) node.textContent = text2;
     node.classList.toggle("invalid", total !== 100);
     for (const key in profile) {
       const stage = profile[key];
@@ -1869,7 +2066,7 @@ dialog { scroll-padding-top: 72px; }
       const moved = document.getElementById(id);
       moved.focus({ preventScroll: true });
       moved.querySelector(".heading").scrollIntoView({ block: "nearest", behavior: "instant" });
-      notify2(`Moved ${name} to position ${to + 1}.`);
+      notify2(part && !row.name?.trim() ? `Moved to position ${to + 1} of ${stage.parts.length}.` : `Moved ${name} to position ${to + 1}.`);
     }
     bindReorder(container2, reposition);
     function skip(key) {
@@ -1881,10 +2078,10 @@ dialog { scroll-padding-top: 72px; }
       const apply = () => {
         if (!removeStage(current, key)) return;
         draw2(visible[position + 1] || visible[position - 1]);
-        notify2(`${name} removed. Restore it under Removed stages.${isManual(current.profile) ? " Check the weights." : ""}`);
+        notify2(`${name} skipped. Restore it under Skipped stages.${isManual(current.profile) ? " Check the weights." : ""}`);
       };
       if (stage.parts || stage.level !== null) {
-        confirm("Remove this stage?", `Remove “${name}” and its answers? Its name will appear as not applicable. You can restore the answers until you close or replace this draft.`, "Remove stage", apply);
+        confirm("Skip this stage?", `“${name}” will appear as not applicable. Its answers stay out of saved files and exports. You can restore them until you close or replace this draft.`, "Skip stage", apply);
       } else apply();
     }
     function updateRating(input, row, id) {
@@ -1902,23 +2099,13 @@ dialog { scroll-padding-top: 72px; }
       const range = get("range");
       range.value = isRated(next) ? next : 0;
       range.setAttribute("aria-valuetext", levelChoice(next));
-      range.parentElement.classList.toggle("unrated", !isRated(next));
+      range.parentElement.hidden = !isRated(next);
+      get("undo").hidden = !hasRatingUndo(row);
       get("hint").textContent = guideFor(next);
       get("task").parentElement.hidden = !isRated(next) || !next;
       get("task").value = row.task || "";
       changed2();
     }
-    function chooseZero(event) {
-      const input = event.target;
-      if (input.dataset.edit !== "range" || input.value !== "0") return;
-      if (event.type === "keydown" && !["Home", "ArrowLeft", "ArrowDown", " "].includes(event.key)) return;
-      const { row, id } = context(input);
-      if (isRated(row.level)) return;
-      event.preventDefault();
-      updateRating(input, row, id);
-    }
-    container2.addEventListener("click", chooseZero);
-    container2.addEventListener("keydown", chooseZero);
     container2.addEventListener("input", (event) => {
       const input = event.target;
       const type = input.dataset.edit;
@@ -1931,7 +2118,7 @@ dialog { scroll-padding-top: 72px; }
       if (type === "share" && !stage.parts.some((p) => "share" in p)) {
         for (const p of stage.parts) p.share = 1;
       }
-      row[type] = input.type === "number" ? input.valueAsNumber : input.value;
+      row[type] = input.type === "number" ? input.value === "" ? null : input.valueAsNumber : input.value;
       if (type === "name") partTitles(stage.parts).forEach((name, i) => {
         document.getElementById(`${key}-${i}-name`).placeholder = name;
       });
@@ -1964,13 +2151,15 @@ dialog { scroll-padding-top: 72px; }
         const key2 = restore.dataset.restore;
         restoreStage(state2(), key2);
         draw2(key2);
-        notify2(isManual(state2().profile) ? "Stage restored. Check the weights." : "Stage restored.");
+        const profile = state2().profile;
+        const empty = rowsOf(profile[key2]).every((row2) => row2.level === null);
+        notify2("Stage restored." + (empty ? " Rate it again." : "") + (isManual(profile) ? " Check the weights." : ""));
         return;
       }
       const target = event.target.closest("[data-stage-action]");
       if (!target) return;
       const action = target.dataset.stageAction;
-      const { key, stage, index, part, row } = context(target);
+      const { key, stage, index, part, row, id } = context(target);
       const name = part ? partTitles(stage.parts)[index] : titleFor(key, stage);
       switch (action) {
         case "up":
@@ -1989,25 +2178,41 @@ dialog { scroll-padding-top: 72px; }
             draw2(key);
           });
           break;
+        case "undo": {
+          if (!hasRatingUndo(row)) return;
+          const undo = () => {
+            undoRating(row);
+            draw2(id + "-level");
+            notify2("Rating and description restored.");
+          };
+          if (row.task?.trim()) confirm(
+            "Restore the earlier answer?",
+            "This will replace the current rating and description with the previous pair.",
+            "Restore answer",
+            undo,
+            row.task
+          );
+          else undo();
+          break;
+        }
         case "split": {
           const split = () => {
             const children = [{ name: `${name} 1`, level: null }, { name: `${name} 2`, level: null }];
             try {
-              stage.parts = part ? subdivide(stage.parts, index, children) : children;
+              splitRow(stage, index, children);
             } catch (error) {
               notify2(error.message);
               return;
             }
-            delete stage.level;
-            delete stage.task;
             draw2(`${key}-${part ? index : 0}-name`);
             notify2("Split into two tasks. Rate each one. Names are optional.");
           };
           if (row.level !== null) confirm(
             "Split into two tasks?",
-            "The two tasks will share this weight. Rate each one again. Names and descriptions are optional.",
+            "This replaces your rating and description with two unrated tasks. They will share the same weight.",
             "Split into tasks",
-            split
+            split,
+            row.task
           );
           else split();
           break;
@@ -2023,10 +2228,12 @@ dialog { scroll-padding-top: 72px; }
           notify2("Added a task. Check the new shares within this stage.");
           break;
         }
-        case "remove":
+        case "remove": {
+          const remaining = stage.parts[1 - index];
+          const result = stage.parts.length === 2 ? ` “${remaining.name?.trim() || partTitles(stage.parts)[1 - index]}” will become the answer for “${stage.name?.trim() || remaining.name?.trim() || STAGES[key][0]}”.` : " Its weight will be shared by the other tasks in this stage.";
           confirm(
             "Remove this task?",
-            `Remove “${name}” and redistribute its weight within the stage? A single remaining task becomes the stage answer.`,
+            `Remove “${name}”?` + result,
             "Remove task",
             () => {
               removePart(stage, index);
@@ -2034,6 +2241,7 @@ dialog { scroll-padding-top: 72px; }
             }
           );
           break;
+        }
         case "equal":
           confirm("Divide this stage evenly?", "This replaces the relative shares of all tasks in this stage.", "Divide evenly", () => {
             for (const item of stage.parts) delete item.share;
@@ -2112,9 +2320,12 @@ ${asText(record, true)}
     const lines = [
       `bot2basics · ${statusText(record)}`,
       markdown ? `**${record.selectedLabel}**` : record.selectedLabel,
+      labelMeaning(record),
       safe(record.work)
     ];
     if (record.scope?.trim()) lines.push(safe(record.scope));
+    const unknown = uncertainty(record);
+    if (unknown) lines.push(safe(unknown));
     if (record.contribution?.trim()) lines.push("", safe(record.contribution));
     if (record.note?.trim()) lines.push("", safe(record.note));
     if (record.profile) {
@@ -2122,7 +2333,7 @@ ${asText(record, true)}
         "",
         markdown ? "**Production stages**" : "Production stages",
         DISCLAIMER,
-        "Weights show each stage’s importance.",
+        "Weights show each stage’s importance. Tasks divide that weight.",
         ""
       );
       for (const group of breakdown(record)) {
@@ -2142,6 +2353,7 @@ ${asText(record, true)}
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(record.work)} · Bot to Basics</title>${tabIcon}</head>
 <body style="background:#f7f4eb;margin:0"><main style="max-width:420px;margin:32px auto;padding:12px">
+${layout2 === "line" ? `<p style="font:16px/1.5 system-ui;overflow-wrap:anywhere">AI disclosure for <strong>${escape(record.work)}</strong><br>${escape(record.selectedLabel)} · ${statusText(record)}<br>Open the line to read the full disclosure.</p>` : ""}
 ${embed(record, style2, plain, layout2)}
 </main></body></html>`;
   }
@@ -2179,6 +2391,19 @@ ${embed(record, style2, plain, layout2)}
     };
   }
 
+  // editor/json-size.mjs
+  var MAX_JSON_BYTES = 1024 * 1024;
+  function checkSize(bytes) {
+    if (bytes > MAX_JSON_BYTES) throw Error(
+      "This file is over 1 MiB. Shorten the text or reduce the number of tasks so the editor can reopen it."
+    );
+  }
+  function checkJSON(text2) {
+    checkSize(new TextEncoder().encode(text2).byteLength);
+    return text2;
+  }
+  var jsonForFile = (value) => checkJSON(JSON.stringify(value, null, 2));
+
   // editor/image-text.mjs
   var clean = (value) => value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff\ufffe\uffff]/gu, "").replace(/\r\n?/g, "\n").trim();
   var inline = (value) => clean(value).replace(/\s+/gu, " ");
@@ -2187,13 +2412,13 @@ ${embed(record, style2, plain, layout2)}
     const label = record.selectedLabel;
     const title = `Bot to Basics · ${label} · ${statusText(record)}`;
     const incomplete = isIncomplete(record) ? " Incomplete assessment." : "";
-    const meaning = LABELS.find(([name]) => name === label)?.[1] || "";
+    const meaning = labelMeaning(record);
     if (layout2 === "line") {
       return { title, alt: `${label}. Creator-reported AI disclosure.${incomplete} ${meaning}`.trim(), full: "" };
     }
     const work = inline(record.work);
-    const subject = work.length <= 100 ? ` for “${work}”` : "";
-    let alt = `${label}. Creator-reported AI disclosure${subject}.${incomplete}`;
+    const subject = work.length <= 100 && work.length + label.length + meaning.length + incomplete.length + 45 <= 240 ? ` for “${work}”` : "";
+    let alt = `${label}. Creator-reported AI disclosure${subject}.${incomplete} ${meaning}`;
     for (const text2 of [record.scope, record.contribution]) {
       const phrase = inline(text2 ?? "");
       if (!phrase) continue;
@@ -2333,9 +2558,16 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     y += 91;
     ctx.font = `800 26px ${family}`;
     line(record.selectedLabel, 26, 800, t.ink, width / 2, "middle", inner);
+    y += 7;
+    block(labelMeaning(record), 15, 500, t.muted);
     divider();
     block(record.work, 18, 750);
     if (record.scope?.trim()) block(record.scope, 14, 500, t.muted);
+    const unknown = uncertainty(record);
+    if (unknown) {
+      y += 7;
+      block(unknown, 15, 650);
+    }
     if (record.contribution?.trim()) {
       y += 7;
       block(record.contribution);
@@ -2347,7 +2579,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     if (record.profile) {
       divider();
       block("Production stages", 17, 700);
-      block(`${DISCLAIMER} Weights show each stage’s importance.`, 13, 450, t.muted);
+      block(`${DISCLAIMER} Weights show each stage’s importance. Tasks divide that weight.`, 13, 450, t.muted);
       for (const group of breakdown(record)) {
         y += 10;
         block(`${group.title} · ${group.weight}`, 15, 700);
@@ -2396,13 +2628,13 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
 
   // editor/exports.mjs
   var formats = {
-    html: ["HTML embed", "text/html", "Paste the snippet into a Custom HTML block. The download is a complete offline page."],
-    svg: ["SVG image", "image/svg+xml", "A scalable badge with an accessible title and a full text description."],
-    png: ["PNG image", "image/png", "A high-resolution badge with embedded alt text and a full text description."],
-    md: ["Markdown", "text/markdown", "Use in a README or a Markdown editor."],
-    txt: ["Plain text", "text/plain", "Use in a caption, description or email."],
-    json: ["JSON · editable record", "application/json", "Import this file to resume editing. It contains the disclosure and answers, without styling."],
-    link: ["Share link", "text/plain", "Anyone with the link can read the entire disclosure. Keep private details out of it."]
+    html: ["Website or blog · HTML", "text/html", "Paste the snippet into a Custom HTML block. The download is a complete offline page."],
+    svg: ["Scalable graphic · SVG", "image/svg+xml", "A scalable badge with an accessible title and a full text description."],
+    png: ["Social post · PNG", "image/png", "A high-resolution badge with embedded alt text and a full text description."],
+    md: ["GitHub · Markdown", "text/markdown", "Use in a README or a Markdown editor."],
+    txt: ["Email or caption · Plain text", "text/plain", "Use in a caption, description or email."],
+    json: ["Editable disclosure · JSON", "application/json", "A public record with your disclosure and answers. Use Open saved file to edit it. Style and hidden steps stay out."],
+    link: ["Send a link", "text/plain", "Anyone with the link can read the entire disclosure. Keep private details out of it."]
   };
   var lineInfo = {
     html: "Paste this one-line badge into a byline or footer. Readers can open it to see the full disclosure.",
@@ -2411,29 +2643,37 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     txt: "A single line for a caption or byline. Use the card layout to include all answers.",
     md: "An expandable one-line summary for GitHub and Markdown editors that allow HTML."
   };
-  function showExport(record, style2, layout2 = "card") {
-    show("Export badge", `<label>Format
-    <select id="format">${Object.entries(formats).map(([key, [title]]) => `<option value="${key}">${title}</option>`).join("")}</select></label>
+  function showExport(record, style2, layout2, preferences, keepDraft2) {
+    const offline = !["https:", "http:"].includes(location.protocol);
+    show("Export badge", `<label>Where will you use your badge?
+    <select id="format" aria-describedby="format-info${offline ? " offline-hint" : ""}">${Object.entries(formats).map(([key, [title]]) => `<option value="${key}" ${offline && key === "link" ? "disabled" : ""}>${title}</option>`).join("")}</select></label>
+    ${offline ? '<p class="subtle" id="offline-hint">Share links need the online editor. Choose Website or blog to download an HTML badge for offline reading.</p>' : ""}
     <p id="format-info" class="subtle"></p>
     <label id="fallback"><input type="checkbox" id="emoji"> Use text dots for sites that remove inline SVG</label>
-    <textarea id="code" rows="8" aria-label="Export content" readonly spellcheck="false"></textarea>
+    <details id="export-content"><summary>Show HTML code</summary>
+      <textarea id="code" rows="6" aria-label="Export content" readonly spellcheck="false"></textarea>
+    </details>
     <div id="background-options" hidden>
       <label><input id="transparent" type="checkbox" aria-describedby="background-hint"> Transparent background</label>
       <p class="subtle" id="background-hint" hidden>Use on a ${style2 === "dark" ? "dark" : "light"} background. The checkerboard is only in the preview.</p>
     </div>
-    <img id="export-image" alt="" hidden>
+    <div id="image-preview" role="region" aria-label="Image preview" tabindex="0" hidden>
+      <img id="export-image" alt="">
+    </div>
     <div id="image-options" hidden>
       <div class="heading">
         <label for="image-alt">Alt text <span class="subtle">Optional</span></label>
         <button id="suggest-alt" class="link small">${icon("undo", 15)}Use suggestion</button>
       </div>
       <textarea id="image-alt" rows="4" dir="auto" aria-describedby="alt-hint"></textarea>
-      <p class="subtle" id="alt-hint">Leave this blank to use the suggested text. When posting, paste the alt text into the site’s alt text field too. Some sites ignore or remove image metadata.</p>
+      <p class="subtle" id="alt-hint">Leave blank to use the suggestion. Paste this into the site’s alt text field. Add the full description beside the image so readers can get all the details.</p>
+      <p class="subtle">${layout2 === "line" ? "The one-line image contains only the summary and your alt text. The separate description includes the full disclosure and any public note." : "Changing alt text leaves the full card description and any public note in the image. Remove private details in the editor before downloading."}</p>
       <div class="actions alternatives">
         <button class="link" id="image-page">${icon("download", 16)}Image with alt text (.html)</button>
         <button class="link" id="full-text">${icon("download", 16)}Full description (.txt)</button>
       </div>
     </div>
+    <button class="link" id="edit-later">${icon("save", 16)}Edit later · Save private draft</button>
     <p class="alert" id="export-error" role="alert" hidden></p>
     <div id="export-actions" class="actions">
       <button class="outline" id="copy">${icon("copy")}Copy</button>
@@ -2443,16 +2683,19 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     const copy = byId("copy"), save = byId("download"), emoji = byId("emoji");
     const warning = byId("export-error");
     const transparent = byId("transparent");
+    transparent.checked = preferences.transparent ?? false;
+    const preview2 = byId("image-preview");
+    const contentBox = byId("export-content");
+    byId("edit-later").onclick = keepDraft2;
     const renderImage = (text2) => imageSVG(record, style2, layout2, text2, { transparent: transparent.checked });
     const options = byId("image-options"), alt = byId("image-alt");
     const suggested = imageText(record, layout2);
-    alt.value = suggested.alt;
+    alt.value = preferences.alt ?? suggested.alt;
     alt.placeholder = suggested.alt;
     const isImage = () => ["svg", "png"].includes(select.value);
     const fullText = byId("full-text");
     const page = byId("image-page");
-    fullText.hidden = !suggested.full;
-    fullText.onclick = () => download(new Blob([suggested.full], { type: "text/plain;charset=utf-8" }), "bot-to-basics-description.txt");
+    fullText.onclick = () => download(new Blob([suggested.full || imageText(record, "card").full], { type: "text/plain;charset=utf-8" }), "bot-to-basics-description.txt");
     let currentURL, file, revision = 0;
     function revoke() {
       if (currentURL) URL.revokeObjectURL(currentURL);
@@ -2469,8 +2712,12 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       page.disabled = copy.disabled = save.disabled = !file;
       return text2;
     }
-    alt.oninput = describe2;
+    alt.oninput = () => {
+      preferences.alt = alt.value;
+      describe2();
+    };
     byId("suggest-alt").onclick = () => {
+      delete preferences.alt;
       alt.value = suggested.alt;
       describe2();
       alt.focus();
@@ -2490,8 +2737,10 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       warning.hidden = true;
       byId("background-options").hidden = !graphic;
       byId("background-hint").hidden = !transparent.checked;
-      if (!graphic) image.hidden = options.hidden = true;
-      code.hidden = graphic;
+      if (!graphic) preview2.hidden = options.hidden = true;
+      contentBox.hidden = graphic;
+      contentBox.querySelector("summary").textContent = format === "html" ? "Show HTML code" : "View content";
+      contentBox.open = !graphic && format !== "html";
       copy.hidden = false;
       save.hidden = format === "link";
       copy.innerHTML = icon("copy") + (graphic ? "Copy alt text" : format === "html" ? "Copy HTML" : format === "link" ? "Copy link" : "Copy");
@@ -2506,13 +2755,13 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
           image.dataset.surface = transparent.checked ? style2 : "solid";
           image.src = currentURL;
           describe2();
-          image.hidden = options.hidden = false;
+          preview2.hidden = options.hidden = false;
         } else {
           const content = {
             html: () => embed(record, style2, emoji.checked, layout2),
             txt: () => asText(record, false, layout2),
             md: () => asText(record, true, layout2),
-            json: () => JSON.stringify(record, null, 2),
+            json: () => jsonForFile(record),
             link: () => makeLink(location.href, record, style2, layout2)
           }[format]();
           code.value = content;
@@ -2529,11 +2778,15 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
         if (id !== revision) return;
         warning.textContent = err.message;
         warning.hidden = false;
-        image.hidden = options.hidden = true;
-        code.hidden = copy.hidden = save.hidden = true;
+        preview2.hidden = options.hidden = true;
+        contentBox.hidden = copy.hidden = save.hidden = true;
       }
     }
-    select.onchange = emoji.onchange = transparent.onchange = update;
+    select.onchange = emoji.onchange = update;
+    transparent.onchange = () => {
+      preferences.transparent = transparent.checked;
+      update();
+    };
     copy.onclick = async () => {
       const field = isImage() ? alt : code;
       const value = isImage() ? describe2().alt : code.value;
@@ -2542,6 +2795,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
         await navigator.clipboard.writeText(value);
         tell("Copied to clipboard.");
       } catch {
+        if (field === code) contentBox.open = true;
         field.value = value;
         field.focus();
         field.select();
@@ -2577,7 +2831,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   // editor/draft.mjs
   function readDraft(data) {
     if (!supportedVersion(data?.draftVersion) || typeof data.detailed !== "boolean" || typeof data.style !== "string" || !Object.hasOwn(THEMES, data.style) || "layout" in data && !["card", "line"].includes(data.layout) || Object.keys(data).some((key) => !["draftVersion", "detailed", "style", "layout", "record"].includes(key))) {
-      throw Error("Use a Bot to Basics draft 2 or 3 working file.");
+      throw Error(VERSION_HELP);
     }
     const [error] = draftIssues(data.record);
     if (error) throw Error(error.message);
@@ -2592,7 +2846,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       record: { ...state2.base, profile: state2.profile, displayOrder: state2.order }
     };
     readDraft(data);
-    return JSON.stringify(data, null, 2);
+    return jsonForFile(data);
   }
 
   // editor/templates.mjs
@@ -2638,7 +2892,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     };
     check2(template, ["templateVersion", "displayOrder", "stages"]);
     if (!supportedVersion(template.templateVersion) || !Array.isArray(template.displayOrder)) {
-      throw Error("Use a draft 2 or 3 stage template.");
+      throw Error(VERSION_HELP);
     }
     check2(template.stages, KEYS);
     const profile = structuredClone(template.stages);
@@ -2670,16 +2924,13 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   }
 
   // editor/files.mjs
-  function saveDraft(state2, style2, layout2) {
+  function saveDraft(state2, style2, layout2, started) {
     try {
       const file = new Blob([draftJSON(state2, style2, layout2)], { type: "application/json" });
-      if (file.size > 1024 * 1024) throw Error("Reduce the draft to under 1 MiB to save a file you can import.");
-      confirmEdit(
-        "Save a private draft?",
-        "This file includes unfinished answers and hidden stages. Use Import JSON to resume. Use Export badge for a copy to share.",
-        "Save draft",
-        () => download(file, "bot-to-basics-draft.json")
-      );
+      confirmEdit("Save a private draft?", "This file includes unfinished answers and hidden steps. Keep it private. Use Open saved file to resume or Export badge to share.", "Save draft", () => {
+        download(file, "bot-to-basics-draft.json");
+        started();
+      });
     } catch (error) {
       show("Check the draft", '<p id="draft-error"></p><button class="primary" data-do="close">Back to editor</button>');
       byId("draft-error").textContent = error.message;
@@ -2687,7 +2938,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   }
   function importFile(load, applyTemplate2, loadDraft) {
     const type = load ? "a disclosure, private draft or stage template" : "a stage template";
-    show("Import JSON", `<p>Open ${type} exported from this editor. Your file stays on this device.</p>
+    show("Open saved file", `<p>Choose a JSON file from this editor to open ${type}. Your file stays on this device. The limit is 1 MiB.</p>
     <label class="dialog-stack">Choose file<input id="json-file" type="file" accept=".json,application/json"></label>
     <label>Or paste JSON<textarea id="json-input" rows="6" spellcheck="false" placeholder="Paste your record here"></textarea></label>
     <div class="actions confirm"><button data-do="close" class="quiet">Cancel</button>
@@ -2703,12 +2954,11 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       submit.disabled = true;
       try {
         const source = file.files[0];
-        if (source && source.size > 1024 * 1024) throw Error("Choose a JSON file under 1 MiB.");
+        if (source) checkSize(source.size);
         const text2 = source ? await source.text() : input.value;
         if (byId("load-json") !== submit || !byId("modal").open) return;
         if (!text2.trim()) throw Error("Choose a JSON file or paste a record first.");
-        if (text2.length > 1024 * 1024) throw Error("This record is too large to edit.");
-        const value = JSON.parse(text2);
+        const value = JSON.parse(checkJSON(text2));
         if (value?.templateVersion) {
           applyTemplate2(readTemplate(value));
         } else {
@@ -2743,9 +2993,9 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   }
   function saveTemplate(state2) {
     try {
-      const template = templateFor(state2);
+      const template = jsonForFile(templateFor(state2));
       confirmEdit("Save stage template?", "The file includes names, order, skipped stages, weights and shares. Check names for private details. Ratings, descriptions and notes are omitted.", "Download template", () => {
-        download(new Blob([JSON.stringify(template, null, 2)], { type: "application/json" }), "bot-to-basics-template.json");
+        download(new Blob([template], { type: "application/json" }), "bot-to-basics-template.json");
       });
     } catch (error) {
       show("Check the template", '<p id="template-error"></p><button class="primary" data-do="close">Back to editor</button>');
@@ -2761,7 +3011,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       if (location.hash.startsWith("#b2b=")) history.replaceState(null, "", location.pathname + location.search);
       reader.hidden = true;
       workspace.hidden = byId("import").hidden = false;
-      byId("draft").hidden = !hasDraft();
+      byId("draft").hidden = false;
       byId("main").focus();
     }
     function use(record, style2, layout2) {
@@ -2784,16 +3034,21 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       const back = hasDraft() ? "Return to your draft" : "Create your own";
       try {
         const { record, style: style2, layout: layout2 } = readLink(location.hash);
-        reader.innerHTML = `<h1>AI disclosure</h1><p>This creator describes how their work was made.</p>
-        ${embed(record, style2, false, layout2)}
+        reader.innerHTML = `<h1>AI disclosure for <bdi>${escape(record.work)}</bdi></h1>
+        ${embed(record, style2)}
         <div class="actions"><button id="edit-copy" class="outline">Edit a copy</button>
         <button class="primary" id="new-badge">${back}</button></div>`;
+        const details = reader.querySelector("details");
+        if (details) details.open = true;
         byId("edit-copy").onclick = () => use(record, style2, layout2);
       } catch {
-        reader.innerHTML = `<div class="paper"><h1>Link unavailable</h1><p>This disclosure is incomplete or uses an unsupported format. Ask the creator for the original JSON file.</p><button class="primary" id="new-badge">${back}</button></div>`;
+        reader.innerHTML = `<div class="paper"><h1>Link unavailable</h1><p>This link is incomplete or uses a format this editor can’t open. Ask the creator for a new link or a downloaded HTML badge. Keep draft files private.</p><button class="primary" id="new-badge">${back}</button></div>`;
       }
       byId("new-badge").onclick = restore;
-      byId("main").focus();
+      const title = reader.querySelector("h1");
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", route);
     route();
@@ -2807,12 +3062,23 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   var state = fromRecord(blank());
   var style = "light";
   var layout = "card";
-  var dirty = false;
+  var hasWork = false;
+  var unsaved = false;
   var attempted = false;
+  var imageOptions = {};
+  var initialHint = byId("save-hint").innerHTML;
   var fields = document.querySelectorAll("[data-field]");
+  if (root.hasAttribute("data-standalone") && /^https?:$/.test(location.protocol)) {
+    const link = byId("offline");
+    link.href = "./index.html";
+    link.hidden = false;
+  }
   for (const el of document.querySelectorAll("[data-icon]")) el.innerHTML = icon(el.dataset.icon);
   byId("choices").innerHTML = LABELS.map(
-    ([name], i) => `<label title="${escape(LABELS[i][1])}"><input type="radio" id="label-${i}" name="classification" value="${name}" aria-describedby="definition">${portrait(i)}<span>${name}</span></label>`
+    ([name, meaning], i) => `<label title="${escape(meaning)}"><input type="radio" id="label-${i}" name="classification" value="${name}"
+    aria-labelledby="label-name-${i}" aria-describedby="label-meaning-${i}">${portrait(i)}
+    <span id="label-name-${i}">${name}</span><i class="choice-check" aria-hidden="true">✓</i>
+    <span id="label-meaning-${i}" hidden>${escape(meaning)}</span></label>`
   ).join("");
   function theme(dark) {
     root.dataset.mode = dark ? "dark" : "light";
@@ -2833,10 +3099,43 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     systemTheme.removeEventListener("change", followSystem);
     theme(root.dataset.mode !== "dark");
   }
+  function markEdited() {
+    hasWork = unsaved = true;
+    if (byId("save-hint").innerHTML !== initialHint) byId("save-hint").innerHTML = initialHint;
+  }
+  function keepDraft() {
+    saveDraft(state, style, layout, () => {
+      unsaved = false;
+      hasWork = true;
+      const message = "Draft download started. Check Downloads before leaving.";
+      byId("save-hint").textContent = message;
+      notify(message);
+    });
+  }
+  function showNumberHelp() {
+    const gaps = unfinishedNumbers(state);
+    const quick = byId("quick-gaps");
+    const details = byId("number-help");
+    const panel = state.detailed ? details : quick;
+    quick.hidden = state.detailed || !gaps.length;
+    if (state.detailed) {
+      quick.replaceChildren();
+      refreshWeights(state.profile, gaps);
+    }
+    panel.hidden = !gaps.length;
+    const html = gaps.map(({ id, title, help }) => `<p>${escape(help)} <button class="link" data-fix="${id}">Fix ${escape(title)}</button></p>`).join("");
+    if (panel.innerHTML !== html) panel.innerHTML = html;
+  }
+  function lineHelp(record) {
+    return `${record.selectedLabel || "Choose a label"} · ${statusText(record)}. Open the line to read the full disclosure.`;
+  }
   function changed(edit = true) {
-    if (edit) dirty = true;
-    byId("reset").hidden = !dirty;
-    byId("draft").hidden = !dirty;
+    if (edit) {
+      markEdited();
+      imageOptions = {};
+    }
+    byId("reset").hidden = !hasWork;
+    byId("quick-info").hidden = state.detailed || state.order.join() === KEYS.join() && JSON.stringify(state.profile) === JSON.stringify(freshProfile());
     byId("jump").hidden = !state.detailed;
     const record = toRecord(state);
     const open = preview.querySelector("details")?.open;
@@ -2845,7 +3144,8 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     preview.dataset.style = style;
     byId("line-help").hidden = layout !== "line";
     preview.innerHTML = embed(record, style, false, layout);
-    if (record.profile) refreshWeights(record.profile);
+    if (layout === "line") byId("line-help").textContent = lineHelp(record);
+    showNumberHelp();
     const details = preview.querySelector("details");
     if (open && details) details.open = true;
     const card = preview.querySelector(".bot2basics");
@@ -2860,10 +3160,23 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     if (focus) byId(focus)?.focus();
   }
   function describe() {
-    byId("definition").textContent = LABELS.find(([name]) => name === state.base.selectedLabel)?.[1] || "Choose the label that best describes who made the creative decisions.";
+    LABELS.forEach(([selectedLabel], i) => {
+      const description = byId("label-meaning-" + i);
+      const wording = labelMeaning({ selectedLabel, scope: state.base.scope });
+      if (description.textContent !== wording) {
+        description.textContent = wording;
+        description.closest("label").title = wording;
+      }
+    });
+    const definition = byId("definition");
+    definition.textContent = labelMeaning(state.base);
+    definition.hidden = !definition.textContent;
   }
-  function sync(isNew = false) {
-    dirty = !isNew;
+  function sync(isNew = false, saved = false) {
+    hasWork = !isNew;
+    unsaved = hasWork && !saved;
+    imageOptions = {};
+    byId("save-hint").innerHTML = initialHint;
     attempted = false;
     clearErrors();
     for (const el of fields) el.value = state.base[el.dataset.field] || "";
@@ -2882,12 +3195,12 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       state = draft?.state || fromRecord(record);
       style = draft?.style || "light";
       layout = draft?.layout || "card";
-      sync(isNew);
+      sync(isNew, !!draft);
       window.scrollTo(0, 0);
       byId("work").focus({ preventScroll: true });
       notify(isNew ? "New disclosure." : draft ? "Private draft restored." : "Disclosure loaded. You can edit every field.");
     }
-    if (dirty) confirmEdit("Replace this disclosure?", "The current work and all stage answers will be cleared.", "Replace", load);
+    if (hasWork) confirmEdit("Replace this disclosure?", "The current work and all stage answers will be cleared.", "Replace", load);
     else load();
   }
   function applyTemplate(layout2) {
@@ -2905,6 +3218,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   for (const el of fields) {
     el.oninput = () => {
       state.base[el.dataset.field] = el.value;
+      if (el.dataset.field === "scope") describe();
       changed();
     };
   }
@@ -2916,13 +3230,17 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       changed();
     } else if (name === "mode") {
       state.detailed = value === "detailed";
+      imageOptions = {};
+      if (hasWork) markEdited();
       draw(null, false);
       notify(state.detailed ? "Rate the production stages below." : "Quick badge selected. Stage answers are kept here and omitted from exports.");
     } else if (name === "style") {
       style = value;
+      if (hasWork) markEdited();
       changed(false);
     } else if (name === "layout") {
       layout = value;
+      if (hasWork) markEdited();
       preview.replaceChildren();
       changed(false);
     }
@@ -2936,12 +3254,28 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       notify("Check the highlighted fields before exporting.");
       return;
     }
-    showExport(record, style, layout);
+    imageOptions[layout] ??= {};
+    showExport(record, style, layout, imageOptions[layout], keepDraft);
   }
   function expand() {
-    show("Badge preview", `<button class="link" data-do="toggle-layout">Switch to ${layout === "card" ? "one line" : "card"}</button>
-    <div class="enlarged">${embed(toRecord(state), style, false, layout)}</div>
+    const record = toRecord(state);
+    const controls = document.querySelector(".preview-panel .styles").cloneNode(true);
+    controls.querySelectorAll("input").forEach((input) => {
+      input.name = "preview-style";
+      input.checked = input.value === style;
+    });
+    show("Badge preview", `<div id="preview-controls"><button class="link" data-do="toggle-layout">Switch to ${layout === "card" ? "one line" : "card"}</button></div>
+    <div class="enlarged">${embed(record, style, false, layout)}</div>
+    ${layout === "line" ? `<p class="preview-hint">${escape(lineHelp(record))}</p>` : ""}
     <div class="actions confirm"><button class="outline" data-do="close">Back to editor</button><button class="primary" data-do="preview-export">Export badge</button></div>`);
+    byId("preview-controls").append(controls);
+    controls.onchange = (event) => {
+      const proof = document.querySelector(".enlarged");
+      const open = proof.querySelector("details")?.open;
+      document.querySelector(`[name=style][value="${event.target.value}"]`).click();
+      proof.innerHTML = embed(record, style, false, layout);
+      if (open) proof.querySelector("details").open = true;
+    };
   }
   function removeNote() {
     delete state.base.note;
@@ -2956,10 +3290,11 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     theme: switchTheme,
     reset: () => replace(blank(), true),
     guide: () => guide(),
+    compare: () => guide("compare"),
     scale: () => guide("scale"),
     scope: () => guide("scope"),
     import: () => importFile(replace, applyTemplate, (draft) => replace(null, false, draft)),
-    draft: () => saveDraft(state, style, layout),
+    draft: keepDraft,
     jump: () => {
       container.focus({ preventScroll: true });
       container.scrollIntoView({ block: "start" });
@@ -2992,6 +3327,14 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   document.addEventListener("click", (event) => {
     const button2 = event.target.closest("button");
     if (!button2) return;
+    if (button2.dataset.fix) {
+      const id = button2.dataset.fix;
+      if (!state.detailed) document.querySelector("[name=mode][value=detailed]").click();
+      const field = byId(id);
+      field?.focus({ preventScroll: true });
+      field?.scrollIntoView({ block: "center" });
+      return;
+    }
     actions2[button2.dataset.do]?.();
   });
   document.querySelector(".skip").addEventListener("click", (event) => {
@@ -2999,13 +3342,13 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     byId("main").focus();
   });
   window.addEventListener("beforeunload", (event) => {
-    if (dirty) {
+    if (unsaved) {
       event.preventDefault();
       event.returnValue = true;
     }
   });
   sync(true);
-  bindReader(() => dirty, (record, themeName, badgeLayout = "card") => {
+  bindReader(() => hasWork, (record, themeName, badgeLayout = "card") => {
     style = themeName;
     layout = badgeLayout;
     state = fromRecord(record);
