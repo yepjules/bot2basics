@@ -250,7 +250,7 @@ i[data-icon] { display: inline-flex; align-items: center; }
   height: 12px;
   border-block: var(--key);
 }
-.header-row, .version, nav, .intro, .heading, .actions, .preview-head, .preview-head h2,
+.header-row, .footer-group, nav, .intro, .heading, .actions, .preview-head, .preview-head h2,
 .out-bar, .privacy, .styles, .styles label, footer, .dialog-head {
   display: flex;
   align-items: center;
@@ -372,9 +372,13 @@ aside { position: sticky; top: 16px; min-width: 0; }
 .privacy { justify-content: center; font-size: .91rem; margin-top: 18px; gap: 6px; color: var(--muted); }
 .privacy svg { width: 15px; height: 15px; }
 .mobile-preview { display: none; }
-footer.frame { margin-top: 44px; border-top: var(--key); padding: 16px 0 24px; color: var(--muted); font-size: .825rem; flex-wrap: wrap; }
-.version { flex-wrap: wrap; gap: 6px 10px; }
-footer .link { font-size: inherit; color: inherit; }
+footer.frame { margin-top: 44px; border-top: var(--key); padding: 12px 0 20px; font-size: .92rem; flex-wrap: wrap; }
+.footer-group { flex-wrap: wrap; gap: 0 24px; }
+footer .link, footer a { min-height: 44px; color: var(--active); font-size: inherit; }
+footer a { display: inline-flex; align-items: center; gap: 3px; text-underline-offset: 3px; font-weight: 700; }
+footer a:hover { text-decoration-thickness: 2px; }
+footer a strong { font: 900 1.08em/1 var(--display); }
+footer a svg { width: 1.1em; height: 1.1em; }
 #reader { margin: 48px auto; max-width: 600px; }
 #reader .paper { padding: var(--pad); }
 #reader p { margin: 12px 0 20px; }
@@ -431,6 +435,10 @@ footer .link { font-size: inherit; color: inherit; }
 @media (max-height:510px) {
   aside { position: static; }
 }
+@media (max-width: 720px) {
+  footer.frame { margin-top: 24px; padding-top: 8px; gap: 0; font-size: .88rem; }
+  .footer-group { width: 100%; justify-content: space-between; column-gap: 12px; }
+}
 @media (max-width: 640px) {
   nav button span { display: none; }
   nav .quiet { min-width: 38px; padding: 0; }
@@ -441,13 +449,11 @@ footer .link { font-size: inherit; color: inherit; }
   .ink-strip { height: 10px; }
   .intro .actions { gap: 4px; flex-direction: row-reverse; }
   .actions button { font-size: .85rem; }
-  footer.frame { margin-top: 24px; font-size: .74rem; }
 }
 @media (max-width: 400px) {
   .frame { width: calc(100% - 24px); }
   .out-bar .mobile-preview, .out-bar .primary { padding-inline: 8px; gap: 6px; font-size: .94rem; }
   :root { --pad: 14px; --shadow: 3px 3px 0 var(--ink); }
-  .version { gap: 6px; }
   nav .quiet, nav .square { width: 34px; min-width: 34px; }
   .canvas { padding-inline: 18px; }
   .styles label { font-size: .79rem; padding-inline: 6px; }
@@ -925,8 +931,19 @@ dialog { scroll-padding-top: 72px; }
     </div>
   </main>
   <footer class="frame">
-    <span class="version"><span id="footer-logo">Bot to Basics</span> Draft 3</span>
-    <button class="link" data-do="guide">Methodology &amp; privacy</button>
+    <div class="footer-group">
+      <span id="footer-logo">Bot to Basics</span>
+      <a href="https://dyekon.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
+        <span>Powered by <strong>Dyekon</strong></span><i data-icon="external"></i>
+      </a>
+    </div>
+    <div class="footer-group">
+      <button class="link" data-do="guide">Methodology &amp; privacy</button>
+      <a href="https://github.com/yepjules/bot2basics" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
+        <span>GitHub repo</span><i data-icon="external"></i>
+      </a>
+    </div>
+    <span id="new-tab-note" hidden>Opens in a new tab.</span>
   </footer>
   <dialog id="modal" aria-labelledby="dialog-title">
     <div class="dialog-head"><h2 id="dialog-title">Editor options</h2><button class="quiet square" data-do="close" aria-label="Close dialog"><i data-icon="close"></i></button></div>
@@ -949,6 +966,7 @@ dialog { scroll-padding-top: 72px; }
     stack: '<path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/>',
     new: '<path d="M4 10V4m0 6h6M4 10a8.3 8.3 0 1 1 1.5 7"/>',
     arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+    external: '<path d="M5 19 19 5M7 5h12v12"/>',
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
     expand: '<path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/>',
     lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
@@ -1419,7 +1437,7 @@ dialog { scroll-padding-top: 72px; }
       <p>The editor works in your browser with no account or server upload. Save draft downloads a private working file with all answers, including hidden stages. Export JSON for a finished disclosure. Import JSON reopens either file. Nothing is saved automatically.</p>
       <p>Only share public information. A share link includes the complete disclosure in its address. Anyone with the link can read it. Your browser or messaging service may retain it.</p>
     </details>
-    <p class="subtle version"><span id="guide-logo">${wordmark(document.documentElement.dataset.mode)}</span> Methodology 0.1.0-draft.2 · Pilot version</p>`);
+    <div id="guide-logo">${wordmark(document.documentElement.dataset.mode)}</div>`);
   }
   function chooseExample(examples, run) {
     show("Load an example", `<p>Try a complete disclosure, then change any field.</p>${examples.map((record, i) => `
