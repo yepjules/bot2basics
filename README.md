@@ -1,4 +1,7 @@
-# bot2basics
+<h1>
+  <img src="./.github/bot2basics.svg#gh-light-mode-only" width="300" alt="Bot to Basics" />
+  <img src="./.github/bot2basics-dark-background.svg#gh-dark-mode-only" width="300" alt="Bot to Basics" />
+</h1>
 
 ## License
 

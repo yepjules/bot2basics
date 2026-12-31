@@ -1,8 +1,6 @@
 <h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./bot2basics-dark-background.svg" />
-    <img src="./bot2basics.svg" width="300" alt="Bot to Basics" />
-  </picture>
+  <img src="./bot2basics.svg#gh-light-mode-only" width="300" alt="Bot to Basics" />
+  <img src="./bot2basics-dark-background.svg#gh-dark-mode-only" width="300" alt="Bot to Basics" />
 </h1>
 
 ## [Open the editor ↗](https://yepjules.github.io/bot2basics/)
