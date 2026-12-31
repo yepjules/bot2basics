@@ -443,7 +443,6 @@ dialog { scroll-padding-top: 72px; }
 #image-options .heading { flex-wrap: wrap; gap: 0 6px; }
 #image-options .small { padding-inline: 0; }
 #image-alt { margin: 3px 0 8px; }
-#alt-error:not(:empty) { margin-bottom: 8px; }
 .alternatives { margin-top: 4px; gap: 0 18px; }
 .alternatives .link { font-size: .85rem; text-align: left; }
 #dialog-body .alert { color: var(--danger); font-weight: 550; }
@@ -579,7 +578,7 @@ dialog { scroll-padding-top: 72px; }
 .slider.unrated input { accent-color: var(--control); }
 .task { display: block; margin-top: 12px; }
 .part { padding: 12px 0 8px 16px; border-left: 3px solid var(--line); margin-top: 14px; }
-.part-name { display: grid; grid-template-columns: minmax(0, 1fr) max(90px,3.75rem); gap: 12px; margin-block: 6px 12px; }
+.part-name { display: grid; align-items: end; grid-template-columns: minmax(0, 1fr) max(90px,3.75rem); gap: 12px; margin-block: 6px 12px; }
 .task-actions { gap: 16px; flex-wrap: wrap; }
 @container (max-width: 31rem) {
   .rating { grid-template-columns: minmax(0,1fr); gap: 5px; }
@@ -636,20 +635,20 @@ dialog { scroll-padding-top: 72px; }
           <div class="fields">
             <div class="heading"><h2>About the work</h2><button class="link" data-do="jump" id="jump" hidden>Stages <i data-icon="down"></i></button></div>
             <div class="work-grid">
-              <label for="work">Work title
-                <input id="work" data-field="work" placeholder="e.g. A Map of the Night Sky" autocomplete="off" dir="auto">
+              <label for="work">Work title <span class="subtle" aria-hidden="true">Required</span>
+                <input id="work" data-field="work" required placeholder="e.g. A Map of the Night Sky" autocomplete="off" dir="auto">
               </label>
-              <div><label for="scope">Scope</label> <button class="hint" aria-label="What does scope mean?" data-do="scope"><i data-icon="info"></i></button>
+              <div><label for="scope">Scope <span class="subtle">Optional</span></label> <button class="hint" aria-label="What does scope mean?" data-do="scope"><i data-icon="info"></i></button>
                 <input id="scope" data-field="scope" placeholder="e.g. Article text only" autocomplete="off" dir="auto">
               </div>
             </div>
             <fieldset class="classification">
-              <legend>Who led the work?</legend>
+              <legend>Who led the work? <span class="subtle">Choose one</span></legend>
               <div class="choices" id="choices"></div>
               <p class="subtle" id="definition" aria-live="polite"></p>
             </fieldset>
             <div class="description">
-              <label for="contribution">What did AI do?</label>
+              <label for="contribution">What did AI do? <span class="subtle">Optional</span></label>
               <textarea id="contribution" rows="3" data-field="contribution" placeholder="Describe what AI helped with, or state that you didn’t use AI." dir="auto"></textarea>
               <button class="link" id="add-note" data-do="note"><i data-icon="plus"></i>Add a note</button>
               <div id="notes" hidden>
@@ -694,7 +693,7 @@ dialog { scroll-padding-top: 72px; }
     </div>
   </main>
   <footer class="frame">
-    <span class="version"><span id="footer-logo">Bot to Basics</span> Draft 2</span>
+    <span class="version"><span id="footer-logo">Bot to Basics</span> Draft 3</span>
     <button class="link" data-do="guide">Methodology &amp; privacy</button>
   </footer>
   <dialog id="modal" aria-labelledby="dialog-title">
@@ -790,7 +789,9 @@ dialog { scroll-padding-top: 72px; }
   }
 
   // editor/model.mjs
-  var VERSION = "0.1.0-draft.2";
+  var VERSION = "0.1.0-draft.3";
+  var METHODOLOGY = "0.1.0-draft.2";
+  var supportedVersion = (version) => version === VERSION || version === "0.1.0-draft.2";
   var STAGES = {
     brainstorming: ["Brainstorming", "Who came up with the ideas?"],
     planning: ["Planning", "Who decided on the structure and approach?"],
@@ -823,6 +824,17 @@ dialog { scroll-padding-top: 72px; }
   var UNKNOWN = "unknown";
   var DISCLAIMER = "Levels describe AI’s creative role. They do not measure a percentage of the work.";
   var titleFor = (key, stage) => stage.name?.trim() || STAGES[key][0];
+  var nameKey = (value) => value.trim().toUpperCase().toLowerCase();
+  function partTitles(parts) {
+    const taken = new Set(parts.map((part) => nameKey(part.name || "")));
+    let next = 1;
+    return parts.map((part, i) => {
+      if (part.name?.trim()) return part.name;
+      next = Math.max(next, i + 1);
+      while (taken.has(`task ${next}`)) next++;
+      return `Task ${next++}`;
+    });
+  }
   var isRated = (level) => Number.isInteger(level) && level >= 0 && level <= 10;
   var levelText = (level) => isRated(level) ? `Level ${level}` : level === NA ? "Not applicable" : level === UNKNOWN ? "Unknown" : "Unrated";
   var levelChoice = (level) => isRated(level) ? `${level} — ${LEVELS[level][0]}` : levelText(level);
@@ -835,7 +847,7 @@ dialog { scroll-padding-top: 72px; }
   var freshProfile = () => Object.fromEntries(KEYS.map((key) => [key, { level: null }]));
   var blank = () => ({
     schemaVersion: VERSION,
-    methodologyVersion: VERSION,
+    methodologyVersion: METHODOLOGY,
     reportedBy: "creator",
     work: "",
     scope: "",
@@ -844,13 +856,24 @@ dialog { scroll-padding-top: 72px; }
   });
   function fromRecord(record) {
     const { profile = freshProfile(), displayOrder = [...KEYS], ...base } = structuredClone(record);
+    if (base.schemaVersion === "0.1.0-draft.2") base.schemaVersion = VERSION;
     return { base, profile, order: displayOrder, detailed: !!record.profile };
   }
+  function publishedFields(source, optional = ["name", "task"]) {
+    const copy = { ...source };
+    for (const field of optional) {
+      if (typeof copy[field] === "string" && !copy[field].trim()) delete copy[field];
+    }
+    return copy;
+  }
   function toRecord({ base, profile, order, detailed }) {
-    const record = { ...base };
-    if (!record.note?.trim()) delete record.note;
+    const record = publishedFields(base, ["scope", "contribution", "note"]);
     if (detailed) {
-      record.profile = profile;
+      record.profile = Object.fromEntries(Object.entries(profile).map(([key, stage]) => {
+        const copy = publishedFields(stage);
+        if (stage.parts) copy.parts = stage.parts.map((part) => publishedFields(part));
+        return [key, copy];
+      }));
       if (order.some((key, i) => key !== KEYS[i])) record.displayOrder = order;
     }
     return record;
@@ -884,7 +907,6 @@ dialog { scroll-padding-top: 72px; }
     if (row.level === next) return;
     row.level = next;
     delete row.task;
-    if (isRated(next) && next > 0) row.task = "";
   }
   function gcd(a, b) {
     while (b) [a, b] = [b, a % b];
@@ -912,7 +934,7 @@ dialog { scroll-padding-top: 72px; }
       delete stage.parts;
       stage.level = level;
       if (task !== void 0) stage.task = task;
-      if (!stage.name) stage.name = name;
+      if (!stage.name && name?.trim()) stage.name = name;
     }
   }
   function move(list, index, delta) {
@@ -982,11 +1004,12 @@ dialog { scroll-padding-top: 72px; }
       const stage = record.profile[key];
       const amounts = percentages(stage, weights[key]);
       const title = titleFor(key, stage);
+      const names = stage.parts ? partTitles(stage.parts) : [];
       const rows = rowsOf(stage).map((part, i) => ({
-        name: stage.parts ? part.name || `Task ${i + 1}` : "",
+        name: names[i] || "",
         level: part.level,
         rating: (isRated(part.level) ? "Level " : "") + levelChoice(part.level),
-        task: part.task || "",
+        task: part.task?.trim() ? part.task : "",
         weight: percent(amounts[i])
       }));
       return { key, title, weight: percent(weights[key]), rows };
@@ -1072,8 +1095,8 @@ dialog { scroll-padding-top: 72px; }
   </div>
   <div style="border-top:1px dashed ${t.line};padding-top:14px">
     <div dir="auto" style="font-size:16px;font-weight:750;white-space:pre-wrap">${escape(title)}</div>
-    ${record.scope.trim() ? `<div dir="auto" style="color:${t.muted};white-space:pre-wrap">${escape(record.scope)}</div>` : ""}
-    ${record.contribution.trim() ? paragraph(record.contribution) : ""}
+    ${record.scope?.trim() ? `<div dir="auto" style="color:${t.muted};white-space:pre-wrap">${escape(record.scope)}</div>` : ""}
+    ${record.contribution?.trim() ? paragraph(record.contribution) : ""}
     ${record.note?.trim() ? paragraph(record.note) : ""}
   </div>
   ${record.profile ? htmlDetails(record, t, plain, layout2 === "line") : ""}
@@ -1127,14 +1150,14 @@ dialog { scroll-padding-top: 72px; }
     };
   }
   function ask(title, label, current, run) {
-    show(title, `<form class="dialog-stack"><label>${escape(label)}
-    <input id="answer" required dir="auto" value="${escape(current)}"></label>${actions("Save")}</form>`);
+    show(title, `<form class="dialog-stack"><label>${escape(label)} <span class="subtle">Optional</span>
+    <input id="answer" dir="auto" value="${escape(current)}" aria-describedby="name-hint"></label>
+    <p class="subtle" id="name-hint">Leave this blank to restore the original stage name.</p>${actions("Save")}</form>`);
     byId("answer").focus();
     byId("answer").select();
     body.querySelector("form").onsubmit = (event) => {
       event.preventDefault();
       const next = byId("answer").value.trim();
-      if (!next) return tell("Enter a name.");
       close();
       run(next);
     };
@@ -1146,10 +1169,10 @@ dialog { scroll-padding-top: 72px; }
       "What does scope mean?",
       "<p>Say which part of the work this badge covers. For example, use “Article text only” if the illustrations were made separately, or “Entire film, including audio” for a complete production.</p>"
     );
-    show("How it works", `<p>Use a <strong>quick badge</strong> to describe who led the work. Choose <strong>detailed assessment</strong> to explain individual production stages. Switching to quick keeps those answers here but omits them from exports.</p>
+    show("How it works", `<p>For a <strong>quick badge</strong>, enter a work title and choose who led the work. All other text is optional. Choose <strong>detailed assessment</strong> to rate individual production stages. Switching to quick keeps those ratings here but omits them from exports.</p>
     <h3>Choose who made the creative decisions</h3>
     ${LABELS.map(([label, description], i) => `<div class="guide-row">${portrait(i)}<div><strong>${label}</strong>${description}</div></div>`).join("")}
-    <p>A person can direct every shot while a model renders every frame. Say both who directed the work and what AI produced. Disclosures are self-reported.</p>
+    <p>A person can direct every shot while a model renders every frame. You can add what AI produced under “What did AI do?” Disclosures are self-reported.</p>
     <h3>Choose a layout</h3>
     <p>Use Card for a full disclosure or One line for a byline. Readers can open a one-line HTML badge or GitHub Markdown summary to see the details. A one-line image or text badge shows just the summary. Place the details nearby.</p>
     <p>For a PNG or SVG, review the suggested alt text and copy it into the publishing site’s alt text field. With a detailed card, include the full text description nearby. To share the image with its alt text offline, choose Image with alt text (.html). Alt text edits apply to both image formats until you close the export window.</p>
@@ -1180,7 +1203,6 @@ dialog { scroll-padding-top: 72px; }
   var only = (obj, fields2) => Object.keys(obj).every((k) => fields2.includes(k));
   var exactKeys = (keys) => Array.isArray(keys) && keys.length === KEYS.length && KEYS.every((k) => keys.includes(k));
   var issue = (id, message) => ({ id, message });
-  var folded = (name) => name.trim().toUpperCase().toLowerCase();
   var topFields = [
     "work",
     "scope",
@@ -1201,17 +1223,17 @@ dialog { scroll-padding-top: 72px; }
   }
   function check(record, draft) {
     if (!object(record) || !only(record, topFields)) return [issue("work", "Use a Bot to Basics disclosure JSON file.")];
-    if (record.schemaVersion !== VERSION || record.methodologyVersion !== VERSION || record.reportedBy !== "creator") return [issue("work", `Expected a creator disclosure for ${VERSION}.`)];
+    if (!supportedVersion(record.schemaVersion) || record.methodologyVersion !== METHODOLOGY || record.reportedBy !== "creator") return [issue("work", "Use a draft 2 or 3 creator disclosure.")];
     const errors = [];
     const flag = (id, message) => errors.push(issue(id, message));
-    const writing = (value) => draft ? typeof value === "string" : text(value);
-    if (!writing(record.work)) flag("work", "Enter the title of your work.");
-    if (!writing(record.scope)) flag("scope", "Specify the part of the work covered.");
+    const optionalText = (obj, key) => !(key in obj) || typeof obj[key] === "string";
+    if (draft ? typeof record.work !== "string" : !text(record.work)) flag("work", "Enter the title of your work.");
+    if (!optionalText(record, "scope")) flag("scope", "Scope must be text.");
     if (!(draft && record.selectedLabel === "") && !LABELS.some(([name]) => name === record.selectedLabel)) {
       flag("label-0", "Choose who led the work.");
     }
-    if (!writing(record.contribution)) flag("contribution", "Describe what AI did, or state that no AI was used.");
-    if ("note" in record && !writing(record.note)) flag("note", "Add text to the note or remove it.");
+    if (!optionalText(record, "contribution")) flag("contribution", "The AI contribution must be text.");
+    if (!optionalText(record, "note")) flag("note", "The creator note must be text.");
     if (draft && (!record.profile || !record.displayOrder)) flag("stages", "Missing draft layout.");
     if ("displayOrder" in record && (!record.profile || !exactKeys(record.displayOrder))) {
       flag("stages", "Display order must list the five stages once each.");
@@ -1231,14 +1253,14 @@ dialog { scroll-padding-top: 72px; }
       }
       if (isRated(level) && level > 0) {
         positive = true;
-        if (!writing(row.task)) flag(`${id}-task`, `Describe AI’s task for ${title}.`);
+        if (!optionalText(row, "task")) flag(`${id}-task`, `The task description for ${title} must be text.`);
       } else if ("task" in row) flag(`${id}-level`, `Only positive AI ratings can have a task for ${title}.`);
       if (level === UNKNOWN) unknown = true;
     }
     for (const key of exactKeys(record.displayOrder) ? record.displayOrder : KEYS) {
       const stage = profile[key];
-      if ("name" in stage && !text(stage.name)) {
-        flag(`${key}-name`, "Enter a stage name.");
+      if (!optionalText(stage, "name")) {
+        flag(key, "The stage name must be text.");
         continue;
       }
       const title = titleFor(key, stage);
@@ -1269,9 +1291,12 @@ dialog { scroll-padding-top: 72px; }
       parts.forEach((part, i) => {
         const id = `${key}-${i}`;
         if (!only(part, ["name", "level", "share", "task"])) flag(id, `Check task fields in ${title}.`);
-        if (!writing(part.name) || !draft && names.has(folded(part.name))) {
-          flag(`${id}-name`, `Give each task in ${title} a different name.`);
-        } else names.add(folded(part.name));
+        if (!optionalText(part, "name")) flag(`${id}-name`, "The task name must be text.");
+        else if (!draft && text(part.name)) {
+          const name = nameKey(part.name);
+          if (names.has(name)) flag(`${id}-name`, `Choose a different task name in ${title} or leave it blank.`);
+          names.add(name);
+        }
         if (shared && (!Number.isFinite(part.share) || !draft && (!Number.isSafeInteger(part.share) || part.share < 1))) {
           flag(`${id}-share`, `Give every task in ${title} a positive whole-number share.`);
         }
@@ -1348,7 +1373,7 @@ dialog { scroll-padding-top: 72px; }
   function rating(row, id, noun, canSkip = false) {
     const { level } = row;
     const name = escape(noun);
-    const needsTask = isRated(level) && level > 0;
+    const showTask = isRated(level) && level > 0;
     return `<div class="rating">
     <div class="level-picker">
     <div class="level-readout" aria-hidden="true"><span id="${id}-choice">${escape(levelChoice(level))}</span>${icon("down", 16)}</div>
@@ -1365,13 +1390,14 @@ dialog { scroll-padding-top: 72px; }
     </div>
   </div>
   <p class="subtle" id="${id}-hint">${guideFor(level)}</p>
-  <label class="task" ${needsTask ? "" : "hidden"}>What did AI do here?
-    <span class="subtle" id="${id}-warning">Changing the level clears this answer.</span>
+  <label class="task" ${showTask ? "" : "hidden"}>What did AI do here?
+    <span class="subtle" id="${id}-warning">Optional. Changing the level clears this answer.</span>
     <textarea id="${id}-task" aria-label="What did AI do here? ${name}" aria-describedby="${id}-warning" data-edit="task" dir="auto" rows="2" placeholder="Describe this specific task.">${escape(row.task)}</textarea>
   </label>`;
   }
   function partsView(key, stage, amount) {
     const weights = percentages(stage, amount);
+    const names = partTitles(stage.parts);
     return `<p class="subtle">Shares divide this stage’s weight. Two equal shares give each task half.</p>` + stage.parts.map((part, i) => {
       const id = `${key}-${i}`;
       const noun = `${titleFor(key, stage)}, task ${i + 1}`;
@@ -1385,7 +1411,7 @@ dialog { scroll-padding-top: 72px; }
           </div>
         </div>
         <div class="part-name">
-          <label>Name<input data-edit="name" id="${id}-name" value="${escape(part.name)}" aria-label="${escape(noun)} name" dir="auto"></label>
+          <label>Name <span class="subtle">Optional</span><input data-edit="name" id="${id}-name" value="${escape(part.name)}" placeholder="${escape(names[i])}" aria-label="${escape(noun)} name (optional)" dir="auto"></label>
           <label>Share<input data-edit="share" id="${id}-share" value="${part.share ?? 1}" type="number" min="1" step="1" inputmode="numeric" aria-label="${escape(noun)} share"></label>
         </div>
         ${rating(part, id, noun)}
@@ -1408,7 +1434,7 @@ dialog { scroll-padding-top: 72px; }
       </div>
     </div>
     <div class="weight-row">
-      <p class="subtle">${stage.name ? root2 + " · " : ""}${question}</p>
+      <p class="subtle">${stage.name?.trim() ? root2 + " · " : ""}${question}</p>
       ${manual ? `<label class="weight"><input data-edit="weight" type="number" id="${key}-weight" inputmode="numeric" min="1" max="100" step="1" value="${stage.weight ?? ""}" aria-label="${escape(name)} weight percent">%</label>` : `<strong class="auto-weight">${escape(percent(amount))}</strong>`}
     </div>
     ${stage.parts ? partsView(key, stage, amount) : rating(stage, key, name, count > 1) + button("split", "split", `Split into tasks for ${name}`, false, "Split into tasks")}
@@ -1584,7 +1610,7 @@ dialog { scroll-padding-top: 72px; }
     }
     function reposition(target, to) {
       const { key, stage, index, part, row } = context(target);
-      const name = part ? row.name || "Task" : titleFor(key, stage);
+      const name = part ? partTitles(stage.parts)[index] : titleFor(key, stage);
       if (part) move(stage.parts, index, to - index);
       else moveStage(state2(), key, to);
       const id = part ? `${key}-${to}` : key;
@@ -1646,7 +1672,7 @@ dialog { scroll-padding-top: 72px; }
       const input = event.target;
       const type = input.dataset.edit;
       if (!type) return;
-      const { stage, row, id } = context(input);
+      const { stage, row, id, key } = context(input);
       if (type === "level" || type === "range") {
         updateRating(input, row, id);
         return;
@@ -1655,6 +1681,9 @@ dialog { scroll-padding-top: 72px; }
         for (const p of stage.parts) p.share = 1;
       }
       row[type] = input.type === "number" ? input.valueAsNumber : input.value;
+      if (type === "name") partTitles(stage.parts).forEach((name, i) => {
+        document.getElementById(`${key}-${i}-name`).placeholder = name;
+      });
       changed2();
     });
     container2.addEventListener("change", (event) => {
@@ -1691,7 +1720,7 @@ dialog { scroll-padding-top: 72px; }
       if (!target) return;
       const action = target.dataset.stageAction;
       const { key, stage, index, part, row } = context(target);
-      const name = part ? row.name || `Task ${index + 1}` : titleFor(key, stage);
+      const name = part ? partTitles(stage.parts)[index] : titleFor(key, stage);
       switch (action) {
         case "up":
         case "down": {
@@ -1704,7 +1733,7 @@ dialog { scroll-padding-top: 72px; }
           break;
         case "rename":
           ask2("Rename stage", "Stage name", name, (next) => {
-            if (next === STAGES[key][0]) delete stage.name;
+            if (!next || next === STAGES[key][0]) delete stage.name;
             else stage.name = next;
             draw2(key);
           });
@@ -1721,11 +1750,11 @@ dialog { scroll-padding-top: 72px; }
             delete stage.level;
             delete stage.task;
             draw2(`${key}-${part ? index : 0}-name`);
-            notify2("Split into two tasks. Rename and rate both.");
+            notify2("Split into two tasks. Rate each one. Names are optional.");
           };
           if (row.level !== null) confirm(
             "Split into two tasks?",
-            "The two new tasks will share this weight. Each needs a new rating and task description in place of the current answer.",
+            "The two tasks will share this weight. Rate each one again. Names and descriptions are optional.",
             "Split into tasks",
             split
           );
@@ -1734,7 +1763,8 @@ dialog { scroll-padding-top: 72px; }
         }
         case "add": {
           let number = stage.parts.length + 1;
-          while (stage.parts.some((p) => p.name === `Task ${number}`)) number++;
+          const names = new Set(partTitles(stage.parts).map(nameKey));
+          while (names.has(`task ${number}`)) number++;
           const added = { level: null, name: `Task ${number}` };
           if (stage.parts.some((p) => "share" in p)) added.share = 1;
           stage.parts.push(added);
@@ -1766,7 +1796,7 @@ dialog { scroll-padding-top: 72px; }
   // editor/examples.mjs
   var EXAMPLES = [
     {
-      "schemaVersion": "0.1.0-draft.2",
+      "schemaVersion": "0.1.0-draft.3",
       "methodologyVersion": "0.1.0-draft.2",
       "reportedBy": "creator",
       "work": "Window Seat",
@@ -1775,7 +1805,7 @@ dialog { scroll-padding-top: 72px; }
       "contribution": "I storyboarded every shot and specified the timing and motion. AI rendered every frame from those instructions."
     },
     {
-      "schemaVersion": "0.1.0-draft.2",
+      "schemaVersion": "0.1.0-draft.3",
       "methodologyVersion": "0.1.0-draft.2",
       "reportedBy": "creator",
       "work": "A Map of the Night Sky",
@@ -1792,7 +1822,7 @@ dialog { scroll-padding-top: 72px; }
       }
     },
     {
-      "schemaVersion": "0.1.0-draft.2",
+      "schemaVersion": "0.1.0-draft.3",
       "methodologyVersion": "0.1.0-draft.2",
       "reportedBy": "creator",
       "work": "Market Walk",
@@ -1831,12 +1861,11 @@ ${asText(record, true)}
     const lines = [
       `bot2basics · ${statusText(record)}`,
       markdown ? `**${record.selectedLabel}**` : record.selectedLabel,
-      safe(record.work),
-      safe(record.scope),
-      "",
-      safe(record.contribution)
+      safe(record.work)
     ];
-    if (record.note) lines.push("", safe(record.note));
+    if (record.scope?.trim()) lines.push(safe(record.scope));
+    if (record.contribution?.trim()) lines.push("", safe(record.contribution));
+    if (record.note?.trim()) lines.push("", safe(record.note));
     if (record.profile) {
       lines.push(
         "",
@@ -1915,15 +1944,15 @@ ${embed(record, style2, plain, layout2)}
     const subject = work.length <= 100 ? ` for “${work}”` : "";
     let alt = `${label}. Creator-reported AI disclosure${subject}.${incomplete}`;
     for (const text2 of [record.scope, record.contribution]) {
-      const next = sentence(inline(text2));
+      const phrase = inline(text2 ?? "");
+      if (!phrase) continue;
+      const next = sentence(phrase);
       if (alt.length + next.length + 1 <= 240) alt += " " + next;
     }
     return { title, alt, full: clean(asText(record)) };
   }
   function editedText(suggestion, value) {
-    const alt = clean(value);
-    if (!alt) throw Error("Enter alt text or use the suggested text.");
-    return { ...suggestion, alt };
+    return { ...suggestion, alt: clean(value) || suggestion.alt };
   }
   function imagePage(blob, text2, layout2) {
     if (!["image/png", "image/svg+xml"].includes(blob.type.split(";")[0])) {
@@ -2055,10 +2084,12 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     line(record.selectedLabel, 26, 800, t.ink, width / 2, "middle", inner);
     divider();
     block(record.work, 18, 750);
-    block(record.scope, 14, 500, t.muted);
-    y += 7;
-    block(record.contribution);
-    if (record.note) {
+    if (record.scope?.trim()) block(record.scope, 14, 500, t.muted);
+    if (record.contribution?.trim()) {
+      y += 7;
+      block(record.contribution);
+    }
+    if (record.note?.trim()) {
       y += 8;
       block(record.note);
     }
@@ -2138,12 +2169,11 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     <img id="export-image" alt="" hidden>
     <div id="image-options" hidden>
       <div class="heading">
-        <label for="image-alt">Alt text</label>
+        <label for="image-alt">Alt text <span class="subtle">Optional</span></label>
         <button id="suggest-alt" class="link small">${icon("undo", 15)}Use suggestion</button>
       </div>
-      <textarea id="image-alt" rows="4" dir="auto" required aria-describedby="alt-hint alt-error"></textarea>
-      <p id="alt-error" class="alert" role="status"></p>
-      <p class="subtle" id="alt-hint">This text goes into the file. When posting, paste it into the site’s alt text field too. Some sites ignore or remove image metadata.</p>
+      <textarea id="image-alt" rows="4" dir="auto" aria-describedby="alt-hint"></textarea>
+      <p class="subtle" id="alt-hint">Leave this blank to use the suggested text. When posting, paste the alt text into the site’s alt text field too. Some sites ignore or remove image metadata.</p>
       <div class="actions alternatives">
         <button class="link" id="image-page">${icon("download", 16)}Image with alt text (.html)</button>
         <button class="link" id="full-text">${icon("download", 16)}Full description (.txt)</button>
@@ -2157,9 +2187,10 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     const select = byId("format"), code = byId("code"), image = byId("export-image");
     const copy = byId("copy"), save = byId("download"), emoji = byId("emoji");
     const warning = byId("export-error");
-    const options = byId("image-options"), alt = byId("image-alt"), altError = byId("alt-error");
+    const options = byId("image-options"), alt = byId("image-alt");
     const suggested = imageText(record, layout2);
     alt.value = suggested.alt;
+    alt.placeholder = suggested.alt;
     const isImage = () => ["svg", "png"].includes(select.value);
     const fullText = byId("full-text");
     const page = byId("image-page");
@@ -2176,20 +2207,10 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     }, { once: true });
     function describe2() {
       byId("dialog-status").textContent = "";
-      try {
-        const text2 = editedText(suggested, alt.value);
-        image.alt = text2.alt;
-        alt.removeAttribute("aria-invalid");
-        altError.textContent = "";
-        page.disabled = copy.disabled = save.disabled = !file;
-        return text2;
-      } catch (error) {
-        image.alt = suggested.alt;
-        alt.setAttribute("aria-invalid", "true");
-        altError.textContent = error.message;
-        page.disabled = copy.disabled = save.disabled = true;
-        return null;
-      }
+      const text2 = editedText(suggested, alt.value);
+      image.alt = text2.alt;
+      page.disabled = copy.disabled = save.disabled = !file;
+      return text2;
     }
     alt.oninput = describe2;
     byId("suggest-alt").onclick = () => {
@@ -2253,12 +2274,13 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     select.onchange = emoji.onchange = update;
     copy.onclick = async () => {
       const field = isImage() ? alt : code;
-      const value = isImage() ? describe2()?.alt : code.value;
+      const value = isImage() ? describe2().alt : code.value;
       if (!value) return;
       try {
         await navigator.clipboard.writeText(value);
         tell("Copied to clipboard.");
       } catch {
+        field.value = value;
         field.focus();
         field.select();
         tell("Text selected. Use the Copy command on your device.");
@@ -2271,7 +2293,6 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       const ext = select.value;
       if (isImage()) {
         const text2 = describe2();
-        if (!text2) return;
         try {
           output = ext === "png" ? withPngText(file, text2) : imageSVG(record, style2, layout2, text2);
           if (asPage) {
@@ -2293,8 +2314,8 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
 
   // editor/draft.mjs
   function readDraft(data) {
-    if (data?.draftVersion !== VERSION || typeof data.detailed !== "boolean" || typeof data.style !== "string" || !Object.hasOwn(THEMES, data.style) || "layout" in data && !["card", "line"].includes(data.layout) || Object.keys(data).some((key) => !["draftVersion", "detailed", "style", "layout", "record"].includes(key))) {
-      throw Error("Use a Bot to Basics draft 2 working file.");
+    if (!supportedVersion(data?.draftVersion) || typeof data.detailed !== "boolean" || typeof data.style !== "string" || !Object.hasOwn(THEMES, data.style) || "layout" in data && !["card", "line"].includes(data.layout) || Object.keys(data).some((key) => !["draftVersion", "detailed", "style", "layout", "record"].includes(key))) {
+      throw Error("Use a Bot to Basics draft 2 or 3 working file.");
     }
     const [error] = draftIssues(data.record);
     if (error) throw Error(error.message);
@@ -2339,10 +2360,10 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     for (const key of KEYS) {
       const { name, weight, level, parts } = profile[key];
       const stage = {};
-      if (name) stage.name = name;
+      if (name?.trim()) stage.name = name;
       if (weight !== void 0) stage.weight = weight;
       if (level === NA) stage.level = NA;
-      if (parts) stage.parts = parts.map(({ name: name2, share }) => share === void 0 ? { name: name2 } : { name: name2, share });
+      if (parts) stage.parts = parts.map(({ name: name2, share }) => ({ ...name2?.trim() ? { name: name2 } : {}, ...share === void 0 ? {} : { share } }));
       stages[key] = stage;
     }
     const template = { templateVersion: VERSION, displayOrder: [...order], stages };
@@ -2354,8 +2375,8 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       if (!obj || typeof obj !== "object" || Array.isArray(obj) || Object.keys(obj).some((k) => !fields2.includes(k))) throw Error("Invalid task layout in this template.");
     };
     check2(template, ["templateVersion", "displayOrder", "stages"]);
-    if (template.templateVersion !== VERSION || !Array.isArray(template.displayOrder)) {
-      throw Error("Use a draft 2 stage template.");
+    if (!supportedVersion(template.templateVersion) || !Array.isArray(template.displayOrder)) {
+      throw Error("Use a draft 2 or 3 stage template.");
     }
     check2(template.stages, KEYS);
     const profile = structuredClone(template.stages);
@@ -2374,9 +2395,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     const record = {
       ...blank(),
       work: "Template",
-      scope: "Layout",
       selectedLabel: "Human-Created",
-      contribution: "No answers",
       profile,
       displayOrder: template.displayOrder
     };
