@@ -836,11 +836,17 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
 }
 .small { padding: 6px 10px; min-height: 36px; font-size: .84rem; }
-.stage-buttons { margin-block: 16px; gap: 16px; }
+.work-heading { flex-wrap: wrap; }
+.stage-buttons { margin-block: 16px; gap: 12px; }
+.add-another { margin-top: 20px; }
+.skipped-actions { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
 .stage { padding-top: 15px; margin-top: 20px; border-top: var(--key); }
 .stage > .quiet.small { color: var(--active); margin: 8px 0 -4px -9px; }
 .removed { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 14px; font-size: .85rem; }
+.removed [data-restore] { max-width: 100%; }
+.removed [data-restore] span { min-width: 0; }
 .removed button { color: var(--active); text-align: left; overflow-wrap: anywhere; min-width: 0; }
+.stage > [data-delete-stage].small, .removed [data-delete-stage] { color: var(--danger); margin-inline: 0; }
 .last-stage { margin-top: 12px; }
 .grip {
   flex: none;
@@ -1003,7 +1009,14 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
               <p>Human-Created and 0 mean no AI use. The updated method treats access support separately and lets you publish unknown steps without a label.</p>
               <button class="link" data-do="upgrade" id="upgrade">Use updated method</button>
             </div>
-            <div class="heading"><h2>About the work</h2><button class="link" data-do="jump" id="jump" hidden>Stages <i data-icon="down"></i></button></div>
+            <div class="heading work-heading">
+              <h2>About the work</h2>
+              <div id="quick-stage">
+                <button class="outline small" data-do="add-stage" aria-describedby="quick-stage-hint"><i data-icon="plus"></i>Add stage</button>
+                <span class="sr-only" id="quick-stage-hint">Switches to Detailed assessment.</span>
+              </div>
+              <button class="link" data-do="jump" id="jump" hidden>Stages <i data-icon="down"></i></button>
+            </div>
             <div class="work-grid">
               <label for="work">Work title <span class="subtle" aria-hidden="true">Required</span>
                 <input id="work" data-field="work" required placeholder="e.g. Night Sky" autocomplete="off" dir="auto">
@@ -1186,13 +1199,14 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   }
 
   // editor/model.mjs
+  var STAGE_VERSION = "0.1.0-draft.5";
   var VERSION = "0.1.0-draft.4";
   var METHODOLOGY = "0.1.0-draft.3";
   var LEGACY_METHOD = "0.1.0-draft.2";
   var LEGACY_VERSION = "0.1.0-draft.3";
-  var supportedVersion = (version) => [VERSION, LEGACY_VERSION, "0.1.0-draft.2"].includes(version);
+  var supportedVersion = (version) => [STAGE_VERSION, VERSION, LEGACY_VERSION, "0.1.0-draft.2"].includes(version);
   var usesEarlierMethod = (record) => record?.methodologyVersion === LEGACY_METHOD;
-  var validVersions = (record) => supportedVersion(record.schemaVersion) && record.methodologyVersion === (record.schemaVersion === VERSION ? METHODOLOGY : LEGACY_METHOD);
+  var validVersions = (record) => supportedVersion(record.schemaVersion) && (record.schemaVersion === STAGE_VERSION ? [METHODOLOGY, LEGACY_METHOD].includes(record.methodologyVersion) : record.methodologyVersion === (record.schemaVersion === VERSION ? METHODOLOGY : LEGACY_METHOD));
   var ACCESS_GUIDE = "You never need to disclose a disability. Tools used only to help you read, type, dictate or communicate your own words count as access. If a tool also creates content, rewrites your words or edits the work, rate that contribution separately.";
   var scopeMarker = (record) => record.scope?.trim() ? usesEarlierMethod(record) ? "See scope" : "Part only" : "";
   var isUnlabelled = (record) => record.assessmentStatus === "incomplete";
@@ -1244,8 +1258,34 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   var NA = "not-applicable";
   var UNKNOWN = "unknown";
   var DISCLAIMER = "Levels describe AI’s creative role. They do not measure a percentage of the work.";
-  var titleFor = (key, stage) => stage.name?.trim() || STAGES[key][0];
+  var isCustomStage = (key) => typeof key === "string" && /^custom-[1-9][0-9]{0,8}$/.test(key);
+  var stageNumber = (key) => isCustomStage(key) ? KEYS.length + Number(key.slice(7)) : KEYS.indexOf(key) + 1;
+  var defaultStageName = (key) => STAGES[key]?.[0] ?? `Custom stage ${key.slice(7)}`;
+  var titleFor = (key, stage) => stage.name?.trim() || defaultStageName(key);
+  var validStageKeys = (keys, version) => KEYS.every((key) => keys.includes(key)) && (version === STAGE_VERSION ? keys.length > KEYS.length && keys.every((key) => KEYS.includes(key) || isCustomStage(key)) : keys.length === KEYS.length);
+  var stageKeys = (profile) => [...KEYS, ...Object.keys(profile).filter(isCustomStage).sort((a, b) => stageNumber(a) - stageNumber(b))];
+  var versionFor = (base, profile) => profile && Object.keys(profile).length > KEYS.length ? STAGE_VERSION : base.schemaVersion;
   var nameKey = (value) => value.trim().toUpperCase().toLowerCase();
+  function stageTitles(profile) {
+    const seen = /* @__PURE__ */ new Set(), repeated = /* @__PURE__ */ new Set();
+    const titles = {};
+    for (const [id, stage] of Object.entries(profile)) {
+      const title = titleFor(id, stage);
+      const normalized = nameKey(title);
+      if (seen.has(normalized)) repeated.add(normalized);
+      seen.add(normalized);
+      titles[id] = title;
+    }
+    for (const [id, title] of Object.entries(titles)) {
+      if (!repeated.has(nameKey(title))) continue;
+      const numbered = `${title} (stage ${stageNumber(id)})`;
+      let display = numbered, n = 2;
+      while (seen.has(nameKey(display))) display = `${numbered} · ${n++}`;
+      seen.add(nameKey(display));
+      titles[id] = display;
+    }
+    return titles;
+  }
   function partTitles(parts) {
     const taken = new Set(parts.map((part) => nameKey(part.name || "")));
     let next = 1;
@@ -1281,6 +1321,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   function fromRecord(record) {
     const { profile = freshProfile(), displayOrder = [...KEYS], ...base } = structuredClone(record);
     if (base.schemaVersion === "0.1.0-draft.2") base.schemaVersion = LEGACY_VERSION;
+    if (base.schemaVersion === STAGE_VERSION) base.schemaVersion = usesEarlierMethod(base) ? LEGACY_VERSION : VERSION;
     return { base, profile, order: displayOrder, detailed: !!record.profile };
   }
   function publishedFields(source, optional = ["name", "task"]) {
@@ -1297,12 +1338,13 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       record.selectedLabel = "";
     }
     if (detailed) {
+      record.schemaVersion = versionFor(base, profile);
       record.profile = Object.fromEntries(Object.entries(profile).map(([key, stage]) => {
         const copy = publishedFields(stage);
         if (stage.parts) copy.parts = stage.parts.map((part) => publishedFields(part));
         return [key, copy];
       }));
-      if (order.some((key, i) => key !== KEYS[i])) record.displayOrder = order;
+      if (order.some((key, i) => key !== KEYS[i])) record.displayOrder = [...order];
     }
     return record;
   }
@@ -1311,7 +1353,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   function allocations(profile) {
     const manual = isManual(profile);
     const count = Object.values(profile).filter((s) => s.level !== NA).length;
-    return Object.fromEntries(KEYS.map((key) => {
+    return Object.fromEntries(stageKeys(profile).map((key) => {
       const stage = profile[key];
       if (stage.level === NA) return [key, 0];
       if (!manual) return [key, 100 / count];
@@ -1332,9 +1374,11 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     return `${Number(value.toFixed(2))}%`;
   }
   function distribute(profile, manual) {
-    const active = KEYS.filter((k) => profile[k].level !== NA);
+    const keys = stageKeys(profile);
+    const active = keys.filter((k) => profile[k].level !== NA);
+    if (manual && active.length > 100) return false;
     let extra = 100 % (active.length || 1);
-    for (const key of KEYS) {
+    for (const key of keys) {
       if (!manual) delete profile[key].weight;
       else profile[key].weight = profile[key].level === NA ? 0 : Math.floor(100 / active.length) + (extra-- > 0 ? 1 : 0);
     }
@@ -1407,6 +1451,26 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       list.splice(next, 0, ...list.splice(index, 1));
     }
   }
+  function addStage(state2, name = "") {
+    const { profile, order } = state2;
+    let number = 1;
+    while (Object.hasOwn(profile, `custom-${number}`)) number++;
+    const key = `custom-${number}`;
+    const stage = { level: null };
+    if (name.trim()) stage.name = name.trim();
+    if (isManual(profile)) stage.weight = null;
+    profile[key] = stage;
+    order.push(key);
+    state2.detailed = true;
+    return key;
+  }
+  function deleteStage(state2, key) {
+    if (!isCustomStage(key) || !Object.hasOwn(state2.profile, key)) return false;
+    if (state2.profile[key].level !== NA && activeKeys(state2).length <= 1) return false;
+    delete state2.profile[key];
+    state2.order = state2.order.filter((k) => k !== key);
+    return true;
+  }
   function moveStage(state2, key, destination) {
     const visible = activeKeys(state2);
     const index = visible.indexOf(key);
@@ -1462,18 +1526,14 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     const ticks = Array.from({ length: 11 }, (_, i) => `<circle cx="${8 + 16 * i}" cy="8" r="${i === level ? 6 : 2.1}" fill="${i === level ? t.accent : t.muted}"/>`);
     return ticks.join("");
   }
-  function stageTitle(record, key) {
-    const title = titleFor(key, record.profile[key]);
-    const repeated = KEYS.some((k) => k !== key && nameKey(titleFor(k, record.profile[k])) === nameKey(title));
-    return repeated ? `${title} (stage ${KEYS.indexOf(key) + 1})` : title;
-  }
   function breakdown(record) {
     if (!record.profile) return [];
     const weights = allocations(record.profile);
-    return (record.displayOrder || KEYS).filter((key) => record.profile[key].level !== NA).map((key) => {
+    const titles = stageTitles(record.profile);
+    return (record.displayOrder || stageKeys(record.profile)).filter((key) => record.profile[key].level !== NA).map((key) => {
       const stage = record.profile[key];
       const amounts = percentages(stage, weights[key]);
-      const title = stageTitle(record, key);
+      const title = titles[key];
       const names = stage.parts ? partTitles(stage.parts) : [];
       const rows = rowsOf(stage).map((part, i) => ({
         name: names[i] || "",
@@ -1488,7 +1548,8 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   var isolate = (value) => `<bdi dir="auto">${escape(value)}</bdi>`;
   function exclusions(record, format = String) {
     if (!record.profile) return "";
-    const names = (record.displayOrder || KEYS).filter((k) => record.profile[k].level === NA).map((k) => format(stageTitle(record, k)));
+    const titles = stageTitles(record.profile);
+    const names = (record.displayOrder || stageKeys(record.profile)).filter((k) => record.profile[k].level === NA).map((k) => format(titles[k]));
     return names.length ? "Not applicable · " + names.join(", ") : "";
   }
   function statusText(record) {
@@ -1774,10 +1835,14 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       run();
     };
   }
-  function ask(title, label, current, run) {
+  function ask(title, label, current, run, {
+    hint = "Leave this blank to restore the original stage name.",
+    placeholder = "",
+    submit = "Save"
+  } = {}) {
     show(title, `<form class="dialog-stack"><label>${escape(label)} <span class="subtle">Optional</span>
-    <input id="answer" dir="auto" value="${escape(current)}" aria-describedby="name-hint"></label>
-    <p class="subtle" id="name-hint">Leave this blank to restore the original stage name.</p>${actions("Save")}</form>`);
+    <input id="answer" dir="auto" value="${escape(current)}" placeholder="${escape(placeholder)}" aria-describedby="name-hint"></label>
+    <p class="subtle" id="name-hint">${escape(hint)}</p>${actions(submit)}</form>`);
     byId("answer").focus();
     byId("answer").select();
     body.querySelector("form").onsubmit = (event) => {
@@ -1826,8 +1891,9 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     <p>To remove the background, choose PNG or SVG and check Transparent background. Use Light or Mono on a light surface and Dark on a dark surface. The checkerboard is only in the preview.</p>
     <p>For a PNG or SVG, review the suggested alt text and copy it into the publishing site’s alt text field. With a detailed card, include the full text description nearby. To share the image with its alt text offline, choose Image with alt text (.html). Alt text and transparency stay with this layout while the disclosure is unchanged. Editing alt text leaves the public note and full card description intact.</p>
     <details><summary>Detailed ratings and weights</summary>${levelList}
+      <p>Choose <strong>Add stage</strong> for a separate step with its own rating and weight. Leave the name blank for an automatic name. Choose <strong>Split into tasks</strong> when the tasks share one stage’s weight.</p>
       <p>Drag the dotted handles or use the arrow buttons to move stages and tasks. Tasks stay within their stage.</p>
-      <p>Choose Skip stage when a step didn’t happen. Restore brings its answers back while you have this draft open. Saved files keep the stage name and mark it as not applicable, without those answers.</p>
+      <p>Choose Skip stage when a step didn’t happen. Restore brings its answers back while you have this draft open. Saved files keep the stage name and mark it as not applicable, without those answers. Use Delete stage to remove a stage you added, including its name and answers.</p>
       <p>Rate each step as it happened, even if the output was discarded. Unknown keeps a step’s weight and marks the assessment incomplete. Weights describe importance. A task’s relative share divides its stage’s weight. You choose the badge.</p>
       <p>For Human-Created, rate every applicable task zero. All other detailed labels need at least one positive rating. A rating change clears its description. Use Undo rating change to bring back both before closing this draft.</p>
     </details>
@@ -1850,7 +1916,11 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   var object = (value) => value && typeof value === "object" && !Array.isArray(value);
   var text = (value) => typeof value === "string" && /\S/u.test(value);
   var only = (obj, fields2) => Object.keys(obj).every((k) => fields2.includes(k));
-  var exactKeys = (keys) => Array.isArray(keys) && keys.length === KEYS.length && KEYS.every((k) => keys.includes(k));
+  function matchesOrder(order, keys) {
+    if (!Array.isArray(order) || order.length !== keys.length) return false;
+    const unique = new Set(order);
+    return keys.every((key) => unique.has(key));
+  }
   var issue = (id, message) => ({ id, message });
   var topFields = [
     "work",
@@ -1889,15 +1959,24 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
     }
     if (!optionalText(record, "contribution")) flag("contribution", "The AI contribution must be text.");
     if (!optionalText(record, "note")) flag("note", "The creator note must be text.");
-    if (draft && (!record.profile || !record.displayOrder)) flag("stages", "Missing draft layout.");
-    if ("displayOrder" in record && (!record.profile || !exactKeys(record.displayOrder))) {
-      flag("stages", "Display order must list the five stages once each.");
+    const extended = record.schemaVersion === STAGE_VERSION;
+    if (!("profile" in record)) {
+      if (extended || draft || "displayOrder" in record) flag("stages", "The production stages are missing.");
+      return errors;
     }
-    if (!("profile" in record)) return errors;
-    const { profile } = record;
-    if (!object(profile) || !exactKeys(Object.keys(profile)) || !Object.values(profile).every(object)) {
-      return [...errors, issue("stages", "Include all five stages. Use Not applicable for stages you skipped.")];
+    const { profile, displayOrder } = record;
+    if (!object(profile) || !validStageKeys(Object.keys(profile), record.schemaVersion) || !Object.values(profile).every(object)) {
+      return [...errors, issue("stages", "Check the production stages. Include the five starting stages and mark any you skipped as not applicable.")];
     }
+    const keys = stageKeys(profile);
+    const ordered = matchesOrder(displayOrder, keys);
+    if ((extended || draft || "displayOrder" in record) && !ordered) {
+      flag("stages", "Display order must list every stage exactly once.");
+    }
+    for (const key of keys) {
+      if (!optionalText(profile[key], "name")) return [...errors, issue(key, "The stage name must be text.")];
+    }
+    const titles = stageTitles(profile);
     const manual = isManual(profile);
     let total = 0, canTotal = true, applicable = 0, positive = false, unknown = false, unanswered = false;
     function rating2(row, id, title, part) {
@@ -1912,13 +1991,9 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       } else if ("task" in row) flag(`${id}-level`, `Only positive AI ratings can have a task for ${title}.`);
       if (level === UNKNOWN) unknown = true;
     }
-    for (const key of exactKeys(record.displayOrder) ? record.displayOrder : KEYS) {
+    for (const key of ordered ? displayOrder : keys) {
       const stage = profile[key];
-      if (!optionalText(stage, "name")) {
-        flag(key, "The stage name must be text.");
-        continue;
-      }
-      const title = titleFor(key, stage);
+      const title = titles[key];
       const split = "parts" in stage;
       if (!only(stage, ["level", "task", "name", "weight", "parts"]) || split && ("level" in stage || "task" in stage)) {
         flag(key, `Check the fields for ${title}. A split stage holds ratings on its parts only.`);
@@ -2062,12 +2137,12 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
   <button id="${id}-undo" class="link small" data-stage-action="undo" ${hasRatingUndo(row) ? "" : "hidden"}
     aria-label="Undo rating change for ${name}">${icon("undo", 16)}Undo rating change</button>`;
   }
-  function partsView(key, stage, amount, base) {
+  function partsView(key, stage, amount, base, title) {
     const weights = percentages(stage, amount);
     const names = partTitles(stage.parts);
     return `<p class="subtle" id="${key}-shares">Relative shares divide the stage’s weight. For a 40% stage, two equal shares give each task 20%. Shares of 1 and 3 give the tasks 10% and 30%.</p>` + stage.parts.map((part, i) => {
       const id = `${key}-${i}`;
-      const noun = `${titleFor(key, stage)}, task ${i + 1}`;
+      const noun = `${title}, task ${i + 1}`;
       return `<div class="part" data-part="${i}" id="${id}" tabindex="-1">
         <div class="heading">
           <div class="row-title">${grip(noun, "part")}<strong>Task ${i + 1} · <span data-amount>${escape(percent(weights[i]))}</span></strong></div>
@@ -2088,9 +2163,12 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       ${button("equal", "sliders", "Give tasks equal shares", false, "Equal shares")}
     </div>`;
   }
-  function stageView(key, i, stage, amount, manual, count, base) {
-    const name = titleFor(key, stage);
-    const question = name === STAGES[key][0] ? STAGES[key][1] : name === "Review & testing" ? "Who chose the tests and decided which issues to fix?" : `What did AI decide during <bdi dir="auto">${escape(name)}</bdi>?`;
+  function deleteButton(key, name, disabled = false) {
+    if (!isCustomStage(key)) return "";
+    return `<button class="quiet small" data-delete-stage="${key}" aria-label="Delete stage ${escape(name)}" ${disabled ? "disabled" : ""}>${icon("remove", 16)}Delete stage</button>`;
+  }
+  function stageView(key, i, stage, amount, manual, count, base, name) {
+    const question = name === STAGES[key]?.[0] ? STAGES[key][1] : name === "Review & testing" ? "Who chose the tests and decided which issues to fix?" : `What did AI decide during <bdi dir="auto">${escape(name)}</bdi>?`;
     return `<div class="stage" data-stage="${key}" id="${key}" tabindex="-1" role="group" aria-labelledby="${key}-title">
     <div class="heading">
       <div class="row-title">${count > 1 ? grip(name, "stage") : ""}<h3 id="${key}-title"><span class="ordinal">${i + 1}</span><bdi dir="auto">${escape(name)}</bdi></h3></div>
@@ -2104,44 +2182,50 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       <p class="subtle">${question}</p>
       ${manual ? `<label class="weight"><input data-edit="weight" type="number" id="${key}-weight" inputmode="numeric" min="1" max="100" step="1" value="${stage.weight ?? ""}" aria-describedby="weight-guidance" aria-label="${escape(name)} weight percent">%</label>` : `<strong class="auto-weight">${escape(percent(amount))}</strong>`}
     </div>
-    ${stage.parts ? partsView(key, stage, amount, base) : rating(stage, key, name, base, count > 1) + button("split", "split", `Split into tasks for ${name}`, false, "Split into tasks")}
+    ${stage.parts ? partsView(key, stage, amount, base, name) : rating(stage, key, name, base, count > 1) + button("split", "split", `Split into tasks for ${name}`, false, "Split into tasks")}
+    ${deleteButton(key, name, count === 1)}
   </div>`;
   }
   function stagesView({ profile, order, base }) {
     const amounts = allocations(profile);
     const manual = isManual(profile);
     const active = activeKeys({ profile, order });
+    const titles = stageTitles(profile);
+    const tooManyForWholeWeights = active.length > 100;
     const skipped = order.filter((key) => profile[key].level === NA);
     return `<div class="heading"><h2>Production stages</h2>
       <button class="link" data-do="scale">Level guide ${icon("info", 16)}</button></div>
-    <p>Rate each step as it happened, even if you later replaced the result. A level of 6 means AI made more of the important decisions in that step. It doesn’t mean AI did 60% of the work.</p>
-    <p class="subtle stage-help"><strong>0</strong> means ${usesEarlierMethod(base) ? "you know no AI was used." : "no AI beyond access. Count AI edits or generated content at 1 or higher, even if you gave exact instructions."} Choose <strong>Unknown</strong> if you’re unsure. <strong>Skip stage</strong> only if it didn’t happen within this scope. Its name will appear as not applicable.</p>
-    <p class="subtle stage-help">Drag the dotted handles or use the arrows to reorder steps.</p>
     <div class="actions stage-buttons">
+      <button class="primary small" data-do="add-stage" id="add-stage">${icon("plus", 16)}Add stage</button>
       <button class="outline small" data-do="templates">${icon("stack", 16)}Templates</button>
       <button class="link" data-do="save-template">Save template</button>
     </div>
+    <p>Rate each step as it happened, even if you later replaced the result. A level of 6 means AI made more of the important decisions in that step. It doesn’t mean AI did 60% of the work.</p>
+    <p class="subtle stage-help"><strong>0</strong> means ${usesEarlierMethod(base) ? "you know no AI was used." : "no AI beyond access. Count AI edits or generated content at 1 or higher, even if you gave exact instructions."} Choose <strong>Unknown</strong> if you’re unsure. <strong>Skip stage</strong> only if it didn’t happen within this scope. Its name will appear as not applicable.</p>
+    <p class="subtle stage-help">Use <strong>Add stage</strong> for a separate step. Use <strong>Split into tasks</strong> to share a stage’s weight. Drag the dotted handles or use the arrows to reorder steps.</p>
     <p class="subtle stage-help" id="weight-guidance">Weights show how important each step was. You choose the badge yourself. There’s no overall score.</p>
     <div class="weights" id="weights" tabindex="-1">
-      <label><input type="checkbox" id="manual" ${manual ? "checked" : ""}> Custom weights</label>
-      ${manual ? '<button data-do="balance" class="link">Divide evenly</button>' : ""}
+      <label><input type="checkbox" id="manual" ${manual ? "checked" : tooManyForWholeWeights ? "disabled" : ""}> Custom weights</label>
+      ${manual && !tooManyForWholeWeights ? '<button data-do="balance" class="link">Divide evenly</button>' : ""}
       <strong id="weight-total" aria-live="polite"></strong>
     </div>
     <div id="number-help" aria-live="polite" hidden></div>
-    <p class="subtle">${manual ? "Use whole percentages totaling 100%. Check the total after removing or restoring a stage." : "Each included stage has equal weight."}</p>
+    <p class="subtle">${tooManyForWholeWeights ? "For more than 100 stages, use equal weights. Each custom weight needs at least 1%." : manual ? "Use whole percentages totaling 100%. Check the total after adding, deleting, skipping or restoring a stage." : "Each included stage has equal weight."}</p>
     ${skipped.length ? `<div class="removed"><strong>Skipped stages</strong>${skipped.map(
-      (key) => `<button class="outline small" data-restore="${key}" id="restore-${key}">${icon("undo", 15)}Restore <bdi dir="auto">${escape(titleFor(key, profile[key]))}</bdi></button>`
+      (key) => `<span class="skipped-actions"><button class="outline small" data-restore="${key}" id="restore-${key}">${icon("undo", 15)}<span>Restore <bdi dir="auto">${escape(titles[key])}</bdi></span></button>${deleteButton(key, titles[key])}</span>`
     ).join("")}</div>` : ""}
     ${active.length === 1 ? '<p class="subtle last-stage">Keep at least one stage, or switch to Quick badge.</p>' : ""}
-    ${active.map((key, i) => stageView(key, i, profile[key], amounts[key], manual, active.length, base)).join("")}`;
+    ${active.map((key, i) => stageView(key, i, profile[key], amounts[key], manual, active.length, base, titles[key])).join("")}
+    <button class="outline small add-another" data-do="add-stage">${icon("plus", 16)}Add another stage</button>`;
   }
   function unfinishedNumbers({ profile, order }) {
     const manual = isManual(profile);
+    const titles = stageTitles(profile);
     const gaps = [];
     for (const key of order) {
       const stage = profile[key];
       if (stage.level === NA) continue;
-      const title = titleFor(key, stage);
+      const title = titles[key];
       if (manual && !validWeight(stage.weight)) {
         gaps.push({ id: key + "-weight", title: title + " weight", help: `Enter a whole number from 1 to 100 for ${title} to see the total.` });
       }
@@ -2300,8 +2384,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       };
     }
     function reposition(target, to) {
-      const { key, stage, index, part, row } = context(target);
-      const name = part ? partTitles(stage.parts)[index] : titleFor(key, stage);
+      const { key, stage, index, part } = context(target);
       if (part) move(stage.parts, index, to - index);
       else moveStage(state2(), key, to);
       const id = part ? `${key}-${to}` : key;
@@ -2309,7 +2392,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       const moved = document.getElementById(id);
       moved.focus({ preventScroll: true });
       moved.querySelector(".heading").scrollIntoView({ block: "nearest", behavior: "instant" });
-      notify2(part && !row.name?.trim() ? `Moved to position ${to + 1} of ${stage.parts.length}.` : `Moved ${name} to position ${to + 1}.`);
+      notify2(`Moved to position ${to + 1} of ${part ? stage.parts.length : activeKeys(state2()).length}.`);
     }
     bindReorder(container2, reposition);
     function skip(key) {
@@ -2317,11 +2400,11 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       const visible = activeKeys(current);
       const position = visible.indexOf(key);
       const stage = current.profile[key];
-      const name = titleFor(key, stage);
+      const name = stageTitles(current.profile)[key];
       const apply = () => {
         if (!removeStage(current, key)) return;
         draw2(visible[position + 1] || visible[position - 1]);
-        notify2(`${name} skipped. Restore it under Skipped stages.${isManual(current.profile) ? " Check the weights." : ""}`);
+        notify2(`Stage skipped. Restore it under Skipped stages.${isManual(current.profile) ? " Check the weights." : ""}`);
       };
       if (stage.parts || stage.level !== null) {
         confirm("Skip this stage?", `“${name}” will appear as not applicable. Its answers stay out of saved files and exports. You can restore them until you close or replace this draft.`, "Skip stage", apply);
@@ -2389,6 +2472,26 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
       }
     });
     container2.addEventListener("click", (event) => {
+      const deletion = event.target.closest("[data-delete-stage]");
+      if (deletion) {
+        const key2 = deletion.dataset.deleteStage;
+        const current = state2();
+        const name2 = stageTitles(current.profile)[key2];
+        const visible = activeKeys(current);
+        const index2 = visible.indexOf(key2);
+        const focus = index2 < 0 ? "add-stage" : visible[index2 + 1] || visible[index2 - 1];
+        confirm(
+          "Delete this stage?",
+          `This removes “${name2}” and its answers from the assessment. You can’t undo this.`,
+          "Delete stage",
+          () => {
+            if (!deleteStage(current, key2)) return;
+            draw2(focus);
+            notify2(`Stage deleted.${isManual(current.profile) ? " Check the weights." : ""}`);
+          }
+        );
+        return;
+      }
       const restore2 = event.target.closest("[data-restore]");
       if (restore2) {
         const key2 = restore2.dataset.restore;
@@ -2416,7 +2519,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
           break;
         case "rename":
           ask2("Rename stage", "Stage name", name, (next) => {
-            if (!next || next === STAGES[key][0]) delete stage.name;
+            if (!next || next === defaultStageName(key)) delete stage.name;
             else stage.name = next;
             draw2(key);
           });
@@ -2470,7 +2573,7 @@ dialog:has(#export-actions) { scroll-padding-bottom: 140px; }
         }
         case "remove": {
           const remaining = stage.parts[1 - index];
-          const result = stage.parts.length === 2 ? ` “${remaining.name?.trim() || partTitles(stage.parts)[1 - index]}” will become the answer for “${stage.name?.trim() || remaining.name?.trim() || STAGES[key][0]}”.` : " Its weight will be shared by the other tasks in this stage.";
+          const result = stage.parts.length === 2 ? ` “${remaining.name?.trim() || partTitles(stage.parts)[1 - index]}” will become the answer for “${stage.name?.trim() || remaining.name?.trim() || defaultStageName(key)}”.` : " Its weight will be shared by the other tasks in this stage.";
           confirm(
             "Remove this task?",
             `Remove “${name}”?` + result,
@@ -3126,12 +3229,13 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     return { state: { ...fromRecord(data.record), detailed: data.detailed }, style: data.style, layout: data.layout ?? "card" };
   }
   function draftJSON(state2, style2, layout2 = "card") {
+    const draftVersion = versionFor(state2.base, state2.profile);
     const data = {
-      draftVersion: state2.base.schemaVersion,
+      draftVersion,
       detailed: state2.detailed,
       style: style2,
       ...layout2 === "card" ? {} : { layout: layout2 },
-      record: { ...state2.base, profile: state2.profile, displayOrder: state2.order }
+      record: { ...state2.base, schemaVersion: draftVersion, profile: state2.profile, displayOrder: state2.order }
     };
     readDraft(data);
     return jsonForFile(data);
@@ -3161,7 +3265,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
   }
   function templateFor({ profile, order }) {
     const stages = {};
-    for (const key of KEYS) {
+    for (const key of Object.keys(profile)) {
       const { name, weight, level, parts } = profile[key];
       const stage = {};
       if (name?.trim()) stage.name = name;
@@ -3170,7 +3274,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       if (parts) stage.parts = parts.map(({ name: name2, share }) => ({ ...name2?.trim() ? { name: name2 } : {}, ...share === void 0 ? {} : { share } }));
       stages[key] = stage;
     }
-    const template = { templateVersion: VERSION, displayOrder: [...order], stages };
+    const template = { templateVersion: versionFor(blank(), profile), displayOrder: [...order], stages };
     readTemplate(template);
     return template;
   }
@@ -3182,10 +3286,11 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     if (!supportedVersion(template.templateVersion) || !Array.isArray(template.displayOrder)) {
       throw Error(VERSION_HELP);
     }
-    check2(template.stages, KEYS);
+    if (!template.stages || typeof template.stages !== "object" || Array.isArray(template.stages) || !validStageKeys(Object.keys(template.stages), template.templateVersion)) {
+      throw Error("Check the production stages in this template.");
+    }
     const profile = structuredClone(template.stages);
-    for (const key of KEYS) {
-      const stage = profile[key];
+    for (const stage of Object.values(profile)) {
       check2(stage, ["weight", "level", "parts", "name"]);
       if ("level" in stage && stage.level !== NA) throw Error("Templates cannot include ratings.");
       if ("parts" in stage) {
@@ -3200,6 +3305,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       ...blank(),
       work: "Template",
       selectedLabel: "Human-Created",
+      schemaVersion: template.templateVersion === STAGE_VERSION ? STAGE_VERSION : VERSION,
       profile,
       displayOrder: template.displayOrder
     };
@@ -3466,6 +3572,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     if (attempted) errorsFor(source);
   }
   function draw(focus, edit = true) {
+    byId("quick-stage").hidden = state.detailed;
     container.hidden = !state.detailed;
     container.innerHTML = state.detailed ? stagesView(state) : "";
     changed(edit);
@@ -3513,6 +3620,24 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
     }
     if (hasWork) confirmEdit("Replace this disclosure?", "The current work and all stage answers will be cleared.", "Replace", load);
     else load();
+  }
+  function promptForStage() {
+    const manual = isManual(state.profile);
+    const mode = state.detailed ? "" : "This opens Detailed assessment. Rate or skip each stage. ";
+    const weights = manual ? "Your other weights stay the same. Enter a weight for this stage and check the total." : "All included stages will share the weight equally.";
+    ask("Add stage", "Stage name", "", (name) => {
+      const key = addStage(state, name);
+      document.querySelector("[name=mode][value=detailed]").checked = true;
+      draw(null);
+      const field = byId(key + (manual ? "-weight" : "-level"));
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: "center", behavior: "instant" });
+      notify(`Stage added. ${manual ? "Enter its weight and rating." : "Choose a level."}`);
+    }, {
+      hint: mode + "Leave blank for an automatic name. " + weights,
+      placeholder: "e.g. Fact-checking",
+      submit: "Add stage"
+    });
   }
   function applyTemplate(layout2) {
     const apply = () => {
@@ -3652,6 +3777,7 @@ ${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
       container.scrollIntoView({ block: "start" });
     },
     examples: () => chooseExample(EXAMPLES, replace),
+    "add-stage": promptForStage,
     templates: () => pickTemplate(applyTemplate),
     "save-template": () => saveTemplate(state),
     balance: () => confirmEdit("Divide weights evenly?", "Distribute 100 whole percentage points across applicable stages.", "Divide evenly", () => {
