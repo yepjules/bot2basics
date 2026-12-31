@@ -11,6 +11,8 @@ Make a badge that tells readers who made the creative decisions and how AI helpe
 2. Choose **Who led the work?** for a Quick badge. Choose **Detailed assessment** to describe individual steps and any gaps.
 3. Pick **Card** or **One line**, then choose **Export badge** and where you’ll use it.
 
+Choose **Add stage** for a separate step with its own rating and weight. You can leave its name blank. To divide one stage’s weight among several tasks, choose **Split into tasks**. **Delete stage** removes a stage you added.
+
 **To work offline**, open [Download editor](https://yepjules.github.io/bot2basics/#offline), select **Download editor** on the page and open `Bot-to-Basics.html` in your browser. If you have a copy of this repository, open `docs/index.html`.
 
 **To keep editing**, use **Save draft** before closing the tab. Nothing saves automatically. Your draft includes unfinished answers and details hidden by Quick badge. Keep it private. Skipped answers are left out. Use **Open saved file** to continue.
