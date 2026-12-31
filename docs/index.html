@@ -1,0 +1,2729 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Bot to Basics is dedicated to the public domain under CC0 1.0 Universal.
+       https://creativecommons.org/publicdomain/zero/1.0/ -->
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Create a plain-language, creator-reported disclosure of AI involvement in your work.">
+  <title>Disclosure editor · Bot to Basics</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPmJvdDJiYXNpY3M8L3RpdGxlPgo8ZGVzYyBpZD0iZGVzYyI+VGhlIHJvYm90IGZvcm1lZCBieSB0aGUgbGV0dGVyIG8gaW4gYm90MmJhc2ljcy48L2Rlc2M+CjxwYXRoIGZpbGw9IiMyNjY1RTgiIGQ9Ik0wIDBIMTAwMFYxMDAwSDBaIi8+PHBhdGggaWQ9InJvYm90LW8iIGZpbGw9IiNGQUY1RTYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTIyNSA2NTdWNDUwUTIyNSA0MTQgMjQzIDM4M0wyNjcgMzQyUTI4NSAzMTEgMzE2IDI5M1EzNDcgMjc1IDM4MyAyNzVINDU5VjIxNUw0MTkgMTQ1TDQ1OSA3NUg1NDBMNTgxIDE0NUw1NDAgMjE1VjI3NUg2MDBRNjM2IDI3NSA2NjcgMjkzTDcwOCAzMTdRNzM5IDMzNSA3NTcgMzY2UTc3NSAzOTcgNzc1IDQzM1Y2NDBRNzc1IDY3NiA3NTcgNzA3TDczMyA3NDhRNzE1IDc3OSA2ODQgNzk3UTY1MyA4MTUgNjE3IDgxNUg0MDBRMzY0IDgxNSAzMzMgNzk3TDI5MiA3NzNRMjYxIDc1NSAyNDMgNzI0UTIyNSA2OTMgMjI1IDY1N1pNMzQ0IDYxNi41OTFRMzQ0IDYyNC44ODcgMzQ4LjE0OCA2MzIuMDNRMzUyLjI5NiA2MzkuMTc0IDM1OS40MzkgNjQzLjMyMkwzNjguODg3IDY0OC44NTJRMzc2LjAzIDY1MyAzODQuMzI2IDY1M0g0MTMuNTkxUTQyMS44ODcgNjUzIDQyOS4wMyA2NDguODUyUTQzNi4xNzQgNjQ0LjcwNCA0NDAuMzIyIDYzNy41NjFMNDQ1Ljg1MiA2MjguMTEzUTQ1MCA2MjAuOTcgNDUwIDYxMi42NzRWNDczLjQwOVE0NTAgNDY1LjExMyA0NDUuODUyIDQ1Ny45N1E0NDEuNzA0IDQ1MC44MjYgNDM0LjU2MSA0NDYuNjc4TDQyNS4xMTMgNDQxLjE0OFE0MTcuOTcgNDM3IDQwOS42NzQgNDM3SDM4MC40MDlRMzcyLjExMyA0MzcgMzY0Ljk3IDQ0MS4xNDhRMzU3LjgyNiA0NDUuMjk2IDM1My42NzggNDUyLjQzOUwzNDguMTQ4IDQ2MS44ODdRMzQ0IDQ2OS4wMyAzNDQgNDc3LjMyNlY2MTYuNTkxWk01NTAgNjE2LjU5MVE1NTAgNjI0Ljg4NyA1NTQuMTQ4IDYzMi4wM1E1NTguMjk2IDYzOS4xNzQgNTY1LjQzOSA2NDMuMzIyTDU3NC44ODcgNjQ4Ljg1MlE1ODIuMDMgNjUzIDU5MC4zMjYgNjUzSDYxOS41OTFRNjI3Ljg4NyA2NTMgNjM1LjAzIDY0OC44NTJRNjQyLjE3NCA2NDQuNzA0IDY0Ni4zMjIgNjM3LjU2MUw2NTEuODUyIDYyOC4xMTNRNjU2IDYyMC45NyA2NTYgNjEyLjY3NFY0NzMuNDA5UTY1NiA0NjUuMTEzIDY1MS44NTIgNDU3Ljk3UTY0Ny43MDQgNDUwLjgyNiA2NDAuNTYxIDQ0Ni42NzhMNjMxLjExMyA0NDEuMTQ4UTYyMy45NyA0MzcgNjE1LjY3NCA0MzdINTg2LjQwOVE1NzguMTEzIDQzNyA1NzAuOTcgNDQxLjE0OFE1NjMuODI2IDQ0NS4yOTYgNTU5LjY3OCA0NTIuNDM5TDU1NC4xNDggNDYxLjg4N1E1NTAgNDY5LjAzIDU1MCA0NzcuMzI2VjYxNi41OTFaIi8+Cjwvc3ZnPgo=">
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+  <style>
+/* Brain palette and warm paper surfaces */
+:root {
+  color-scheme: light;
+  --blue: #2665e8;
+  --red: #e82c1c;
+  --gold: #e6be00;
+  --canvas: #f7f4eb;
+  --paper: #fffcf4;
+  --field: #fffcf4;
+  --ink: #25241f;
+  --muted: #635f55;
+  --line: #d4cec0;
+  --control: #908c80;
+  --active: color-mix(in srgb, var(--blue) 77%, #201e18);
+  --faint: color-mix(in srgb, var(--blue) 9%, var(--paper));
+  --danger: color-mix(in srgb, var(--red) 73%, #221f1b);
+  --ring: var(--blue);
+  --button: var(--ink);
+  --on-button: var(--paper);
+  --radius: 16px;
+  --pad: clamp(20px, 2.35vw, 32px);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --canvas: #211f1b;
+  --paper: #2c2924;
+  --field: #25231f;
+  --ink: #fffaf0;
+  --muted: #c9c2b5;
+  --line: #544f45;
+  --control: #90897d;
+  --active: color-mix(in srgb, var(--blue) 40%, #fffaf0);
+  --danger: color-mix(in srgb, var(--red) 46%, #fffaf0);
+  --ring: var(--active);
+  --faint: color-mix(in srgb, var(--blue) 21%, var(--paper));
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, fieldset, legend { margin: 0; padding: 0; }
+fieldset { border: 0; min-inline-size: 0; }
+[hidden] { display: none !important; }
+.sr-only, .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip:focus { position: absolute; padding: 12px; z-index: 5; background: var(--paper); }
+#jump { font-size: .84rem; min-height: 28px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, summary, select, input[type="range"] { cursor: pointer; }
+button, a { touch-action: manipulation; }
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  line-height: 1.3;
+  font-size: .91rem;
+  letter-spacing: -.015em;
+  font-weight: 630;
+  text-decoration: none;
+}
+button:disabled { cursor: default; opacity: .42; }
+button:not(:disabled):active { transform: translateY(1px); }
+button svg, .button svg, i { flex: none; }
+i[data-icon] { display: inline-flex; align-items: center; }
+.quiet { padding-inline: 10px; }
+.outline { background: var(--paper); border-color: var(--line); box-shadow: 0 1px 2px #211d1308; }
+.primary { color: var(--on-button); background: var(--button); }
+.link { color: var(--active); padding: 4px 0; min-height: 36px; gap: 5px; }
+.link svg { width: 17px; }
+.square { padding: 0; width: 40px; min-height: 40px; flex-shrink: 0; }
+.hint { min-height: 26px; width: 26px; padding: 0; color: var(--muted); vertical-align: middle; }
+.hint svg { width: 15px; height: 15px; }
+:focus-visible, .segments label:has(:focus-visible), .choices label:has(:focus-visible), .layouts label:has(:focus-visible),
+.styles label:has(:focus-visible) { outline: 3px solid var(--ring); outline-offset: 3px; }
+:focus:not(:focus-visible), main:focus { outline: none; }
+::selection { background: var(--gold); color: #211f1b; }
+@media (hover: hover) {
+  .quiet:not(:disabled):hover, .hint:hover { background: var(--faint); color: var(--active); }
+  .outline:not(:disabled):hover { border-color: var(--ink); }
+  .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .primary:not(:disabled):hover { background: var(--blue); color: #fffaf0; }
+  .preview-panel button:hover, .styles label:hover { background: #fffaf021; }
+}
+.frame { width: min(1184px, 100% - clamp(48px, 10vw, 144px)); margin: auto; }
+.topbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+.header-row, .version, nav, .intro, .heading, .actions, .preview-head, .preview-head h2,
+.out-bar, .privacy, .styles, .styles label, footer, .dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-row, .intro, .heading, .preview-head, footer, .dialog-head { justify-content: space-between; }
+.header-row { min-height: 74px; flex-wrap: wrap; padding-block: 10px; }
+.brand { min-width: 120px; flex: 1; }
+nav { gap: 8px; flex-wrap: wrap; }
+#theme { margin-left: 8px; border: 1px solid var(--line); border-radius: 50%; }
+.intro { align-items: end; margin: clamp(28px, 3vw, 44px) 0 28px; flex-wrap: wrap; gap: 16px; }
+h1 { font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 745; line-height: 1.12; letter-spacing: -.03em; }
+.intro p { margin-top: 9px; font-size: 1.015rem; color: var(--muted); letter-spacing: -.01em; }
+h2, .classification legend { font-size: 1.275rem; font-weight: 705; line-height: 1.25; letter-spacing: -.016em; }
+h3 { font-size: 1.04rem; letter-spacing: -.025em; }
+.actions { flex-wrap: wrap; }
+.actions .outline svg { color: var(--active); }
+.columns { display: grid; grid-template-columns: minmax(0, 1.39fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.paper { border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
+.fields { padding: var(--pad); }
+aside { position: sticky; top: 18px; min-width: 0; }
+.preview-panel {
+  --ring: #fffaf0;
+  border-radius: var(--radius);
+  background-color: var(--blue);
+  background-image: radial-gradient(circle, #fffaf034 1px, transparent 1.15px);
+  background-position: 3px 4px;
+  background-size: 16px 16px;
+  color: #fffaf0;
+  padding: 16px 0 24px;
+}
+.preview-panel { container-type: inline-size; }
+.preview-head { padding: 0 14px 0 22px; gap: 6px; }
+.preview-head h2 { font-size: 1.025rem; letter-spacing: -.02em; font-weight: 660; }
+.preview-head h2 svg { width: 21px; height: 21px; }
+.layouts { display: flex; gap: 2px; padding: 3px; margin-left: auto; border-radius: 9px; background: #25231e40; }
+.layouts label { display: grid; place-items: center; font-size: .83rem; border-radius: 6px; line-height: 1.2; min-height: 31px; padding: 4px 12px; }
+.layouts label:has(:checked) { color: #25231e; background: #fffaf0; }
+.layouts label:not(:has(:checked)):hover { background: #fffaf021; }
+@container (max-width: 370px) {
+  .preview-head { padding-inline: 12px 6px; gap: 3px; }
+  .preview-head h2 { font-size: .9rem; }
+  .preview-head h2 i[data-icon] { display: none; }
+  .layouts label { padding-inline: 7px; }
+}
+.canvas { padding: 24px clamp(24px, 3.2vw, 52px) 32px; }
+#preview { max-width: 420px; margin: auto; border-radius: 14px; box-shadow: 4px 5px 0 #25231e; }
+#preview[data-layout=line] { background: #fffaf0; padding: 22px 14px; font-size: 1.25rem; text-align: center; line-height: 1; }
+#preview[data-layout=line][data-style=dark] { background: #282521; }
+#line-help { margin-top: 14px; font-size: .85rem; font-weight: 550; text-align: center; }
+#preview:has(.b2b-line[open]) + #line-help { display: none; }
+.b2b-line { --ring: var(--blue); }
+.enlarged, #reader .b2b-line { font-size: 1.25rem; }
+.enlarged { text-align: center; }
+#preview .bot2basics { max-height: max(255px, 100svh - 365px); overflow: auto; --ring: var(--blue); }
+@media (min-width: 861px) {
+  #preview[data-layout=line] .bot2basics { max-height: max(155px, 100svh - 435px); }
+}
+#preview details:focus-within { scroll-margin: 8px; }
+.styles { justify-content: center; gap: 3px; width: fit-content; margin: auto; padding: 4px;
+  background: color-mix(in srgb, var(--blue) 78%, #24211d); border-radius: 10px; }
+.styles label {
+  font-size: .84rem;
+  padding: 7px 13px;
+  min-height: 36px;
+  font-weight: 640;
+  border-radius: 7px;
+  gap: 7px;
+}
+.styles label:has(:checked) { background: #fffaf0; color: #282520; }
+.swatch { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; }
+.swatch.light { background: #fffaf0; }
+.swatch.dark { background: #282520; }
+.swatch.mono { background: linear-gradient(125deg,#fffaf0 50%, #282520 50%); }
+.out-bar { margin: 16px 0 0; }
+.out-bar .primary { width: 100%; min-height: 52px; font-size: 1.02rem; border-radius: 11px; }
+.privacy { justify-content: center; font-size: .835rem; margin-top: 14px; gap: 6px; color: var(--muted); }
+.privacy svg { width: 15px; height: 15px; }
+.mobile-preview { display: none; }
+footer.frame { margin-top: 44px; border-top: 1px solid var(--line); padding: 16px 0 24px; color: var(--muted); font-size: .825rem; flex-wrap: wrap; }
+.version { flex-wrap: wrap; gap: 6px 10px; }
+footer .link { font-size: inherit; color: inherit; }
+#reader { margin: 48px auto; max-width: 600px; }
+#reader .paper { padding: var(--pad); }
+#reader p { margin: 12px 0 20px; }
+#reader .bot2basics { margin: 22px auto; box-shadow: 4px 4px 0 var(--ink); }
+#reader .actions { justify-content: center; }
+
+@media (max-width: 1180px) {
+  .frame { width: calc(100% - 56px); }
+  .columns { grid-template-columns: minmax(0, 1.49fr) minmax(0, 1fr); gap: 20px; }
+  .canvas { padding-inline: 24px; }
+  .styles label { padding: 6px 10px; }
+}
+@media (max-width: 980px) {
+  .frame { width: calc(100% - 36px); }
+  :root { --pad: 20px; }
+  .intro { align-items: center; }
+  .intro p { max-width: 28em; }
+  .columns { gap: 16px; grid-template-columns: minmax(0, 1.46fr) minmax(320px, 1fr); }
+  .canvas { padding-inline: 18px; }
+  .styles label { padding: 6px 8px; }
+}
+@media (max-width: 860px) {
+  .frame { width: min(680px, 100% - 32px); }
+  .columns { display: block; }
+  aside { position: static; margin-top: 20px; }
+  .preview-panel { padding-bottom: 22px; }
+  .canvas { padding: 18px 24px 26px; }
+  #preview .bot2basics { max-height: none; }
+  .out-bar {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 12px max(16px, (100% - 680px)/2) calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    z-index: 2;
+  }
+  .out-bar .primary { min-height: 46px; font-size: .96rem; }
+  .mobile-preview { display: inline-flex; min-height: 46px; }
+  html { scroll-padding-bottom: 104px; }
+  body:has(#workspace:not([hidden])) { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  nav { gap: 0; }
+  .intro { margin-block: 24px 18px; }
+  .intro p { max-width: none; }
+  .header-row { min-height: 66px; }
+  .actions .outline { min-height: 38px; }
+}
+@media (min-width:861px) and (max-height:690px) {
+  .canvas { padding-block: 10px 16px; }
+  .preview-panel { padding-block: 8px 14px; }
+  #preview .bot2basics { max-height: max(220px, 100svh - 300px); }
+  aside { top: 8px; }
+}
+@media (max-height:510px) {
+  aside { position: static; }
+}
+@media (max-width: 640px) {
+  nav button span { display: none; }
+  nav .quiet { min-width: 38px; padding: 0; }
+  #theme { margin: 0; border: 0; }
+  .brand { max-width: 170px; }
+  .intro p { font-size: .93rem; margin-top: 6px; }
+  .intro .actions { gap: 4px; flex-direction: row-reverse; }
+  .actions button { font-size: .85rem; }
+  footer.frame { margin-top: 24px; font-size: .74rem; }
+}
+@media (max-width: 400px) {
+  .frame { width: calc(100% - 24px); }
+  :root { --pad: 14px; --radius: 12px; }
+  .version { gap: 6px; }
+  nav .quiet, nav .square { width: 34px; min-width: 34px; }
+  .canvas { padding-inline: 13px; }
+  .styles label { font-size: .79rem; padding-inline: 6px; }
+}
+@media (forced-colors: active) {
+  button, .button, .segments label, .choices label, .styles label, .layouts label { border: 1px solid ButtonText; }
+  i[data-icon] svg { forced-color-adjust: auto; }
+  label:has(input[type="radio"]:checked) { outline: 3px solid Highlight; outline-offset: -4px; }
+  :focus-visible { outline: 3px dashed Highlight !important; }
+  .preview-panel { outline: 1px solid CanvasText; }
+}
+
+</style>
+  <style>
+label, .field-label { font-size: .9rem; line-height: 1.5; font-weight: 630; letter-spacing: -.012em; }
+input:not([type="radio"],[type="range"],[type="checkbox"],[type="file"]), textarea, select {
+  font-size: .95rem;
+  font-weight: 420;
+  letter-spacing: -.008em;
+  background: var(--field);
+  border: 1px solid var(--control);
+  border-radius: 9px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  min-height: 44px;
+  margin-top: 7px;
+  line-height: 1.45;
+}
+input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--muted) 94%, var(--field)); opacity: 1; }
+textarea { resize: vertical; }
+select { padding-right: 24px; }
+input, select, textarea { accent-color: var(--active); }
+input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger) !important; }
+label:has(input[type="radio"]) { cursor: pointer; position: relative; }
+input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; top: 50%; left: 50%; margin: 0; }
+.segments { display: grid; grid-template-columns: 1fr 1fr; }
+.segments label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .96rem;
+  letter-spacing: -.018em;
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+}
+.segments label:first-of-type { border-top-left-radius: calc(var(--radius) - 1px); }
+.segments label:last-of-type { border-top-right-radius: calc(var(--radius) - 1px); border-left: 1px solid var(--line); }
+.segments label:has(:checked) { color: var(--active); background: var(--faint); border-bottom-color: var(--blue); box-shadow: inset 0 -2px var(--blue); }
+.wide { margin-left: -.26em; }
+.work-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 16px; margin-top: 17px; align-items: end; }
+.work-grid > * { min-width: 0; }
+.classification { margin-top: 26px; container-type: inline-size; }
+.classification:has([aria-invalid]) legend { color: var(--danger); }
+.classification legend { margin-bottom: 14px; }
+.choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.choices label {
+  border: 1px solid var(--control);
+  min-width: 0;
+  min-height: 110px;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 2px;
+  text-align: center;
+  gap: 7px;
+  background: var(--field);
+  font-size: clamp(.745rem, .95vw, .84rem);
+  font-weight: 665;
+  letter-spacing: -.024em;
+  line-height: 1.25;
+}
+.choices label svg { max-width: 95%; }
+.choices label span { min-width: 0; overflow-wrap: anywhere; }
+@container (max-width: 26rem) {
+  .choices { grid-template-columns: repeat(auto-fit, minmax(min(100%,7.5rem), 1fr)); }
+}
+.choices label:has(:checked) {
+  background: var(--faint);
+  border-color: var(--active);
+  box-shadow: inset 0 0 0 1.5px var(--active);
+  color: var(--active);
+}
+.choices label:has(:checked)::after {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  border-radius: 50%;
+  height: 17px;
+  width: 17px;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 820;
+  color: #fffaf0;
+  background: var(--blue);
+}
+@media (hover:hover) {
+  .segments label:hover, .choices label:hover { background: var(--faint); border-color: var(--active); }
+  .choices label:hover svg { transform: translateY(-2px); }
+}
+.subtle { color: var(--muted); font-size: .86rem; font-weight: 440; line-height: 1.5; }
+#definition { margin-top: 12px; min-height: 1.5em; }
+.description { margin-top: 22px; }
+#add-note, #remove-note { margin-top: 5px; }
+#notes { margin-top: 14px; }
+#notes label span { margin-left: 6px; }
+#stages, #problems { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 22px; }
+#problems { color: var(--danger); }
+#problems ul { margin-bottom: 0; padding-left: 20px; }
+#problems button { text-align: left; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; min-height: 32px; }
+#problems:focus { outline-offset: 5px; }
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 60px #211d1330;
+  width: min(568px, 100% - 24px);
+  padding: 0;
+  max-height: 90svh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #211f1b80; }
+.dialog-head { border-bottom: 1px solid var(--line); background: var(--paper); padding: 12px 16px 12px 24px; position: sticky; top: 0; z-index: 1; }
+dialog { scroll-padding-top: 72px; }
+#dialog-body > label { display: block; }
+#dialog-body > label[hidden] { display:none; }
+#dialog-body { padding: 22px 24px 24px; font-size: .94rem; }
+#dialog-body > * + *, .dialog-stack > * + * { margin-top: 16px; }
+#dialog-body h3 { margin-bottom: 6px; }
+#dialog-body .bot2basics { margin: auto; }
+#dialog-body .confirm { justify-content: flex-end; }
+#dialog-status:not(:empty) { padding: 14px 24px; color: var(--ink); background: var(--faint); font-size: .9rem; }
+#notice:not(:empty) {
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  position: fixed;
+  z-index: 5;
+  bottom: 22px;
+  inset-inline: 0;
+  margin: auto;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 11px 18px;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px #211f1b1f;
+  font-size: .92rem;
+  font-weight: 560;
+}
+.sample { width: 100%; display: flex; text-align: left; justify-content: space-between; padding: 14px; }
+.sample strong, .sample .subtle { display: block; }
+.sample strong { margin-bottom: 6px; font-size: 1rem; }
+.sample > svg:first-child { width: 60px; }
+.guide-row { display: flex; align-items: center; gap: 14px; margin-block: 10px; }
+.guide-row svg { flex: none; width: 66px; }
+.guide-row strong { display: block; }
+.guidelist { padding-left: 24px; }
+.guidelist li { margin-bottom: 6px; padding-left: 5px; }
+#dialog-body details { border-top: 1px solid var(--line); padding-top: 14px; }
+#dialog-body summary { font-weight: 680; }
+#code { font-family: ui-monospace, monospace; font-size: .83rem; }
+#export-actions .primary { flex: 1; min-height: 44px; }
+#export-actions button { min-height: 44px; }
+#export-image { display: block; width: 100%; max-height: 24svh; object-fit: contain; }
+#image-options .heading { flex-wrap: wrap; gap: 0 6px; }
+#image-options .small { padding-inline: 0; }
+#image-alt { margin: 3px 0 8px; }
+#alt-error:not(:empty) { margin-bottom: 8px; }
+.alternatives { margin-top: 4px; gap: 0 18px; }
+.alternatives .link { font-size: .85rem; text-align: left; }
+#dialog-body .alert { color: var(--danger); font-weight: 550; }
+#dialog-body input[type=file] { width: 100%; margin-top: 12px; }
+@media(max-width:1140px) and (min-width:861px) {
+  .choices { gap: 6px; }
+  .choices label { font-size: .73rem; }
+  .segments label { font-size: .9rem; }
+  .choices label span { min-height: 2.5em; display: flex; align-items: center; justify-content: center; }
+}
+@media(max-width:640px) {
+  input:not([type="radio"],[type="range"],[type="checkbox"],[type="file"]), textarea, select { font-size: 1rem; }
+  .wide { display: none; }
+  .segments label { min-height: 52px; font-size: .9rem; }
+  .work-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  .classification { margin-top: 20px; }
+  .choices { grid-template-columns: 1fr; gap: 6px; }
+  .choices label { min-height: 48px; flex-direction: row; justify-content: start; padding: 4px 12px; gap: 15px; font-size: .91rem; }
+  .choices label svg { width: 52px; height: 39px; }
+  .choices label::before { content: ''; width: 16px; height: 16px; border: 1.5px solid var(--control); border-radius: 50%; order: 1; margin-left: auto; }
+  .choices label:has(:checked)::after { content: none; }
+  .choices label:has(:checked)::before { box-shadow: inset 0 0 0 3px var(--paper); background: var(--active); border-color: var(--active); }
+  .heading h2, h2, .classification legend { font-size: 1.16rem; }
+  #dialog-body { padding: 18px 16px; }
+  .dialog-head { padding: 8px 10px 8px 16px; }
+  #notice:not(:empty) { bottom: 96px; }
+  .sample { padding: 12px 8px; }
+}
+
+</style>
+  <style>
+#stages .heading { flex-wrap: wrap; gap: 4px; }
+#stages { container-type: inline-size; }
+#stages .heading h3 { display: flex; gap: 8px; overflow-wrap: anywhere; min-width: 0; }
+.row-title { display: flex; gap: 6px; flex: 1 1 155px; align-items: center; }
+#stages .heading + p { margin-top: 4px; }
+.ordinal {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  color: var(--active);
+  background: var(--faint);
+  font-size: .83rem;
+}
+.small { padding: 6px 10px; min-height: 36px; font-size: .84rem; }
+.stage-buttons { margin-block: 16px; gap: 16px; }
+.stage { padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--line); }
+.stage > .quiet.small { color: var(--active); margin: 8px 0 -4px -9px; }
+.removed { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 14px; font-size: .85rem; }
+.removed button { color: var(--active); text-align: left; overflow-wrap: anywhere; min-width: 0; }
+.last-stage { margin-top: 12px; }
+.grip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 40px;
+  margin-left: -6px;
+  border-radius: 7px;
+  color: var(--muted);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.grip:hover { background: var(--faint); color: var(--active); }
+.reordering, .reordering * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.moving { background: var(--faint); }
+.drop-before { box-shadow: 0 -4px 0 var(--active); }
+.drop-after { box-shadow: 0 4px 0 var(--active); }
+.drag-label {
+  pointer-events: none;
+  position: fixed;
+  z-index: 8;
+  border-radius: 8px;
+  background: var(--button);
+  color: var(--on-button);
+  padding: 7px 12px;
+  font-size: .88rem;
+  font-weight: 650;
+  max-width: min(350px, 90vw);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.controls, .weight-row, .weights, .weight, .weights label, .slider { display: flex; align-items: center; gap: 4px; }
+.controls .square { width: 35px; min-height: 35px; color: var(--muted); }
+.controls [data-stage-action=remove-stage] { gap: 5px; padding-inline: 6px; color: var(--muted); }
+.controls [data-stage-action^=remove]:enabled:hover { color: var(--danger); }
+.weight-row, .weights { justify-content: space-between; gap: 10px; }
+.weights { flex-wrap: wrap; background: var(--faint); border-radius: 9px; padding: 10px 14px; margin-bottom: 8px; }
+.weights input { margin: 0 6px 0 0; width: 18px; height: 18px; }
+.weights label { min-height: 28px; cursor: pointer; }
+.weights strong, .part strong { font-size: .88rem; font-variant-numeric: tabular-nums; }
+.invalid { color: var(--danger); }
+.weight-row { margin-block: 4px 12px; }
+.weight-row .weight input[type="number"] { width: 76px; padding: 4px 8px; margin: 0; min-height: 38px; }
+.weight-row .weight input:disabled { opacity: .7; }
+.auto-weight { font-size: .89rem; color: var(--active); }
+.rating { display: grid; grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr); align-items: center; gap: 20px; margin: 8px 0; }
+/* Keep the native picker and its keyboard interaction. The visible selection
+   wraps even when the reader increases font size, letter or word spacing. */
+.level-picker { position: relative; min-width: 0; }
+.level-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  background: var(--field);
+  border: 1px solid var(--control);
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 9px 10px;
+  font-size: .95rem;
+  font-weight: 570;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.level-readout svg { flex: none; }
+.level-picker select { position: absolute; inset: 0; height: 100%; opacity: 0; margin: 0; }
+.level-picker:has(:focus-visible) { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 9px; }
+.level-picker:has([aria-invalid=true]) .level-readout { border-color: var(--danger); }
+@media (forced-colors: active) {
+  .level-readout { border-color: ButtonText; }
+  .level-picker:has(:focus-visible) { outline-color: Highlight; }
+}
+.slider { display: grid; grid-template-columns: auto auto; justify-content: space-between; font-size: .78rem; font-weight: 610; gap: 0; font-variant-numeric: tabular-nums; }
+.slider input { grid-column: 1/-1; width: 100%; min-width: 0; height: 30px; margin: 0; }
+.slider.unrated { color: var(--muted); }
+.slider.unrated input { accent-color: var(--control); }
+.task { display: block; margin-top: 12px; }
+.part { padding: 12px 0 8px 16px; border-left: 3px solid var(--line); margin-top: 14px; }
+.part-name { display: grid; grid-template-columns: minmax(0, 1fr) max(90px,3.75rem); gap: 12px; margin-block: 6px 12px; }
+.task-actions { gap: 16px; flex-wrap: wrap; }
+@container (max-width: 31rem) {
+  .rating { grid-template-columns: minmax(0,1fr); gap: 5px; }
+}
+@container (max-width: 24rem) {
+  .row-title { flex-basis: 100%; }
+  .heading > .controls { margin-left: auto; }
+  .controls .square { width: 38px; min-height: 38px; }
+  .level-readout { font-size: .94rem; padding-inline: 6px; }
+}
+@media(max-width: 550px) {
+  .controls { gap: 0; }
+  .part { padding-left: 10px; }
+  .part-name { grid-template-columns: minmax(0, 1fr) max(74px,3.75rem); }
+  .weights { padding: 12px; }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to editor</a>
+  <header class="topbar">
+    <div class="frame header-row">
+      <div class="brand" id="logo">Bot to Basics</div>
+      <nav aria-label="Editor tools">
+        <button class="quiet" data-do="draft" id="draft" aria-label="Save draft" title="Save draft" hidden><i data-icon="save"></i><span>Save draft</span></button>
+        <button class="quiet" data-do="import" id="import" aria-label="Import JSON" title="Import JSON"><i data-icon="import"></i><span>Import JSON</span></button>
+        <button class="quiet" data-do="guide" aria-label="How it works" title="How it works"><i data-icon="help"></i><span>How it works</span></button>
+        <button id="theme" class="quiet square" data-do="theme" aria-label="Toggle dark mode"></button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="frame" tabindex="-1">
+    <noscript>This editor needs JavaScript. Exported HTML badges can open without it.</noscript>
+    <section id="reader" hidden aria-label="Shared disclosure"></section>
+    <div id="workspace">
+      <div class="intro">
+        <div>
+          <h1>Disclosure editor</h1>
+          <p>Create a badge that shows how AI contributed to your work.</p>
+        </div>
+        <div class="actions">
+          <button class="quiet" data-do="reset" id="reset" hidden><i data-icon="new"></i>Start over</button>
+          <button class="outline" data-do="examples"><i data-icon="stack"></i>Load example</button>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="paper edit-panel">
+          <fieldset class="segments mode">
+            <legend class="sr-only">Disclosure method</legend>
+            <label><input type="radio" name="mode" value="quick" checked><i data-icon="tag"></i>Quick badge</label>
+            <label><input type="radio" name="mode" value="detailed"><i data-icon="sliders"></i>Detailed<span class="wide"> assessment</span></label>
+          </fieldset>
+          <div class="fields">
+            <div class="heading"><h2>About the work</h2><button class="link" data-do="jump" id="jump" hidden>Stages <i data-icon="down"></i></button></div>
+            <div class="work-grid">
+              <label for="work">Work title
+                <input id="work" data-field="work" placeholder="e.g. A Map of the Night Sky" autocomplete="off" dir="auto">
+              </label>
+              <div><label for="scope">Scope</label> <button class="hint" aria-label="What does scope mean?" data-do="scope"><i data-icon="info"></i></button>
+                <input id="scope" data-field="scope" placeholder="e.g. Article text only" autocomplete="off" dir="auto">
+              </div>
+            </div>
+            <fieldset class="classification">
+              <legend>Who led the work?</legend>
+              <div class="choices" id="choices"></div>
+              <p class="subtle" id="definition" aria-live="polite"></p>
+            </fieldset>
+            <div class="description">
+              <label for="contribution">What did AI do?</label>
+              <textarea id="contribution" rows="3" data-field="contribution" placeholder="Describe what AI helped with, or state that you didn’t use AI." dir="auto"></textarea>
+              <button class="link" id="add-note" data-do="note"><i data-icon="plus"></i>Add a note</button>
+              <div id="notes" hidden>
+                <label for="note">Creator note <span class="subtle">Optional</span></label>
+                <textarea data-field="note" id="note" rows="2" dir="auto" placeholder="Add context about your process or your choice of label."></textarea>
+                <button class="link" data-do="remove-note">Remove note</button>
+              </div>
+            </div>
+            <section id="stages" tabindex="-1" hidden aria-label="Production stages"></section>
+            <div id="problems" tabindex="-1" hidden></div>
+          </div>
+        </div>
+        <aside aria-label="Preview and export">
+          <div class="preview-panel">
+            <div class="preview-head">
+              <h2><i data-icon="eye"></i>Live preview</h2>
+              <fieldset class="layouts">
+                <legend class="sr-only">Badge layout</legend>
+                <label><input type="radio" name="layout" value="card" checked>Card</label>
+                <label><input type="radio" name="layout" value="line">One line</label>
+              </fieldset>
+              <button class="square" data-do="expand" aria-label="Expand preview" title="Expand preview"><i data-icon="expand"></i></button>
+            </div>
+            <div class="canvas">
+              <div id="preview"></div>
+              <p id="line-help" hidden>Open the line to read the full disclosure.</p>
+            </div>
+            <fieldset class="styles">
+              <legend class="sr-only">Badge style</legend>
+              <label><input type="radio" name="style" value="light" checked><span class="swatch light"></span>Light</label>
+              <label><input type="radio" name="style" value="dark"><span class="swatch dark"></span>Dark</label>
+              <label><input type="radio" name="style" value="mono"><span class="swatch mono"></span>Mono</label>
+            </fieldset>
+          </div>
+          <div class="out-bar">
+            <button class="outline mobile-preview" data-do="expand"><i data-icon="eye"></i>Preview</button>
+            <button class="primary" data-do="export" id="export"><i data-icon="download"></i>Export badge</button>
+          </div>
+          <p class="privacy"><i data-icon="lock"></i>Your work stays in this browser.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="frame">
+    <span class="version"><span id="footer-logo">Bot to Basics</span> Draft 2</span>
+    <button class="link" data-do="guide">Methodology &amp; privacy</button>
+  </footer>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title">Editor options</h2><button class="quiet square" data-do="close" aria-label="Close dialog"><i data-icon="close"></i></button></div>
+    <div id="dialog-body"></div>
+    <div id="dialog-status" role="status"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+  <script>
+(() => {
+  // editor/art.mjs
+  var icons = {
+    save: '<path d="M4 3h12l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 0v6h9V3M7 21v-7h10v7"/>',
+    import: '<path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>',
+    download: '<path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1.1.7-1.5 1-1.5 2.1M12 17h.01"/>',
+    moon: '<path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.3 1.3m11.4 11.4L19 19M5 19l1.3-1.3M17.7 6.3 19 5"/>',
+    tag: '<path d="M3 4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.4"/>',
+    sliders: '<path d="M3 5h3m4 0h11M3 12h11m4 0h3M3 19h4m4 0h10"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="19" r="2"/>',
+    stack: '<path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/>',
+    new: '<path d="M4 10V4m0 6h6M4 10a8.3 8.3 0 1 1 1.5 7"/>',
+    arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    expand: '<path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/>',
+    lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    close: '<path d="M6 6l12 12M6 18 18 6"/>',
+    check: '<path d="m4 13 5 5L20 6"/>',
+    copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 4V3H5a2 2 0 0 0-2 2v10h1"/>',
+    up: '<path d="m5 15 7-7 7 7"/>',
+    grip: '<path stroke-width="3.3" d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>',
+    down: '<path d="m5 9 7 7 7-7"/>',
+    edit: '<path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1Zm10-10 4 4"/>',
+    split: '<path d="M12 21v-5c0-6 6-4 6-10V3m-4 4 4-4 4 4M12 16C12 10 6 12 6 6V3M2 7l4-4 4 4"/>',
+    remove: '<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/>',
+    link: '<path d="M9 15l6-6m-4-3 2-2a5 5 0 0 1 7 7l-2 2m-5 5-2 2a5 5 0 0 1-7-7l2-2"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
+    undo: '<path d="m8 5-5 5 5 5M3 10h12a5 5 0 0 1 0 10h-4"/>',
+    redo: '<path d="m16 5 5 5-5 5m5-5H9a5 5 0 0 0 0 10h4"/>'
+  };
+  function icon(name, size = 19) {
+    return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
+  }
+  var HUMAN = "👤";
+  var BOT = "🤖";
+  var emojiFont = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+  function emojiText(glyph, x, baseline, size, mono = false) {
+    return `<text x="${x}" y="${baseline}" text-anchor="middle" font-family="${emojiFont}" font-size="${size}"${mono ? ' style="filter:grayscale(1)"' : ""}>${glyph}</text>`;
+  }
+  function portrait(index) {
+    const human = [43, 34, 28, 20, 0][index];
+    const bot = [0, 20, 28, 34, 43][index];
+    const left = human ? emojiText(HUMAN, bot ? 39 - bot * 0.63 : 39, 25 + human * 0.4, human) : "";
+    const right = bot ? emojiText(BOT, human ? 39 + human * 0.63 : 39, 25 + bot * 0.4, bot) : "";
+    return `<svg aria-hidden="true" viewBox="0 0 78 55" width="78" height="55">${left}${right}</svg>`;
+  }
+
+  // editor/brand-art.mjs
+  var shapes = [
+    "M77 800Q72 800 68.5 796.5Q65 793 65 788V112Q65 107 68.5 103.5Q72 100 77 100H181Q186 100 189.5 103.5Q193 107 193 112V319L252 260H350Q386 260 417 278L458 302Q489 320 507 351Q525 382 525 418V625Q525 661 507 692L483 733Q465 764 434 782Q403 800 367 800H252L193 741V800H77ZM193 672H367Q369 672 370 671Q371 670 373 669L396 628Q397 627 397 625V418Q397 416 396 415Q394 413 394 412L353 389Q352 388 350 388H193V672Z",
+    "M584 642V435Q584 399 602 368L626 327Q644 296 675 278Q706 260 742 260H818V180H899V260H959Q995 260 1026 278L1067 302Q1098 320 1116 351Q1134 382 1134 418V625Q1134 661 1116 692L1092 733Q1074 764 1043 782Q1012 800 976 800H759Q723 800 692 782L651 758Q620 740 602 709Q584 678 584 642ZM703 601.591Q703 609.887 707.148 617.03Q711.296 624.174 718.439 628.322L727.887 633.852Q735.03 638 743.326 638H772.591Q780.887 638 788.03 633.852Q795.174 629.704 799.322 622.561L804.852 613.113Q809 605.97 809 597.674V458.409Q809 450.113 804.852 442.97Q800.704 435.826 793.561 431.678L784.113 426.148Q776.97 422 768.674 422H739.409Q731.113 422 723.97 426.148Q716.826 430.296 712.678 437.439L707.148 446.887Q703 454.03 703 462.326V601.591ZM909 601.591Q909 609.887 913.148 617.03Q917.296 624.174 924.439 628.322L933.887 633.852Q941.03 638 949.326 638H978.591Q986.887 638 994.03 633.852Q1001.174 629.704 1005.322 622.561L1010.852 613.113Q1015 605.97 1015 597.674V458.409Q1015 450.113 1010.852 442.97Q1006.704 435.826 999.561 431.678L990.113 426.148Q982.97 422 974.674 422H945.409Q937.113 422 929.97 426.148Q922.826 430.296 918.678 437.439L913.148 446.887Q909 454.03 909 462.326V601.591Z",
+    "M940 130 899 200H818L778 130L818 60H899L940 130Z",
+    "M1310 800Q1306 800 1302 796.5Q1298 793 1298 788V375H1165L1232 260H1298V147Q1298 143 1302 139.5Q1306 136 1310 136H1414Q1419 136 1422.5 139.5Q1426 143 1426 147L1444 260H1559L1493 375H1444L1426 685H1503L1437 800H1310Z",
+    "M1600 324V284Q1600 242 1624 205Q1649 169 1691 148L1747 121Q1790 100 1839 100H1944Q1993 100 2036 121Q2078 142 2103 178L2135 225Q2160 262 2160 304V362Q2160 380 2145 392L1842 651H2160L2074 800H1600V651L1985 322V304Q1985 302 1983 300L1951 252Q1950 251 1948 250Q1946 249 1944 249H1839Q1837 249 1835 250L1779 277Q1777 278 1776 280Q1775 282 1775 284V324H1600Z",
+    "M2237 800Q2232 800 2228.5 796.5Q2225 793 2225 788V112Q2225 107 2228.5 103.5Q2232 100 2237 100H2341Q2346 100 2349.5 103.5Q2353 107 2353 112V319L2412 260H2510Q2546 260 2577 278L2618 302Q2649 320 2667 351Q2685 382 2685 418V625Q2685 661 2667 692L2643 733Q2625 764 2594 782Q2563 800 2527 800H2412L2353 741V800H2237ZM2353 672H2527Q2529 672 2530 671Q2531 670 2533 669L2556 628Q2557 627 2557 625V418Q2557 416 2556 415Q2554 413 2554 412L2513 389Q2512 388 2510 388H2353V672Z",
+    "M2743 642V435Q2743 399 2761 368L2785 327Q2803 296 2834 278Q2865 260 2901 260H3016L3075 319V260H3192Q3196 260 3199 264L3200 265Q3203 268 3203 271V788Q3203 793 3199 797Q3196 800 3191 800H3075V741L3016 800H2918Q2882 800 2851 782L2810 758Q2779 740 2761 709Q2743 678 2743 642ZM2871 642Q2871 644 2872 645Q2872 647 2874 648L2915 671Q2916 672 2918 672H3075V388H2901Q2899 388 2898 389Q2896 391 2895 391L2872 432Q2871 433 2871 435V642Z",
+    "M3723 260V388H3422L3391 415Q3387 414 3387 417V439L3648 506Q3682 516 3703 544Q3723 571 3723 603V643Q3723 668 3714 690Q3704 713 3686 731L3657 760Q3638 779 3614 789Q3588 800 3560 800H3259V672H3560L3591 645Q3595 646 3595 643V620L3334 553Q3300 543 3279 516Q3259 489 3259 457V417Q3259 392 3268 370Q3278 347 3296 329L3325 300Q3344 281 3368 271Q3394 260 3422 260H3723Z",
+    "M3795 800Q3790 800 3786.5 796.5Q3783 793 3783 788V272Q3783 267 3786.5 263.5Q3790 260 3795 260H3899Q3904 260 3907.5 263.5Q3911 267 3911 272V788Q3911 793 3907.5 796.5Q3904 800 3899 800H3795ZM3928 130 3887 200H3806L3766 130L3806 60H3887L3928 130Z",
+    "M3970 642V435Q3970 399 3988 368L4012 327Q4030 296 4061 278Q4092 260 4128 260H4430L4363 375H4129Q4127 377 4125 380L4102 421Q4098 427 4098 435V642Q4098 650 4102 656Q4103 660 4106 662L4147 685H4430L4363 800H4145Q4109 800 4078 782L4037 758Q4006 740 3988 709Q3970 678 3970 642Z",
+    "M4935 260V388H4634L4603 415Q4599 414 4599 417V439L4860 506Q4894 516 4915 544Q4935 571 4935 603V643Q4935 668 4926 690Q4916 713 4898 731L4869 760Q4850 779 4826 789Q4800 800 4772 800H4471V672H4772L4803 645Q4807 646 4807 643V620L4546 553Q4512 543 4491 516Q4471 489 4471 457V417Q4471 392 4480 370Q4490 347 4508 329L4537 300Q4556 281 4580 271Q4606 260 4634 260H4935Z",
+    "M584 642V435Q584 399 602 368L626 327Q644 296 675 278Q706 260 742 260H818V200L778 130L818 60H899L940 130L899 200V260H959Q995 260 1026 278L1067 302Q1098 320 1116 351Q1134 382 1134 418V625Q1134 661 1116 692L1092 733Q1074 764 1043 782Q1012 800 976 800H759Q723 800 692 782L651 758Q620 740 602 709Q584 678 584 642ZM703 601.591Q703 609.887 707.148 617.03Q711.296 624.174 718.439 628.322L727.887 633.852Q735.03 638 743.326 638H772.591Q780.887 638 788.03 633.852Q795.174 629.704 799.322 622.561L804.852 613.113Q809 605.97 809 597.674V458.409Q809 450.113 804.852 442.97Q800.704 435.826 793.561 431.678L784.113 426.148Q776.97 422 768.674 422H739.409Q731.113 422 723.97 426.148Q716.826 430.296 712.678 437.439L707.148 446.887Q703 454.03 703 462.326V601.591ZM909 601.591Q909 609.887 913.148 617.03Q917.296 624.174 924.439 628.322L933.887 633.852Q941.03 638 949.326 638H978.591Q986.887 638 994.03 633.852Q1001.174 629.704 1005.322 622.561L1010.852 613.113Q1015 605.97 1015 597.674V458.409Q1015 450.113 1010.852 442.97Q1006.704 435.826 999.561 431.678L990.113 426.148Q982.97 422 974.674 422H945.409Q937.113 422 929.97 426.148Q922.826 430.296 918.678 437.439L913.148 446.887Q909 454.03 909 462.326V601.591Z"
+  ];
+  var inks = { "light": [["#292622", 0], ["#292622", 1], ["#2665E8", 2], ["#292622", 3], ["#2665E8", 4], ["#292622", 5], ["#292622", 6], ["#292622", 7], ["#292622", 8], ["#292622", 9], ["#292622", 10]], "dark": [["#FAF5E6", 0], ["#FAF5E6", 1], ["#2665E8", 2], ["#FAF5E6", 3], ["#00BCD4", 4], ["#FAF5E6", 5], ["#FAF5E6", 6], ["#FAF5E6", 7], ["#FAF5E6", 8], ["#FAF5E6", 9], ["#FAF5E6", 10]], "mono": [["#000000", 0], ["#000000", 11], ["#000000", 3], ["#000000", 4], ["#000000", 5], ["#000000", 6], ["#000000", 7], ["#000000", 8], ["#000000", 9], ["#000000", 10]] };
+  var wordmarks = Object.fromEntries(Object.entries(inks).map(([theme2, paths]) => [
+    theme2,
+    paths.map(([fill, i]) => '<path fill="' + fill + '" fill-rule="evenodd" d="' + shapes[i] + '"/>').join("")
+  ]));
+  var robot = "M165 607V400Q165 364 183 333L207 292Q225 261 256 243Q287 225 323 225H399V165L359 95L399 25H480L521 95L480 165V225H540Q576 225 607 243L648 267Q679 285 697 316Q715 347 715 383V590Q715 626 697 657L673 698Q655 729 624 747Q593 765 557 765H340Q304 765 273 747L232 723Q201 705 183 674Q165 643 165 607ZM284 566.591Q284 574.887 288.148 582.03Q292.296 589.174 299.439 593.322L308.887 598.852Q316.03 603 324.326 603H353.591Q361.887 603 369.03 598.852Q376.174 594.704 380.322 587.561L385.852 578.113Q390 570.97 390 562.674V423.409Q390 415.113 385.852 407.97Q381.704 400.826 374.561 396.678L365.113 391.148Q357.97 387 349.674 387H320.409Q312.113 387 304.97 391.148Q297.826 395.296 293.678 402.439L288.148 411.887Q284 419.03 284 427.326V566.591ZM490 566.591Q490 574.887 494.148 582.03Q498.296 589.174 505.439 593.322L514.887 598.852Q522.03 603 530.326 603H559.591Q567.887 603 575.03 598.852Q582.174 594.704 586.322 587.561L591.852 578.113Q596 570.97 596 562.674V423.409Q596 415.113 591.852 407.97Q587.704 400.826 580.561 396.678L571.113 391.148Q563.97 387 555.674 387H526.409Q518.113 387 510.97 391.148Q503.826 395.296 499.678 402.439L494.148 411.887Q490 419.03 490 427.326V566.591Z";
+  var favicon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPmJvdDJiYXNpY3M8L3RpdGxlPgo8ZGVzYyBpZD0iZGVzYyI+VGhlIHJvYm90IGZvcm1lZCBieSB0aGUgbGV0dGVyIG8gaW4gYm90MmJhc2ljcy48L2Rlc2M+CjxwYXRoIGZpbGw9IiMyNjY1RTgiIGQ9Ik0wIDBIMTAwMFYxMDAwSDBaIi8+PHBhdGggaWQ9InJvYm90LW8iIGZpbGw9IiNGQUY1RTYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTIyNSA2NTdWNDUwUTIyNSA0MTQgMjQzIDM4M0wyNjcgMzQyUTI4NSAzMTEgMzE2IDI5M1EzNDcgMjc1IDM4MyAyNzVINDU5VjIxNUw0MTkgMTQ1TDQ1OSA3NUg1NDBMNTgxIDE0NUw1NDAgMjE1VjI3NUg2MDBRNjM2IDI3NSA2NjcgMjkzTDcwOCAzMTdRNzM5IDMzNSA3NTcgMzY2UTc3NSAzOTcgNzc1IDQzM1Y2NDBRNzc1IDY3NiA3NTcgNzA3TDczMyA3NDhRNzE1IDc3OSA2ODQgNzk3UTY1MyA4MTUgNjE3IDgxNUg0MDBRMzY0IDgxNSAzMzMgNzk3TDI5MiA3NzNRMjYxIDc1NSAyNDMgNzI0UTIyNSA2OTMgMjI1IDY1N1pNMzQ0IDYxNi41OTFRMzQ0IDYyNC44ODcgMzQ4LjE0OCA2MzIuMDNRMzUyLjI5NiA2MzkuMTc0IDM1OS40MzkgNjQzLjMyMkwzNjguODg3IDY0OC44NTJRMzc2LjAzIDY1MyAzODQuMzI2IDY1M0g0MTMuNTkxUTQyMS44ODcgNjUzIDQyOS4wMyA2NDguODUyUTQzNi4xNzQgNjQ0LjcwNCA0NDAuMzIyIDYzNy41NjFMNDQ1Ljg1MiA2MjguMTEzUTQ1MCA2MjAuOTcgNDUwIDYxMi42NzRWNDczLjQwOVE0NTAgNDY1LjExMyA0NDUuODUyIDQ1Ny45N1E0NDEuNzA0IDQ1MC44MjYgNDM0LjU2MSA0NDYuNjc4TDQyNS4xMTMgNDQxLjE0OFE0MTcuOTcgNDM3IDQwOS42NzQgNDM3SDM4MC40MDlRMzcyLjExMyA0MzcgMzY0Ljk3IDQ0MS4xNDhRMzU3LjgyNiA0NDUuMjk2IDM1My42NzggNDUyLjQzOUwzNDguMTQ4IDQ2MS44ODdRMzQ0IDQ2OS4wMyAzNDQgNDc3LjMyNlY2MTYuNTkxWk01NTAgNjE2LjU5MVE1NTAgNjI0Ljg4NyA1NTQuMTQ4IDYzMi4wM1E1NTguMjk2IDYzOS4xNzQgNTY1LjQzOSA2NDMuMzIyTDU3NC44ODcgNjQ4Ljg1MlE1ODIuMDMgNjUzIDU5MC4zMjYgNjUzSDYxOS41OTFRNjI3Ljg4NyA2NTMgNjM1LjAzIDY0OC44NTJRNjQyLjE3NCA2NDQuNzA0IDY0Ni4zMjIgNjM3LjU2MUw2NTEuODUyIDYyOC4xMTNRNjU2IDYyMC45NyA2NTYgNjEyLjY3NFY0NzMuNDA5UTY1NiA0NjUuMTEzIDY1MS44NTIgNDU3Ljk3UTY0Ny43MDQgNDUwLjgyNiA2NDAuNTYxIDQ0Ni42NzhMNjMxLjExMyA0NDEuMTQ4UTYyMy45NyA0MzcgNjE1LjY3NCA0MzdINTg2LjQwOVE1NzguMTEzIDQzNyA1NzAuOTcgNDQxLjE0OFE1NjMuODI2IDQ0NS4yOTYgNTU5LjY3OCA0NTIuNDM5TDU1NC4xNDggNDYxLjg4N1E1NTAgNDY5LjAzIDU1MCA0NzcuMzI2VjYxNi41OTFaIi8+Cjwvc3ZnPgo=";
+
+  // editor/brand.mjs
+  var tabIcon = `<link rel="icon" type="image/svg+xml" href="${favicon}">`;
+  function wordmark(theme2, width2 = 120) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bot to Basics" viewBox="0 0 5000 860" width="${width2}" height="${width2 * 860 / 5e3}" style="display:block;max-width:100%;height:auto;forced-color-adjust:auto">${wordmarks[theme2]}</svg>`;
+  }
+  function cardMark(theme2, x, y, width2) {
+    return `<g aria-hidden="true" transform="translate(${x} ${y}) scale(${width2 / 5e3})">${wordmarks[theme2]}</g>`;
+  }
+  function compactMark(theme2, x) {
+    const fill = { light: "#2665E8", dark: "#00BCD4", mono: "#000000" }[theme2];
+    return `<path aria-hidden="true" transform="translate(${x} 0) scale(${24 / 880})" fill="${fill}" fill-rule="evenodd" d="${robot}"/>`;
+  }
+
+  // editor/model.mjs
+  var VERSION = "0.1.0-draft.2";
+  var STAGES = {
+    brainstorming: ["Brainstorming", "Who came up with the ideas?"],
+    planning: ["Planning", "Who decided on the structure and approach?"],
+    creation: ["Creation", "Who made the first version?"],
+    revision: ["Revision", "Who made substantial changes?"],
+    editing: ["Editing", "Who handled corrections and finishing touches?"]
+  };
+  var KEYS = Object.keys(STAGES);
+  var LABELS = [
+    ["Human-Created", "People made this work without AI assistance."],
+    ["Human-Led", "People directed the work. AI helped or followed instructions."],
+    ["Collaborative", "People and AI shared major creative decisions. Neither clearly led."],
+    ["Bot-Led", "AI made most defining choices. People shaped the result through direction or revision."],
+    ["Bot-Generated", "AI decided the direction and content with minimal human input."]
+  ];
+  var LEVELS = [
+    ["No AI used", "People did this step without AI."],
+    ["AI followed directions", "A person specified exactly what to do. AI followed those instructions."],
+    ["AI made routine edits", "AI made small adjustments within rules a person set."],
+    ["AI suggested options", "AI suggested small changes. A person picked which ones to use."],
+    ["AI chose details", "A person set the direction. AI decided some details on its own."],
+    ["Decisions were shared", "People and AI shared the big decisions about equally."],
+    ["AI made more choices", "People set the plan. AI made more of the important choices."],
+    ["AI led most decisions", "AI directed most of this step. A person decided a few key points."],
+    ["AI led, people revised", "AI chose how to do the work and carried it out. People made major corrections."],
+    ["AI led almost alone", "AI made almost every decision. People stepped in only occasionally."],
+    ["AI made every choice", "A person gave the initial request. AI decided the rest."]
+  ];
+  var NA = "not-applicable";
+  var UNKNOWN = "unknown";
+  var DISCLAIMER = "Levels describe AI’s creative role. They do not measure a percentage of the work.";
+  var titleFor = (key, stage) => stage.name?.trim() || STAGES[key][0];
+  var isRated = (level) => Number.isInteger(level) && level >= 0 && level <= 10;
+  var levelText = (level) => isRated(level) ? `Level ${level}` : level === NA ? "Not applicable" : level === UNKNOWN ? "Unknown" : "Unrated";
+  var levelChoice = (level) => isRated(level) ? `${level} — ${LEVELS[level][0]}` : levelText(level);
+  var rowsOf = (stage) => stage.parts || [stage];
+  var activeKeys = ({ order, profile }) => order.filter((key) => profile[key].level !== NA);
+  var isIncomplete = (record) => Object.values(record.profile || {}).some(
+    (stage) => rowsOf(stage).some((row) => row.level === UNKNOWN)
+  );
+  var isManual = (profile) => Object.values(profile).some((s) => "weight" in s);
+  var freshProfile = () => Object.fromEntries(KEYS.map((key) => [key, { level: null }]));
+  var blank = () => ({
+    schemaVersion: VERSION,
+    methodologyVersion: VERSION,
+    reportedBy: "creator",
+    work: "",
+    scope: "",
+    selectedLabel: "",
+    contribution: ""
+  });
+  function fromRecord(record) {
+    const { profile = freshProfile(), displayOrder = [...KEYS], ...base } = structuredClone(record);
+    return { base, profile, order: displayOrder, detailed: !!record.profile };
+  }
+  function toRecord({ base, profile, order, detailed }) {
+    const record = { ...base };
+    if (!record.note?.trim()) delete record.note;
+    if (detailed) {
+      record.profile = profile;
+      if (order.some((key, i) => key !== KEYS[i])) record.displayOrder = order;
+    }
+    return record;
+  }
+  function allocations(profile) {
+    const count = Object.values(profile).filter((s) => s.level !== NA).length;
+    return Object.fromEntries(KEYS.map((key) => {
+      const stage = profile[key];
+      return [key, stage.level === NA ? 0 : stage.weight ?? 100 / count];
+    }));
+  }
+  function percentages(stage, weight) {
+    const rows = rowsOf(stage);
+    const total = rows.reduce((sum, part) => sum + (part.share ?? 1), 0);
+    return rows.map((part) => total ? weight * ((part.share ?? 1) / total) : 0);
+  }
+  function percent(value) {
+    if (!Number.isFinite(value)) return "—";
+    if (value > 0 && value < 0.01) return "<0.01%";
+    return `${Number(value.toFixed(2))}%`;
+  }
+  function distribute(profile, manual) {
+    const active = KEYS.filter((k) => profile[k].level !== NA);
+    let extra = 100 % (active.length || 1);
+    for (const key of KEYS) {
+      if (!manual) delete profile[key].weight;
+      else profile[key].weight = profile[key].level === NA ? 0 : Math.floor(100 / active.length) + (extra-- > 0 ? 1 : 0);
+    }
+  }
+  function setLevel(row, next) {
+    if (row.level === next) return;
+    row.level = next;
+    delete row.task;
+    if (isRated(next) && next > 0) row.task = "";
+  }
+  function gcd(a, b) {
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+  function subdivide(parts, index, children) {
+    const share = (p) => BigInt(p.share ?? 1);
+    if (!parts[index] || children.length < 2 || [...parts, ...children].some(
+      (p) => p.share !== void 0 && (!Number.isSafeInteger(p.share) || p.share < 1)
+    )) throw Error("Give every task a positive whole-number share before splitting.");
+    const total = children.reduce((sum, p) => sum + share(p), 0n);
+    const result = parts.map((p) => ({ ...p, share: share(p) * total }));
+    result.splice(index, 1, ...children.map((p) => ({ ...p, share: share(p) * share(parts[index]) })));
+    const divisor = result.reduce((n, p) => gcd(n, p.share), 0n);
+    return result.map((p) => {
+      const n = Number(p.share / divisor);
+      if (!Number.isSafeInteger(n)) throw Error("Simplify the shares before splitting this task again.");
+      return { ...p, share: n };
+    });
+  }
+  function removePart(stage, index) {
+    stage.parts.splice(index, 1);
+    if (stage.parts.length === 1) {
+      const [{ level, task, name }] = stage.parts;
+      delete stage.parts;
+      stage.level = level;
+      if (task !== void 0) stage.task = task;
+      if (!stage.name) stage.name = name;
+    }
+  }
+  function move(list, index, delta) {
+    const next = index + delta;
+    if (index >= 0 && index < list.length && next >= 0 && next < list.length) {
+      list.splice(next, 0, ...list.splice(index, 1));
+    }
+  }
+  function moveStage(state2, key, destination) {
+    const visible = activeKeys(state2);
+    const index = visible.indexOf(key);
+    move(visible, index, destination - index);
+    let next = 0;
+    state2.order = state2.order.map((k) => state2.profile[k].level === NA ? k : visible[next++]);
+  }
+  var removed = /* @__PURE__ */ new WeakMap();
+  function removeStage(state2, key) {
+    const { profile } = state2;
+    const visible = activeKeys(state2);
+    if (!visible.includes(key) || visible.length <= 1) return false;
+    const previous = profile[key];
+    const excluded = { level: NA };
+    if (previous.name) excluded.name = previous.name;
+    if (isManual(profile)) excluded.weight = 0;
+    removed.set(excluded, previous);
+    profile[key] = excluded;
+    return true;
+  }
+  function restoreStage({ profile }, key) {
+    const excluded = profile[key];
+    if (excluded.level !== NA) return;
+    const stage = removed.get(excluded) || { level: null };
+    if (excluded.name) stage.name = excluded.name;
+    if (isManual(profile)) stage.weight ??= 1;
+    else delete stage.weight;
+    profile[key] = stage;
+    removed.delete(excluded);
+  }
+
+  // editor/badge.mjs
+  var replacements = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  var escape = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => replacements[c]);
+  var THEMES = {
+    light: { paper: "#fffaf0", ink: "#25231e", muted: "#635e54", line: "#cdc5b6", accent: "#2665e8", dot: "#fffaf0" },
+    dark: { paper: "#282521", ink: "#fffaf0", muted: "#d4ccbe", line: "#736c61", accent: "#e6be00", dot: "#282521" },
+    mono: { paper: "#fffaf0", ink: "#25231e", muted: "#494741", line: "#aaa69c", accent: "#25231e", dot: "#fffaf0" }
+  };
+  function scale(label, theme2) {
+    const t = THEMES[theme2];
+    const index = LABELS.findIndex(([name]) => name === label);
+    const dots = LABELS.map((_, i) => {
+      const x = 80 + i * 40;
+      return i === index ? `<circle cx="${x}" cy="42" r="13" fill="${t.paper}" stroke="${t.accent}" stroke-width="3"/><circle cx="${x}" cy="42" r="7.5" fill="${t.accent}"/>` : `<circle cx="${x}" cy="42" r="5.3" fill="${t.dot}" stroke="${t.ink}" stroke-width="2.8"/>`;
+    }).join("");
+    return `${emojiText(HUMAN, 32, 61, 50, theme2 === "mono")}${emojiText(BOT, 288, 61, 50, theme2 === "mono")}
+    <path d="M80 42H240" stroke="${t.ink}" stroke-width="2.8"/>${dots}`;
+  }
+  function levelScale(level, t) {
+    if (!isRated(level)) return "";
+    const ticks = Array.from({ length: 11 }, (_, i) => `<circle cx="${8 + 16 * i}" cy="8" r="${i === level ? 6 : 2.1}" fill="${i === level ? t.accent : t.muted}"/>`);
+    return ticks.join("");
+  }
+  function breakdown(record) {
+    if (!record.profile) return [];
+    const weights = allocations(record.profile);
+    return (record.displayOrder || KEYS).filter((key) => record.profile[key].level !== NA).map((key) => {
+      const stage = record.profile[key];
+      const amounts = percentages(stage, weights[key]);
+      const title = titleFor(key, stage);
+      const rows = rowsOf(stage).map((part, i) => ({
+        name: stage.parts ? part.name || `Task ${i + 1}` : "",
+        level: part.level,
+        rating: (isRated(part.level) ? "Level " : "") + levelChoice(part.level),
+        task: part.task || "",
+        weight: percent(amounts[i])
+      }));
+      return { key, title, weight: percent(weights[key]), rows };
+    });
+  }
+  function exclusions(record) {
+    if (!record.profile) return "";
+    const names = (record.displayOrder || KEYS).filter((k) => record.profile[k].level === NA).map((k) => titleFor(k, record.profile[k]));
+    return names.length ? "Not applicable · " + names.join(", ") : "";
+  }
+  function statusText(record) {
+    return "Creator-reported" + (isIncomplete(record) ? " · Incomplete" : "");
+  }
+  function textScale(label) {
+    return `${HUMAN} ${LABELS.map(([name]) => name === label ? "◉" : "○").join("─")} ${BOT}`;
+  }
+  function lineArtwork(record, theme2, expandable = false) {
+    const t = THEMES[theme2];
+    const label = record.selectedLabel || "Choose a label";
+    const index = LABELS.findIndex(([name]) => name === label);
+    const labelWidth = [148, 109, 132, 75, 141][index] ?? 142;
+    const statusWidth = isIncomplete(record) ? 232 : 122;
+    const statusX = 127 + labelWidth;
+    const dividerX = statusX + statusWidth + 8;
+    const width2 = dividerX + 28 + (expandable ? 21 : 2);
+    const height = 24;
+    const mono = theme2 === "mono";
+    const dots = LABELS.map((_, i) => {
+      const x = 28 + i * 14;
+      return i === index ? `<circle cx="${x}" cy="12" r="5.5" fill="${t.paper}" stroke="${t.accent}" stroke-width="1.8"/><circle cx="${x}" cy="12" r="3" fill="${t.accent}"/>` : `<circle cx="${x}" cy="12" r="2.4" fill="${t.paper}" stroke="${t.ink}" stroke-width="1.5"/>`;
+    }).join("");
+    const artwork = `<rect width="${width2}" height="${height}" rx="4" fill="${t.paper}"/>
+    ${emojiText(HUMAN, 12, 19, 18, mono)}<path d="M28 12H84" stroke="${t.ink}" stroke-width="1.5"/>${dots}
+    ${emojiText(BOT, 100, 19, 18, mono)}
+    <g font-family="system-ui,sans-serif" letter-spacing="0">
+      <text x="116" y="19" fill="${t.ink}" font-size="19" font-weight="750" textLength="${labelWidth}" lengthAdjust="spacingAndGlyphs">${escape(label)}</text>
+      <text x="${statusX}" y="18" fill="${t.muted}" font-size="15" font-weight="550" textLength="${statusWidth}" lengthAdjust="spacingAndGlyphs">${statusText(record)}</text>
+    </g>
+    <path d="M${dividerX} 4v16" stroke="${t.line}"/>
+    ${compactMark(theme2, dividerX + 4)}
+    ${expandable ? `<path d="M${width2 - 17} 10l5 5 5-5" stroke="${t.ink}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}`;
+    return { width: width2, height, artwork };
+  }
+  function oneLine(record, theme2, plain, body2) {
+    const t = THEMES[theme2];
+    const label = record.selectedLabel || "Choose a label";
+    const name = escape(`${label} · ${statusText(record)} · AI disclosure for ${record.work || "Untitled work"} · Bot to Basics`);
+    const { width: width2, height, artwork } = lineArtwork(record, theme2, true);
+    const ratio = width2 / height;
+    const textWidth = 30 + (label.length - 9) * 0.6 + (isIncomplete(record) ? 6.5 : 0);
+    const graphic = plain ? `<span style="container-type:inline-size;width:${textWidth}em;max-width:100%;display:block;line-height:1"><span style="font:600 .8em/1 system-ui,sans-serif;font-size:min(.8em,${80 / textWidth}cqi);${theme2 === "mono" ? "filter:grayscale(1)" : ""}">${textScale(label)} ${escape(label)} · ${statusText(record)} · bot2basics ▾</span></span>` : `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="${ratio}em" height="1em" viewBox="0 0 ${width2} ${height}" style="display:block;max-width:100%;height:1em">${artwork}</svg>`;
+    return `<details class="b2b-line" style="display:inline-block;vertical-align:middle;max-width:100%;line-height:1;text-align:left;margin:0;padding:0;border:0">
+    <summary aria-label="${name}" style="cursor:pointer;display:flex;align-items:center;white-space:nowrap;list-style:none;width:fit-content;max-width:100%;height:1em;min-height:0;line-height:1;margin:0;padding:0;border:0;color:${t.ink};background:${t.paper};border-radius:.16em">${graphic}</summary>
+    <div style="padding-top:8px;max-width:420px">${body2}</div>
+  </details>`;
+  }
+  function htmlDetails(record, t, plain, expanded) {
+    const groups = breakdown(record).map(({ title, weight, rows }) => {
+      const details = rows.map(({ name, level, rating: rating2, task, weight: partWeight }) => {
+        const dots = !plain && isRated(level) ? `<svg aria-hidden="true" viewBox="0 0 176 16" width="176" height="16" style="display:block;max-width:100%;height:auto;margin:5px 0;forced-color-adjust:auto">${levelScale(level, t)}</svg>` : "";
+        return `<div style="margin:6px 0 0;white-space:pre-wrap">${name ? escape(name) + " · " + escape(partWeight) + " · " : ""}${rating2}${dots}${task ? (dots ? "" : " — ") + escape(task) : ""}</div>`;
+      }).join("");
+      return `<div style="border-top:1px solid ${t.line};padding:10px 0"><strong style="color:inherit">${escape(title)} · ${escape(weight)}</strong>${details}</div>`;
+    }).join("");
+    const skipped = exclusions(record);
+    const content = `<div style="color:${t.muted};margin:8px 0 12px">${DISCLAIMER} Weights show each stage’s importance.</div>${groups}${skipped ? `<div style="color:${t.muted};margin-top:8px">${escape(skipped)}</div>` : ""}`;
+    if (expanded) return `<div style="margin-top:14px"><strong>Production stages</strong>${content}</div>`;
+    return `<details style="text-align:left;margin:14px 0 0;border-top:1px solid ${t.line};color:inherit"><summary style="display:list-item;cursor:pointer;font-weight:700;padding:12px 0 0;list-style-position:inside;color:inherit">Production stages</summary>${content}</details>`;
+  }
+  function embed(record, theme2 = "light", plain = false, layout2 = "card") {
+    const t = THEMES[theme2];
+    const title = record.work.trim() || "Untitled work";
+    const label = record.selectedLabel || "Choose a label";
+    const graphic = plain ? `<div aria-hidden="true" style="font-size:21px;line-height:2;letter-spacing:1px;${theme2 === "mono" ? "filter:grayscale(1)" : ""}">${textScale(label)}</div>` : `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto;forced-color-adjust:auto">${scale(label, theme2)}</svg>`;
+    const paragraph = (value) => `<div dir="auto" style="white-space:pre-wrap;margin-top:8px">${escape(value)}</div>`;
+    const card = `<div class="bot2basics" role="group" aria-label="AI disclosure" style="box-sizing:border-box;width:100%;max-width:420px;min-width:0;padding:20px 6%;padding-inline:clamp(12px,5%,24px);background:${t.paper};color:${t.ink};border:1.5px solid ${t.ink};border-radius:14px;font:14px/1.48 system-ui,sans-serif;letter-spacing:normal;text-align:left;overflow-wrap:anywhere">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin:0 0 12px">
+    ${plain ? '<strong style="font-size:16px;letter-spacing:-.02em">bot2basics</strong>' : wordmark(theme2)}
+    <span style="font-size:12px;font-weight:550;color:${t.muted}">${statusText(record)}</span>
+  </div>
+  <div style="text-align:center">${graphic}
+    <div style="font-size:clamp(20px,1.6em,26px);font-weight:775;line-height:1.2;letter-spacing:-.016em;margin:5px 0 16px">${escape(label)}</div>
+  </div>
+  <div style="border-top:1px dashed ${t.line};padding-top:14px">
+    <div dir="auto" style="font-size:16px;font-weight:750;white-space:pre-wrap">${escape(title)}</div>
+    ${record.scope.trim() ? `<div dir="auto" style="color:${t.muted};white-space:pre-wrap">${escape(record.scope)}</div>` : ""}
+    ${record.contribution.trim() ? paragraph(record.contribution) : ""}
+    ${record.note?.trim() ? paragraph(record.note) : ""}
+  </div>
+  ${record.profile ? htmlDetails(record, t, plain, layout2 === "line") : ""}
+</div>`;
+    return layout2 === "line" ? oneLine(record, theme2, plain, card) : card;
+  }
+
+  // editor/dialogs.mjs
+  var byId = (id) => document.getElementById(id);
+  var modal = byId("modal");
+  var body = byId("dialog-body");
+  var noticeTimer;
+  function notify(message) {
+    clearTimeout(noticeTimer);
+    byId("notice").textContent = message;
+    noticeTimer = setTimeout(() => {
+      byId("notice").textContent = "";
+    }, 4500);
+  }
+  function tell(message) {
+    byId("dialog-status").textContent = message;
+    byId("dialog-status").scrollIntoView({ block: "nearest" });
+  }
+  function close() {
+    modal.close();
+  }
+  function show(title, content) {
+    byId("notice").textContent = "";
+    byId("dialog-title").textContent = title;
+    byId("dialog-status").textContent = "";
+    body.innerHTML = content;
+    if (!modal.open) modal.showModal();
+    else modal.querySelector('[data-do="close"]').focus();
+    modal.scrollTop = 0;
+    return body;
+  }
+  modal.addEventListener("click", (event) => {
+    if (event.target !== modal) return;
+    const r = modal.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) close();
+  });
+  function actions(label) {
+    return `<div class="actions confirm"><button class="quiet" type="button" data-do="close">Cancel</button>
+    <button class="primary" id="proceed">${escape(label)}</button></div>`;
+  }
+  function confirmEdit(title, description, label, run) {
+    show(title, `<p>${escape(description)}</p>${actions(label)}`);
+    byId("proceed").onclick = () => {
+      close();
+      run();
+    };
+  }
+  function ask(title, label, current, run) {
+    show(title, `<form class="dialog-stack"><label>${escape(label)}
+    <input id="answer" required dir="auto" value="${escape(current)}"></label>${actions("Save")}</form>`);
+    byId("answer").focus();
+    byId("answer").select();
+    body.querySelector("form").onsubmit = (event) => {
+      event.preventDefault();
+      const next = byId("answer").value.trim();
+      if (!next) return tell("Enter a name.");
+      close();
+      run(next);
+    };
+  }
+  var levelList = `<p>${DISCLAIMER}</p><ol start="0" class="guidelist">${LEVELS.map(([short, detail]) => `<li><strong>${short}</strong><br>${detail}</li>`).join("")}</ol>`;
+  function guide(section) {
+    if (section === "scale") return show("AI control levels", levelList);
+    if (section === "scope") return show(
+      "What does scope mean?",
+      "<p>Say which part of the work this badge covers. For example, use “Article text only” if the illustrations were made separately, or “Entire film, including audio” for a complete production.</p>"
+    );
+    show("How it works", `<p>Use a <strong>quick badge</strong> to describe who led the work. Choose <strong>detailed assessment</strong> to explain individual production stages. Switching to quick keeps those answers here but omits them from exports.</p>
+    <h3>Choose who made the creative decisions</h3>
+    ${LABELS.map(([label, description], i) => `<div class="guide-row">${portrait(i)}<div><strong>${label}</strong>${description}</div></div>`).join("")}
+    <p>A person can direct every shot while a model renders every frame. Say both who directed the work and what AI produced. Disclosures are self-reported.</p>
+    <h3>Choose a layout</h3>
+    <p>Use Card for a full disclosure or One line for a byline. Readers can open a one-line HTML badge or GitHub Markdown summary to see the details. A one-line image or text badge shows just the summary. Place the details nearby.</p>
+    <p>For a PNG or SVG, review the suggested alt text and copy it into the publishing site’s alt text field. With a detailed card, include the full text description nearby. To share the image with its alt text offline, choose Image with alt text (.html). Alt text edits apply to both image formats until you close the export window.</p>
+    <details><summary>Detailed ratings and weights</summary>${levelList}
+      <p>Drag the dotted handles or use the arrow buttons to move stages and tasks. Tasks stay within their stage.</p>
+      <p>Remove skips a stage that did not happen. Restore brings its answers back while you have this draft open. Saved files keep the stage name and mark it as not applicable, without those answers.</p>
+      <p>Unknown keeps a stage’s weight and marks the profile incomplete. Weights describe the importance of each stage. They never select your badge.</p>
+      <p>For Human-Created, rate every applicable task zero. All other detailed labels need at least one positive rating. AI task descriptions belong to the specific rating and clear when you change it.</p>
+    </details>
+    <details><summary>Saving and privacy</summary>
+      <p>The editor works in your browser with no account or server upload. Save draft downloads a private working file with all answers, including hidden stages. Export JSON for a finished disclosure. Import JSON reopens either file. Nothing is saved automatically.</p>
+      <p>Only share public information. A share link includes the complete disclosure in its address. Anyone with the link can read it. Your browser or messaging service may retain it.</p>
+    </details>
+    <p class="subtle version">${wordmark(document.documentElement.dataset.mode)} Methodology 0.1.0-draft.2 · Pilot version</p>`);
+  }
+  function chooseExample(examples, run) {
+    show("Load an example", `<p>Try a complete disclosure, then change any field.</p>${examples.map((record, i) => `
+    <button class="outline sample" data-example="${i}">${portrait(LABELS.findIndex(([name]) => name === record.selectedLabel))}
+    <span><strong>${escape(record.work)}</strong><span class="subtle">${["Quick badge · Animation", "Detailed assessment · Article", "Custom weights · Audio"][i]}</span></span>${icon("arrow")}</button>`).join("")}`);
+    body.querySelectorAll("[data-example]").forEach((button2) => {
+      button2.onclick = () => run(examples[Number(button2.dataset.example)]);
+    });
+  }
+
+  // editor/validation.mjs
+  var object = (value) => value && typeof value === "object" && !Array.isArray(value);
+  var text = (value) => typeof value === "string" && /\S/u.test(value);
+  var only = (obj, fields2) => Object.keys(obj).every((k) => fields2.includes(k));
+  var exactKeys = (keys) => Array.isArray(keys) && keys.length === KEYS.length && KEYS.every((k) => keys.includes(k));
+  var issue = (id, message) => ({ id, message });
+  var folded = (name) => name.trim().toUpperCase().toLowerCase();
+  var topFields = [
+    "work",
+    "scope",
+    "selectedLabel",
+    "contribution",
+    "note",
+    "profile",
+    "displayOrder",
+    "schemaVersion",
+    "methodologyVersion",
+    "reportedBy"
+  ];
+  function issues(record) {
+    return check(record, false);
+  }
+  function draftIssues(record) {
+    return check(record, true);
+  }
+  function check(record, draft) {
+    if (!object(record) || !only(record, topFields)) return [issue("work", "Use a Bot to Basics disclosure JSON file.")];
+    if (record.schemaVersion !== VERSION || record.methodologyVersion !== VERSION || record.reportedBy !== "creator") return [issue("work", `Expected a creator disclosure for ${VERSION}.`)];
+    const errors = [];
+    const flag = (id, message) => errors.push(issue(id, message));
+    const writing = (value) => draft ? typeof value === "string" : text(value);
+    if (!writing(record.work)) flag("work", "Enter the title of your work.");
+    if (!writing(record.scope)) flag("scope", "Specify the part of the work covered.");
+    if (!(draft && record.selectedLabel === "") && !LABELS.some(([name]) => name === record.selectedLabel)) {
+      flag("label-0", "Choose who led the work.");
+    }
+    if (!writing(record.contribution)) flag("contribution", "Describe what AI did, or state that no AI was used.");
+    if ("note" in record && !writing(record.note)) flag("note", "Add text to the note or remove it.");
+    if (draft && (!record.profile || !record.displayOrder)) flag("stages", "Missing draft layout.");
+    if ("displayOrder" in record && (!record.profile || !exactKeys(record.displayOrder))) {
+      flag("stages", "Display order must list the five stages once each.");
+    }
+    if (!("profile" in record)) return errors;
+    const { profile } = record;
+    if (!object(profile) || !exactKeys(Object.keys(profile)) || !Object.values(profile).every(object)) {
+      return [...errors, issue("stages", "Include all five stages. Use Not applicable for stages you skipped.")];
+    }
+    const manual = isManual(profile);
+    let total = 0, applicable = 0, positive = false, unknown = false, unanswered = false;
+    function rating2(row, id, title, part) {
+      const { level } = row;
+      if (!(draft && level === null) && !isRated(level) && level !== UNKNOWN && (part || level !== NA)) {
+        unanswered = true;
+        flag(`${id}-level`, `${title} needs an answer.`);
+      }
+      if (isRated(level) && level > 0) {
+        positive = true;
+        if (!writing(row.task)) flag(`${id}-task`, `Describe AI’s task for ${title}.`);
+      } else if ("task" in row) flag(`${id}-level`, `Only positive AI ratings can have a task for ${title}.`);
+      if (level === UNKNOWN) unknown = true;
+    }
+    for (const key of exactKeys(record.displayOrder) ? record.displayOrder : KEYS) {
+      const stage = profile[key];
+      if ("name" in stage && !text(stage.name)) {
+        flag(`${key}-name`, "Enter a stage name.");
+        continue;
+      }
+      const title = titleFor(key, stage);
+      const split = "parts" in stage;
+      if (!only(stage, ["level", "task", "name", "weight", "parts"]) || split && ("level" in stage || "task" in stage)) {
+        flag(key, `Check the fields for ${title}. A split stage holds ratings on its parts only.`);
+        continue;
+      }
+      const skipped = stage.level === NA;
+      if (!skipped) applicable++;
+      if (manual) {
+        const n = stage.weight;
+        if (!Number.isFinite(n) || !draft && (!Number.isInteger(n) || (skipped ? n !== 0 : n < 1 || n > 100))) {
+          flag(`${key}-weight`, `${title} needs ${skipped ? "zero weight" : "a whole weight from 1 to 100"}.`);
+        } else total += n;
+      }
+      if (!split) {
+        rating2(stage, key, title, false);
+        continue;
+      }
+      const parts = stage.parts;
+      if (!Array.isArray(parts) || parts.length < 2 || !parts.every(object)) {
+        flag(key, `${title} needs at least two tasks when split.`);
+        continue;
+      }
+      const shared = parts.some((p) => "share" in p);
+      const names = /* @__PURE__ */ new Set();
+      parts.forEach((part, i) => {
+        const id = `${key}-${i}`;
+        if (!only(part, ["name", "level", "share", "task"])) flag(id, `Check task fields in ${title}.`);
+        if (!writing(part.name) || !draft && names.has(folded(part.name))) {
+          flag(`${id}-name`, `Give each task in ${title} a different name.`);
+        } else names.add(folded(part.name));
+        if (shared && (!Number.isFinite(part.share) || !draft && (!Number.isSafeInteger(part.share) || part.share < 1))) {
+          flag(`${id}-share`, `Give every task in ${title} a positive whole-number share.`);
+        }
+        rating2(part, id, `${title}, task ${i + 1}`, true);
+      });
+    }
+    if (draft) return errors;
+    if (!applicable) flag("stages", "At least one stage must apply to this work.");
+    if (manual && total !== 100) flag("weights", `Stage weights must total 100%. They currently total ${total}%.`);
+    if (record.selectedLabel && !unanswered && applicable) {
+      if (record.selectedLabel === "Human-Created") {
+        if (positive || unknown) flag("label-0", "Human-Created requires a known zero for every applicable stage and task.");
+      } else if (!positive) {
+        flag("label-0", "A label with AI involvement needs at least one confirmed level of 1–10. Unknown answers cannot establish AI use.");
+      }
+    }
+    return errors;
+  }
+  function readRecord(raw) {
+    const record = JSON.parse(raw);
+    const errors = issues(record);
+    if (errors.length) throw Error(errors[0].message);
+    return record;
+  }
+
+  // editor/feedback.mjs
+  var problems = byId("problems");
+  var descriptions = /* @__PURE__ */ new Map();
+  function clearErrors() {
+    for (const [field, previous] of descriptions) {
+      field.removeAttribute("aria-invalid");
+      if (previous) field.setAttribute("aria-describedby", previous);
+      else field.removeAttribute("aria-describedby");
+    }
+    descriptions.clear();
+    problems.hidden = true;
+    problems.replaceChildren();
+  }
+  function errorsFor(record) {
+    const errors = issues(record);
+    clearErrors();
+    if (!errors.length) return false;
+    problems.hidden = false;
+    problems.innerHTML = `<h2>Before exporting</h2><ul>${errors.map(({ id, message }, i) => `<li><button id="error-${i}" data-go="${id}">${escape(message)}</button></li>`).join("")}</ul>`;
+    errors.forEach(({ id }, i) => {
+      const targets = id === "label-0" ? document.querySelectorAll("[name=classification]") : [byId(id)];
+      for (const field of targets) {
+        if (!field) continue;
+        const previous = field.getAttribute("aria-describedby");
+        if (!descriptions.has(field)) descriptions.set(field, previous);
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-describedby", [previous, `error-${i}`].filter(Boolean).join(" "));
+      }
+    });
+    return true;
+  }
+  problems.addEventListener("click", (event) => {
+    const id = event.target.closest("[data-go]")?.dataset.go;
+    if (!id) return;
+    const field = id === "label-0" ? document.querySelector("[name=classification]:checked") || byId(id) : byId(id);
+    field?.focus({ preventScroll: true });
+    const target = field?.closest("label") || field;
+    target?.scrollIntoView({ block: "center" });
+  });
+
+  // editor/stages.mjs
+  var button = (action, glyph, label, disabled = false, visible = "") => `<button class="quiet ${visible ? "small" : "square"}" data-stage-action="${action}" aria-label="${escape(label)}" title="${escape(label)}" ${disabled ? "disabled" : ""}>${icon(glyph, 16)}${visible}</button>`;
+  var arrows = (noun, i, length) => button("up", "up", `Move ${noun} up`, !i) + button("down", "down", `Move ${noun} down`, i === length - 1);
+  var grip = (noun, type) => `<span class="grip" data-drag="${type}" aria-hidden="true" title="Drag to move ${escape(noun)}">${icon("grip", 21)}</span>`;
+  var option = (value, label, current) => `<option value="${value}" ${current === value ? "selected" : ""}>${label}</option>`;
+  function guideFor(level) {
+    return isRated(level) ? LEVELS[level][1] : level === UNKNOWN ? "No number has been assigned. This weight stays in the profile." : level === NA ? "This stage is excluded from the weights." : "Choose a level or mark the answer unknown.";
+  }
+  function rating(row, id, noun, canSkip = false) {
+    const { level } = row;
+    const name = escape(noun);
+    const needsTask = isRated(level) && level > 0;
+    return `<div class="rating">
+    <div class="level-picker">
+    <div class="level-readout" aria-hidden="true"><span id="${id}-choice">${escape(levelChoice(level))}</span>${icon("down", 16)}</div>
+    <select data-edit="level" id="${id}-level" aria-label="${name} level" aria-describedby="${id}-hint">
+      ${option("", "Unrated", level ?? "")}
+      ${LEVELS.map((_, i) => option(i, levelChoice(i), level)).join("")}
+      ${option(UNKNOWN, "Unknown", level)}
+      ${canSkip ? option(NA, "Not applicable", level) : ""}
+    </select>
+    </div>
+    <div class="slider ${!isRated(level) ? "unrated" : ""}">
+      <input type="range" min="0" max="10" step="1" value="${isRated(level) ? level : 0}" data-edit="range" id="${id}-range" aria-label="${name} AI creative control" aria-valuetext="${escape(levelChoice(level))}" aria-describedby="${id}-choice ${id}-hint">
+      <span aria-hidden="true">0 · No AI</span><span aria-hidden="true">10 · AI decides</span>
+    </div>
+  </div>
+  <p class="subtle" id="${id}-hint">${guideFor(level)}</p>
+  <label class="task" ${needsTask ? "" : "hidden"}>What did AI do here?
+    <span class="subtle" id="${id}-warning">Changing the level clears this answer.</span>
+    <textarea id="${id}-task" aria-label="What did AI do here? ${name}" aria-describedby="${id}-warning" data-edit="task" dir="auto" rows="2" placeholder="Describe this specific task.">${escape(row.task)}</textarea>
+  </label>`;
+  }
+  function partsView(key, stage, amount) {
+    const weights = percentages(stage, amount);
+    return `<p class="subtle">Shares divide this stage’s weight. Two equal shares give each task half.</p>` + stage.parts.map((part, i) => {
+      const id = `${key}-${i}`;
+      const noun = `${titleFor(key, stage)}, task ${i + 1}`;
+      return `<div class="part" data-part="${i}" id="${id}" tabindex="-1">
+        <div class="heading">
+          <div class="row-title">${grip(noun, "part")}<strong>Task ${i + 1} · <span data-amount>${escape(percent(weights[i]))}</span></strong></div>
+          <div class="controls">
+            ${arrows(noun, i, stage.parts.length)}
+            ${button("split", "split", `Split ${noun}`)}
+            ${button("remove", "remove", `Remove ${noun}`)}
+          </div>
+        </div>
+        <div class="part-name">
+          <label>Name<input data-edit="name" id="${id}-name" value="${escape(part.name)}" aria-label="${escape(noun)} name" dir="auto"></label>
+          <label>Share<input data-edit="share" id="${id}-share" value="${part.share ?? 1}" type="number" min="1" step="1" inputmode="numeric" aria-label="${escape(noun)} share"></label>
+        </div>
+        ${rating(part, id, noun)}
+      </div>`;
+    }).join("") + `<div class="controls task-actions">
+      ${button("add", "plus", "Add task", false, "Add task")}
+      ${button("equal", "sliders", "Give tasks equal shares", false, "Equal shares")}
+    </div>`;
+  }
+  function stageView(key, i, stage, amount, manual, count) {
+    const name = titleFor(key, stage);
+    const [root2, question] = STAGES[key];
+    return `<div class="stage" data-stage="${key}" id="${key}" tabindex="-1" role="group" aria-labelledby="${key}-title">
+    <div class="heading">
+      <div class="row-title">${count > 1 ? grip(name, "stage") : ""}<h3 id="${key}-title"><span class="ordinal">${i + 1}</span>${escape(name)}</h3></div>
+      <div class="controls">
+        ${button("rename", "edit", `Rename ${name}`)}
+        ${arrows(name, i, count)}
+        ${button("remove-stage", "remove", `Remove ${name} stage`, count === 1, "Remove")}
+      </div>
+    </div>
+    <div class="weight-row">
+      <p class="subtle">${stage.name ? root2 + " · " : ""}${question}</p>
+      ${manual ? `<label class="weight"><input data-edit="weight" type="number" id="${key}-weight" inputmode="numeric" min="1" max="100" step="1" value="${stage.weight ?? ""}" aria-label="${escape(name)} weight percent">%</label>` : `<strong class="auto-weight">${escape(percent(amount))}</strong>`}
+    </div>
+    ${stage.parts ? partsView(key, stage, amount) : rating(stage, key, name, count > 1) + button("split", "split", `Split into tasks for ${name}`, false, "Split into tasks")}
+  </div>`;
+  }
+  function stagesView({ profile, order }) {
+    const amounts = allocations(profile);
+    const manual = isManual(profile);
+    const active = activeKeys({ profile, order });
+    const skipped = order.filter((key) => profile[key].level === NA);
+    return `<div class="heading"><h2>Production stages</h2>
+      <button class="link" data-do="scale">Level guide ${icon("info", 16)}</button></div>
+    <p class="subtle">Rate how much AI decided at each step. Drag the dotted handles or use the arrows to change the order. Remove any stage that didn’t happen.</p>
+    <div class="actions stage-buttons">
+      <button class="outline small" data-do="templates">${icon("stack", 16)}Templates</button>
+      <button class="link" data-do="save-template">Save template</button>
+    </div>
+    <div class="weights" id="weights" tabindex="-1">
+      <label><input type="checkbox" id="manual" ${manual ? "checked" : ""}> Custom weights</label>
+      ${manual ? '<button data-do="balance" class="link">Divide evenly</button>' : ""}
+      <strong id="weight-total"></strong>
+    </div>
+    <p class="subtle">${manual ? "Use whole percentages totaling 100%. Check the total after removing or restoring a stage." : "Each included stage has equal weight."}</p>
+    ${skipped.length ? `<div class="removed"><strong>Removed stages</strong>${skipped.map(
+      (key) => `<button class="outline small" data-restore="${key}" id="restore-${key}">${icon("undo", 15)}Restore ${escape(titleFor(key, profile[key]))}</button>`
+    ).join("")}</div>` : ""}
+    ${active.length === 1 ? '<p class="subtle last-stage">Keep at least one stage, or switch to Quick badge.</p>' : ""}
+    ${active.map((key, i) => stageView(key, i, profile[key], amounts[key], manual, active.length)).join("")}`;
+  }
+  function refreshWeights(profile) {
+    const amounts = allocations(profile);
+    const total = Math.round(Object.values(amounts).reduce((a, b) => a + b, 0));
+    const node = document.getElementById("weight-total");
+    node.textContent = `${total}% total`;
+    node.classList.toggle("invalid", total !== 100);
+    for (const key in profile) {
+      const stage = profile[key];
+      if (!stage.parts) continue;
+      const pct = percentages(stage, amounts[key]);
+      document.getElementById(key).querySelectorAll("[data-amount]").forEach((el, i) => {
+        el.textContent = percent(pct[i]);
+      });
+    }
+  }
+
+  // editor/reorder.mjs
+  function bindReorder(container2, commit) {
+    let drag;
+    function finish(apply = false) {
+      if (!drag) return;
+      const { handle, pointer, source, index, to, marker, frame, label } = drag;
+      drag = null;
+      cancelAnimationFrame(frame);
+      handle.removeEventListener("lostpointercapture", cancel);
+      if (handle.hasPointerCapture(pointer)) handle.releasePointerCapture(pointer);
+      label.remove();
+      source.classList.remove("moving");
+      marker?.classList.remove("drop-before", "drop-after");
+      document.body.classList.remove("reordering");
+      if (apply && handle.isConnected && to >= 0 && to !== index) commit(handle, to);
+    }
+    function cancel() {
+      finish();
+    }
+    function update() {
+      const { x, y, items, index, source, label, name } = drag;
+      const box = source.getBoundingClientRect();
+      let to = -1;
+      if (x >= box.left - 24 && x <= box.right + 24 && y >= 0 && y <= innerHeight) {
+        const first = items[0].getBoundingClientRect();
+        const last = items.at(-1).getBoundingClientRect();
+        if (y >= first.top - 24 && y <= last.bottom + 24) {
+          to = items.length - 1;
+          while (to > 0 && y < items[to].getBoundingClientRect().top - 8) to--;
+        }
+      }
+      if (drag.to !== to) {
+        drag.marker?.classList.remove("drop-before", "drop-after");
+        drag.to = to;
+        drag.marker = to >= 0 && to !== index ? items[to] : null;
+        drag.marker?.classList.add(to < index ? "drop-before" : "drop-after");
+        label.textContent = to < 0 ? "Release to cancel" : `${to + 1} of ${items.length} · ${name}`;
+      }
+      label.style.left = Math.max(8, Math.min(x + 14, innerWidth - label.offsetWidth - 8)) + "px";
+      label.style.top = Math.max(8, y - label.offsetHeight - 12) + "px";
+    }
+    function scroll() {
+      if (!drag || !drag.handle.isConnected) return cancel();
+      const bar = document.querySelector(".out-bar");
+      const bottom = getComputedStyle(bar).position === "fixed" ? bar.getBoundingClientRect().top : innerHeight;
+      const edge = Math.min(72, bottom / 4);
+      const speed = drag.y < edge ? drag.y - edge : Math.max(0, drag.y - bottom + edge);
+      if (speed && drag.to >= 0) {
+        const old = window.scrollY;
+        window.scrollBy(0, Math.sign(speed) * Math.min(18, Math.ceil(Math.abs(speed) / 4)));
+        if (window.scrollY !== old) update();
+      }
+      drag.frame = requestAnimationFrame(scroll);
+    }
+    container2.addEventListener("pointerdown", (event) => {
+      const handle = event.target.closest("[data-drag]");
+      if (!handle || drag || !event.isPrimary || event.button !== 0) return;
+      const part = handle.dataset.drag === "part";
+      const attr = part ? "[data-part]" : "[data-stage]";
+      const source = handle.closest(attr);
+      const items = [...source.parentElement.querySelectorAll(":scope > " + attr)];
+      const name = part ? source.querySelector("[data-edit=name]").value || "Task" : source.querySelector("h3").lastChild.textContent;
+      event.preventDefault();
+      handle.setPointerCapture(event.pointerId);
+      handle.addEventListener("lostpointercapture", cancel);
+      const label = document.createElement("div");
+      label.className = "drag-label";
+      label.setAttribute("aria-hidden", "true");
+      drag = {
+        pointer: event.pointerId,
+        handle,
+        source,
+        index: items.indexOf(source),
+        items,
+        name,
+        startX: event.clientX,
+        startY: event.clientY,
+        label
+      };
+    });
+    container2.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== drag?.pointer) return;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      if (!drag.label.isConnected) {
+        if (Math.hypot(drag.x - drag.startX, drag.y - drag.startY) < 4) return;
+        document.body.append(drag.label);
+        document.body.classList.add("reordering");
+        drag.source.classList.add("moving");
+        drag.frame = requestAnimationFrame(scroll);
+      }
+      update();
+    });
+    container2.addEventListener("pointerup", (event) => {
+      if (event.pointerId !== drag?.pointer) return;
+      if (drag.label.isConnected) {
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+        update();
+      }
+      finish(true);
+    });
+    container2.addEventListener("pointercancel", (event) => {
+      if (event.pointerId === drag?.pointer) cancel();
+    });
+    window.addEventListener("blur", cancel);
+    window.addEventListener("keydown", (event) => {
+      if (drag && event.key === "Escape") cancel();
+    });
+  }
+
+  // editor/stage-edits.mjs
+  function bindStages({ container: container2, state: state2, draw: draw2, changed: changed2, confirm, ask: ask2, notify: notify2 }) {
+    function context(target) {
+      const key = target.closest("[data-stage]")?.dataset.stage;
+      if (!key) return {};
+      const stage = state2().profile[key];
+      const index = Number(target.closest("[data-part]")?.dataset.part);
+      const part = Number.isInteger(index);
+      return {
+        key,
+        stage,
+        index,
+        part,
+        row: part ? stage.parts[index] : stage,
+        id: part ? `${key}-${index}` : key
+      };
+    }
+    function reposition(target, to) {
+      const { key, stage, index, part, row } = context(target);
+      const name = part ? row.name || "Task" : titleFor(key, stage);
+      if (part) move(stage.parts, index, to - index);
+      else moveStage(state2(), key, to);
+      const id = part ? `${key}-${to}` : key;
+      draw2(null);
+      const moved = document.getElementById(id);
+      moved.focus({ preventScroll: true });
+      moved.querySelector(".heading").scrollIntoView({ block: "nearest", behavior: "instant" });
+      notify2(`Moved ${name} to position ${to + 1}.`);
+    }
+    bindReorder(container2, reposition);
+    function skip(key) {
+      const current = state2();
+      const visible = activeKeys(current);
+      const position = visible.indexOf(key);
+      const stage = current.profile[key];
+      const name = titleFor(key, stage);
+      const apply = () => {
+        if (!removeStage(current, key)) return;
+        draw2(visible[position + 1] || visible[position - 1]);
+        notify2(`${name} removed. Restore it under Removed stages.${isManual(current.profile) ? " Check the weights." : ""}`);
+      };
+      if (stage.parts || stage.level !== null) {
+        confirm("Remove this stage?", `Remove “${name}” and its answers? Its name will appear as not applicable. You can restore the answers until you close or replace this draft.`, "Remove stage", apply);
+      } else apply();
+    }
+    function updateRating(input, row, id) {
+      const value = input.value;
+      const next = !value ? null : /^\d+$/.test(value) ? Number(value) : value;
+      if (next === NA) {
+        input.value = row.level ?? "";
+        skip(id);
+        return;
+      }
+      setLevel(row, next);
+      const get = (suffix) => document.getElementById(`${id}-${suffix}`);
+      get("level").value = next ?? "";
+      get("choice").textContent = levelChoice(next);
+      const range = get("range");
+      range.value = isRated(next) ? next : 0;
+      range.setAttribute("aria-valuetext", levelChoice(next));
+      range.parentElement.classList.toggle("unrated", !isRated(next));
+      get("hint").textContent = guideFor(next);
+      get("task").parentElement.hidden = !isRated(next) || !next;
+      get("task").value = row.task || "";
+      changed2();
+    }
+    function chooseZero(event) {
+      const input = event.target;
+      if (input.dataset.edit !== "range" || input.value !== "0") return;
+      if (event.type === "keydown" && !["Home", "ArrowLeft", "ArrowDown", " "].includes(event.key)) return;
+      const { row, id } = context(input);
+      if (isRated(row.level)) return;
+      event.preventDefault();
+      updateRating(input, row, id);
+    }
+    container2.addEventListener("click", chooseZero);
+    container2.addEventListener("keydown", chooseZero);
+    container2.addEventListener("input", (event) => {
+      const input = event.target;
+      const type = input.dataset.edit;
+      if (!type) return;
+      const { stage, row, id } = context(input);
+      if (type === "level" || type === "range") {
+        updateRating(input, row, id);
+        return;
+      }
+      if (type === "share" && !stage.parts.some((p) => "share" in p)) {
+        for (const p of stage.parts) p.share = 1;
+      }
+      row[type] = input.type === "number" ? input.valueAsNumber : input.value;
+      changed2();
+    });
+    container2.addEventListener("change", (event) => {
+      const input = event.target;
+      if (input.id === "manual") {
+        const apply = () => {
+          distribute(state2().profile, input.checked);
+          draw2("manual");
+        };
+        if (!input.checked) {
+          input.checked = true;
+          confirm(
+            "Use equal weights?",
+            "This replaces your custom stage weights.",
+            "Use equal weights",
+            () => {
+              input.checked = false;
+              apply();
+            }
+          );
+        } else apply();
+      }
+    });
+    container2.addEventListener("click", (event) => {
+      const restore = event.target.closest("[data-restore]");
+      if (restore) {
+        const key2 = restore.dataset.restore;
+        restoreStage(state2(), key2);
+        draw2(key2);
+        notify2(isManual(state2().profile) ? "Stage restored. Check the weights." : "Stage restored.");
+        return;
+      }
+      const target = event.target.closest("[data-stage-action]");
+      if (!target) return;
+      const action = target.dataset.stageAction;
+      const { key, stage, index, part, row } = context(target);
+      const name = part ? row.name || `Task ${index + 1}` : titleFor(key, stage);
+      switch (action) {
+        case "up":
+        case "down": {
+          const delta = action === "up" ? -1 : 1;
+          reposition(target, (part ? index : activeKeys(state2()).indexOf(key)) + delta);
+          break;
+        }
+        case "remove-stage":
+          skip(key);
+          break;
+        case "rename":
+          ask2("Rename stage", "Stage name", name, (next) => {
+            if (next === STAGES[key][0]) delete stage.name;
+            else stage.name = next;
+            draw2(key);
+          });
+          break;
+        case "split": {
+          const split = () => {
+            const children = [{ name: `${name} 1`, level: null }, { name: `${name} 2`, level: null }];
+            try {
+              stage.parts = part ? subdivide(stage.parts, index, children) : children;
+            } catch (error) {
+              notify2(error.message);
+              return;
+            }
+            delete stage.level;
+            delete stage.task;
+            draw2(`${key}-${part ? index : 0}-name`);
+            notify2("Split into two tasks. Rename and rate both.");
+          };
+          if (row.level !== null) confirm(
+            "Split into two tasks?",
+            "The two new tasks will share this weight. Each needs a new rating and task description in place of the current answer.",
+            "Split into tasks",
+            split
+          );
+          else split();
+          break;
+        }
+        case "add": {
+          let number = stage.parts.length + 1;
+          while (stage.parts.some((p) => p.name === `Task ${number}`)) number++;
+          const added = { level: null, name: `Task ${number}` };
+          if (stage.parts.some((p) => "share" in p)) added.share = 1;
+          stage.parts.push(added);
+          draw2(`${key}-${stage.parts.length - 1}-name`);
+          notify2("Added a task. Check the new shares within this stage.");
+          break;
+        }
+        case "remove":
+          confirm(
+            "Remove this task?",
+            `Remove “${name}” and redistribute its weight within the stage? A single remaining task becomes the stage answer.`,
+            "Remove task",
+            () => {
+              removePart(stage, index);
+              draw2(key);
+            }
+          );
+          break;
+        case "equal":
+          confirm("Divide this stage evenly?", "This replaces the relative shares of all tasks in this stage.", "Divide evenly", () => {
+            for (const item of stage.parts) delete item.share;
+            draw2(key);
+          });
+          break;
+      }
+    });
+  }
+
+  // editor/examples.mjs
+  var EXAMPLES = [
+    {
+      "schemaVersion": "0.1.0-draft.2",
+      "methodologyVersion": "0.1.0-draft.2",
+      "reportedBy": "creator",
+      "work": "Window Seat",
+      "scope": "Animation only, excluding the soundtrack",
+      "selectedLabel": "Human-Led",
+      "contribution": "I storyboarded every shot and specified the timing and motion. AI rendered every frame from those instructions."
+    },
+    {
+      "schemaVersion": "0.1.0-draft.2",
+      "methodologyVersion": "0.1.0-draft.2",
+      "reportedBy": "creator",
+      "work": "A Map of the Night Sky",
+      "scope": "Article text, excluding illustrations",
+      "selectedLabel": "Human-Led",
+      "contribution": "I planned the article and gave AI only the topic. AI wrote the entire first draft. I rewrote it using my argument and reporting.",
+      "note": "I retained two analogies from the draft. I replaced the structure and verified each claim.",
+      "profile": {
+        "brainstorming": { "level": 0 },
+        "planning": { "level": 0 },
+        "creation": { "level": 10, "task": "AI chose the wording, examples and flow of the initial draft." },
+        "revision": { "level": 0 },
+        "editing": { "level": 0 }
+      }
+    },
+    {
+      "schemaVersion": "0.1.0-draft.2",
+      "methodologyVersion": "0.1.0-draft.2",
+      "reportedBy": "creator",
+      "work": "Market Walk",
+      "scope": "Field recording and mix, excluding cover art",
+      "selectedLabel": "Human-Led",
+      "contribution": "I chose the sounds and the mix. AI removed traffic noise. I cannot confirm the mastering engineer’s tools.",
+      "profile": {
+        "brainstorming": { "level": 0, "weight": 20 },
+        "planning": { "level": "not-applicable", "weight": 0 },
+        "creation": {
+          "weight": 40,
+          "parts": [
+            { "name": "Field recording", "level": 0 },
+            { "name": "Cleanup", "level": 1, "task": "AI suppressed background traffic." }
+          ]
+        },
+        "revision": { "level": 0, "weight": 20 },
+        "editing": { "name": "Mastering", "level": "unknown", "weight": 20 }
+      }
+    }
+  ];
+
+  // editor/formats.mjs
+  var markdownEscape = (value) => String(value).replace(/[\\!"#$%&'()*+,\-./:;<=>?@[\]^_`{|}~]/g, "\\$&").replace(/\r\n?|\n/g, "  \n").replace(/^[ \t]+/gm, "");
+  function asText(record, markdown = false, layout2 = "card") {
+    if (layout2 === "line") {
+      const row = `${textScale(record.selectedLabel)} ${record.selectedLabel} · ${statusText(record)} · bot2basics`;
+      if (!markdown) return row;
+      return `<details><summary>${escape(row)}</summary>
+
+${asText(record, true)}
+
+</details>`;
+    }
+    const safe = markdown ? markdownEscape : String;
+    const lines = [
+      `bot2basics · ${statusText(record)}`,
+      markdown ? `**${record.selectedLabel}**` : record.selectedLabel,
+      safe(record.work),
+      safe(record.scope),
+      "",
+      safe(record.contribution)
+    ];
+    if (record.note) lines.push("", safe(record.note));
+    if (record.profile) {
+      lines.push(
+        "",
+        markdown ? "**Production stages**" : "Production stages",
+        DISCLAIMER,
+        "Weights show each stage’s importance.",
+        ""
+      );
+      for (const group of breakdown(record)) {
+        lines.push(`- ${safe(group.title)} · ${group.weight}`);
+        for (const row of group.rows) {
+          const prefix = row.name ? `${safe(row.name)} · ${row.weight} · ` : "";
+          lines.push(`  - ${prefix}${row.rating}`);
+          if (row.task) lines.push("    " + safe(row.task));
+        }
+      }
+      if (exclusions(record)) lines.push("", safe(exclusions(record)));
+    }
+    return lines.join(markdown ? "  \n" : "\n");
+  }
+  function htmlFile(record, style2, plain, layout2 = "card") {
+    return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(record.work)} · Bot to Basics</title>${tabIcon}</head>
+<body style="background:#f7f4eb;margin:0"><main style="max-width:420px;margin:32px auto;padding:12px">
+${embed(record, style2, plain, layout2)}
+</main></body></html>`;
+  }
+  function download(blob, filename) {
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3e4);
+  }
+  function makeLink(href, record, style2, layout2 = "card") {
+    const url = new URL(href);
+    if (!["http:", "https:"].includes(url.protocol)) {
+      throw Error("Share links need a hosted copy of the editor. Download an HTML file to share offline.");
+    }
+    const bytes = new TextEncoder().encode(JSON.stringify(record));
+    if (bytes.length > 12e3) throw Error("This disclosure is too long for a link. Share HTML or JSON instead.");
+    const payload = btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+    url.search = "";
+    url.hash = `b2b=${layout2 === "line" ? "line." : ""}${style2}.${payload}`;
+    return url.href;
+  }
+  function readLink(hash) {
+    const matched = /^#b2b=(line\.)?(light|dark|mono)\.([A-Za-z0-9_-]{1,16000})$/.exec(hash);
+    if (!matched) throw Error("Invalid disclosure link.");
+    const text2 = atob(matched[3].replaceAll("-", "+").replaceAll("_", "/"));
+    const bytes = Uint8Array.from(text2, (char) => char.charCodeAt(0));
+    return {
+      style: matched[2],
+      ...matched[1] ? { layout: "line" } : {},
+      record: readRecord(new TextDecoder("utf-8", { fatal: true }).decode(bytes))
+    };
+  }
+
+  // editor/image-text.mjs
+  var clean = (value) => value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff\ufffe\uffff]/gu, "").replace(/\r\n?/g, "\n").trim();
+  var inline = (value) => clean(value).replace(/\s+/gu, " ");
+  var sentence = (value) => /[.!?。！？]$/u.test(value) ? value : value + ".";
+  function imageText(record, layout2 = "card") {
+    const label = record.selectedLabel;
+    const title = `Bot to Basics · ${label} · ${statusText(record)}`;
+    const incomplete = isIncomplete(record) ? " Incomplete assessment." : "";
+    const meaning = LABELS.find(([name]) => name === label)?.[1] || "";
+    if (layout2 === "line") {
+      return { title, alt: `${label}. Creator-reported AI disclosure.${incomplete} ${meaning}`.trim(), full: "" };
+    }
+    const work = inline(record.work);
+    const subject = work.length <= 100 ? ` for “${work}”` : "";
+    let alt = `${label}. Creator-reported AI disclosure${subject}.${incomplete}`;
+    for (const text2 of [record.scope, record.contribution]) {
+      const next = sentence(inline(text2));
+      if (alt.length + next.length + 1 <= 240) alt += " " + next;
+    }
+    return { title, alt, full: clean(asText(record)) };
+  }
+  function editedText(suggestion, value) {
+    const alt = clean(value);
+    if (!alt) throw Error("Enter alt text or use the suggested text.");
+    return { ...suggestion, alt };
+  }
+  function imagePage(blob, text2, layout2) {
+    if (!["image/png", "image/svg+xml"].includes(blob.type.split(";")[0])) {
+      throw Error("Choose a PNG or SVG image.");
+    }
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(Error("Unable to package this image. Try downloading the description instead."));
+      reader.onload = () => {
+        const size = layout2 === "line" ? "height:1em;width:auto;object-fit:contain;object-position:left" : "width:100%;height:auto";
+        const page = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(text2.title)}</title>${tabIcon}</head>
+<body style="background:#f7f4eb;color:#25241f;font:100%/1.5 system-ui,sans-serif;margin:0">
+<main style="max-width:460px;margin:1.5em auto;padding:0 12px;overflow-wrap:anywhere">
+<h1 style="font-size:1.2em">${layout2 === "line" ? wordmark("light", 164) : "AI disclosure"}</h1>
+<img style="display:block;max-width:100%;${size}" alt="${escape(text2.alt)}" src="${escape(reader.result)}">
+${text2.full ? `<details style="margin-top:1em"><summary style="cursor:pointer;font-weight:650;padding:.5em 0">Full text description</summary><div style="white-space:pre-wrap" dir="auto">${escape(text2.full)}</div></details>` : ""}
+</main></body></html>`;
+        resolve(new Blob([page], { type: "text/html;charset=utf-8" }));
+      };
+      reader.readAsDataURL(blob);
+    });
+  }
+  function xmp({ title, alt, full }) {
+    const property = (key, text2) => `<${key}><rdf:Alt><rdf:li xml:lang="x-default">${escape(text2)}</rdf:li></rdf:Alt></${key}>`;
+    return `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:Iptc4xmpCore="http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/">
+${property("dc:title", title)}
+${property("dc:description", alt)}
+${property("Iptc4xmpCore:AltTextAccessibility", alt)}
+${full ? property("Iptc4xmpCore:ExtDescrAccessibility", full) : ""}
+</rdf:Description>
+</rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="r"?>`;
+  }
+  function internationalText(keyword, text2) {
+    const typeAndData = new TextEncoder().encode(`iTXt${keyword}\0\0\0\0\0${text2}`);
+    const bytes = new Uint8Array(typeAndData.length + 8);
+    const fields2 = new DataView(bytes.buffer);
+    fields2.setUint32(0, typeAndData.length - 4);
+    bytes.set(typeAndData, 4);
+    let crc = 4294967295;
+    for (const byte of typeAndData) {
+      crc ^= byte;
+      for (let bit = 0; bit < 8; bit++) crc = crc >>> 1 ^ (crc & 1 ? 3988292384 : 0);
+    }
+    fields2.setUint32(bytes.length - 4, (crc ^ 4294967295) >>> 0);
+    return bytes;
+  }
+  function withPngText(png, text2) {
+    if (png.type !== "image/png" || png.size < 45) throw Error("Unable to describe this PNG. Try SVG.");
+    const header = 8 + 12 + 13;
+    return new Blob([
+      png.slice(0, header),
+      internationalText("Title", text2.title),
+      internationalText("Description", text2.alt),
+      internationalText("XML:com.adobe.xmp", xmp(text2)),
+      png.slice(header)
+    ], { type: "image/png" });
+  }
+
+  // editor/images.mjs
+  var width = 460;
+  var margin = 26;
+  var inner = width - 2 * margin;
+  var family = "system-ui,sans-serif";
+  var limit = 7500;
+  function imageSVG(record, style2, layout2 = "card", text2 = imageText(record, layout2)) {
+    if (JSON.stringify(record).length > 32e3) throw Error("Use HTML or JSON for this long disclosure.");
+    if (layout2 === "line") {
+      const row = lineArtwork(record, style2);
+      return svgFile(text2, row.width, row.height, row.artwork);
+    }
+    const t = THEMES[style2];
+    const ctx = document.createElement("canvas").getContext("2d");
+    const content = [];
+    let y = 20;
+    function line(value, size, weight, color, x, align, available) {
+      y += size;
+      const natural = ctx.measureText(value).width;
+      const fit = natural > available ? ` textLength="${available}" lengthAdjust="spacingAndGlyphs"` : "";
+      content.push(`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${align}"${fit}>${escape(value)}</text>`);
+      y += Math.ceil(size * 0.42);
+      if (y > limit) throw Error("This badge is too tall for an image. Choose HTML, Markdown or JSON.");
+    }
+    function block(value, size = 15, weight = 425, color = t.ink, indent = 0) {
+      const available = inner - indent;
+      ctx.font = `${weight} ${size}px ${family}`;
+      const fits = (s) => ctx.measureText(s).width <= available - 14;
+      const write = (s) => line(s, size, weight, color, margin + indent, "start", available);
+      for (const paragraph of value.split(/\r\n?|\n/)) {
+        let row = "";
+        for (const word of paragraph.split(/\s+/)) {
+          const next = row ? row + " " + word : word;
+          if (fits(next)) {
+            row = next;
+            continue;
+          }
+          if (row) write(row);
+          row = "";
+          for (const char of word) {
+            if (row && !fits(row + char)) {
+              write(row);
+              row = "";
+            }
+            row += char;
+          }
+        }
+        write(row);
+      }
+    }
+    function divider() {
+      y += 12;
+      content.push(`<path d="M${margin} ${y}h${inner}" stroke="${t.line}" stroke-dasharray="4 3"/>`);
+      y += 12;
+    }
+    const logoWidth = 140;
+    content.push(cardMark(style2, margin, y, logoWidth));
+    ctx.font = `550 13px ${family}`;
+    y += 4;
+    line(statusText(record), 13, 550, t.muted, width - margin, "end", inner - logoWidth - 12);
+    content.push(`<g transform="translate(70 ${y + 9})">${scale(record.selectedLabel, style2)}</g>`);
+    y += 91;
+    ctx.font = `800 26px ${family}`;
+    line(record.selectedLabel, 26, 800, t.ink, width / 2, "middle", inner);
+    divider();
+    block(record.work, 18, 750);
+    block(record.scope, 14, 500, t.muted);
+    y += 7;
+    block(record.contribution);
+    if (record.note) {
+      y += 8;
+      block(record.note);
+    }
+    if (record.profile) {
+      divider();
+      block("Production stages", 17, 700);
+      block(`${DISCLAIMER} Weights show each stage’s importance.`, 13, 450, t.muted);
+      for (const group of breakdown(record)) {
+        y += 10;
+        block(`${group.title} · ${group.weight}`, 15, 700);
+        for (const row of group.rows) {
+          const prefix = row.name ? `${row.name} · ${row.weight} · ` : "";
+          block(prefix + row.rating, 14, 500, t.ink, 12);
+          const dots = levelScale(row.level, t);
+          if (dots) {
+            content.push(`<g transform="translate(${margin + 12} ${y})">${dots}</g>`);
+            y += 18;
+          }
+          if (row.task) block(row.task, 14, 425, t.muted, 12);
+        }
+      }
+      if (exclusions(record)) block(exclusions(record), 14, 500, t.muted);
+    }
+    const height = y + 22;
+    return svgFile(text2, width, height, `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="16" fill="${t.paper}" stroke="${t.ink}" stroke-width="2"/>
+    ${content.join("\n")}`);
+  }
+  function svgFile(text2, width2, height, artwork) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width2}" height="${height}" viewBox="0 0 ${width2} ${height}" font-family="${family}" role="img" aria-labelledby="b2b-title" aria-describedby="b2b-desc">
+    <title id="b2b-title">${escape(text2.alt)}</title>
+    <desc id="b2b-desc">${escape(text2.full || text2.title)}</desc>
+    ${artwork}
+  </svg>`;
+    return new Blob([svg.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")], { type: "image/svg+xml;charset=utf-8" });
+  }
+  async function pngFromSVG(svg) {
+    const url = URL.createObjectURL(svg);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth * 2;
+      canvas.height = image.naturalHeight * 2;
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+      const png = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!png) throw Error("Unable to render PNG. Try SVG.");
+      return png;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  // editor/exports.mjs
+  var formats = {
+    html: ["HTML embed", "text/html", "Paste the snippet into a Custom HTML block. The download is a complete offline page."],
+    svg: ["SVG image", "image/svg+xml", "A scalable badge with an accessible title and a full text description."],
+    png: ["PNG image", "image/png", "A high-resolution badge with embedded alt text and a full text description."],
+    md: ["Markdown", "text/markdown", "Use in a README or a Markdown editor."],
+    txt: ["Plain text", "text/plain", "Use in a caption, description or email."],
+    json: ["JSON · editable record", "application/json", "Import this file to resume editing. It contains the disclosure and answers, without styling."],
+    link: ["Share link", "text/plain", "Anyone with the link can read the entire disclosure. Keep private details out of it."]
+  };
+  var lineInfo = {
+    html: "Paste this one-line badge into a byline or footer. Readers can open it to see the full disclosure.",
+    svg: "A single row that scales with your text. Set its height to 1em. Include the full disclosure nearby.",
+    png: "A static one-line badge. Include the full disclosure nearby.",
+    txt: "A single line for a caption or byline. Use the card layout to include all answers.",
+    md: "An expandable one-line summary for GitHub and Markdown editors that allow HTML."
+  };
+  function showExport(record, style2, layout2 = "card") {
+    show("Export badge", `<label>Format
+    <select id="format">${Object.entries(formats).map(([key, [title]]) => `<option value="${key}">${title}</option>`).join("")}</select></label>
+    <p id="format-info" class="subtle"></p>
+    <label id="fallback"><input type="checkbox" id="emoji"> Use text dots for sites that remove inline SVG</label>
+    <textarea id="code" rows="8" aria-label="Export content" readonly spellcheck="false"></textarea>
+    <img id="export-image" alt="" hidden>
+    <div id="image-options" hidden>
+      <div class="heading">
+        <label for="image-alt">Alt text</label>
+        <button id="suggest-alt" class="link small">${icon("undo", 15)}Use suggestion</button>
+      </div>
+      <textarea id="image-alt" rows="4" dir="auto" required aria-describedby="alt-hint alt-error"></textarea>
+      <p id="alt-error" class="alert" role="status"></p>
+      <p class="subtle" id="alt-hint">This text goes into the file. When posting, paste it into the site’s alt text field too. Some sites ignore or remove image metadata.</p>
+      <div class="actions alternatives">
+        <button class="link" id="image-page">${icon("download", 16)}Image with alt text (.html)</button>
+        <button class="link" id="full-text">${icon("download", 16)}Full description (.txt)</button>
+      </div>
+    </div>
+    <p class="alert" id="export-error" role="alert" hidden></p>
+    <div id="export-actions" class="actions">
+      <button class="outline" id="copy">${icon("copy")}Copy</button>
+      <button class="primary" id="download">${icon("download")}Download</button>
+    </div>`);
+    const select = byId("format"), code = byId("code"), image = byId("export-image");
+    const copy = byId("copy"), save = byId("download"), emoji = byId("emoji");
+    const warning = byId("export-error");
+    const options = byId("image-options"), alt = byId("image-alt"), altError = byId("alt-error");
+    const suggested = imageText(record, layout2);
+    alt.value = suggested.alt;
+    const isImage = () => ["svg", "png"].includes(select.value);
+    const fullText = byId("full-text");
+    const page = byId("image-page");
+    fullText.hidden = !suggested.full;
+    fullText.onclick = () => download(new Blob([suggested.full], { type: "text/plain;charset=utf-8" }), "bot-to-basics-description.txt");
+    let currentURL, file, revision = 0;
+    function revoke() {
+      if (currentURL) URL.revokeObjectURL(currentURL);
+      currentURL = null;
+    }
+    byId("modal").addEventListener("close", () => {
+      revision++;
+      revoke();
+    }, { once: true });
+    function describe2() {
+      byId("dialog-status").textContent = "";
+      try {
+        const text2 = editedText(suggested, alt.value);
+        image.alt = text2.alt;
+        alt.removeAttribute("aria-invalid");
+        altError.textContent = "";
+        page.disabled = copy.disabled = save.disabled = !file;
+        return text2;
+      } catch (error) {
+        image.alt = suggested.alt;
+        alt.setAttribute("aria-invalid", "true");
+        altError.textContent = error.message;
+        page.disabled = copy.disabled = save.disabled = true;
+        return null;
+      }
+    }
+    alt.oninput = describe2;
+    byId("suggest-alt").onclick = () => {
+      alt.value = suggested.alt;
+      describe2();
+      alt.focus();
+    };
+    async function update() {
+      const id = ++revision;
+      const format = select.value;
+      const [, mime, info] = formats[format];
+      const graphic = isImage();
+      revoke();
+      file = null;
+      byId("dialog-status").textContent = "";
+      byId("format-info").textContent = layout2 === "line" ? lineInfo[format] ?? info : info;
+      byId("fallback").hidden = format !== "html";
+      code.value = "";
+      save.disabled = copy.disabled = true;
+      warning.hidden = image.hidden = options.hidden = true;
+      code.hidden = graphic;
+      copy.hidden = false;
+      save.hidden = format === "link";
+      copy.innerHTML = icon("copy") + (graphic ? "Copy alt text" : format === "html" ? "Copy HTML" : format === "link" ? "Copy link" : "Copy");
+      save.innerHTML = icon("download") + "Download " + format.toUpperCase();
+      try {
+        if (graphic) {
+          const svg = imageSVG(record, style2, layout2, suggested);
+          const blob = format === "png" ? await pngFromSVG(svg) : svg;
+          if (id !== revision) return;
+          file = blob;
+          currentURL = URL.createObjectURL(file);
+          image.src = currentURL;
+          describe2();
+          image.hidden = options.hidden = false;
+        } else {
+          const content = {
+            html: () => embed(record, style2, emoji.checked, layout2),
+            txt: () => asText(record, false, layout2),
+            md: () => asText(record, true, layout2),
+            json: () => JSON.stringify(record, null, 2),
+            link: () => makeLink(location.href, record, style2, layout2)
+          }[format]();
+          code.value = content;
+          if (format === "link" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            byId("format-info").textContent = "Local preview link. It only works while this editor is served at the same address. Download HTML to share with others.";
+          }
+          file = new Blob(
+            [format === "html" ? htmlFile(record, style2, emoji.checked, layout2) : content],
+            { type: mime + ";charset=utf-8" }
+          );
+          copy.disabled = save.disabled = false;
+        }
+      } catch (err) {
+        if (id !== revision) return;
+        warning.textContent = err.message;
+        warning.hidden = false;
+        code.hidden = copy.hidden = save.hidden = true;
+      }
+    }
+    select.onchange = emoji.onchange = update;
+    copy.onclick = async () => {
+      const field = isImage() ? alt : code;
+      const value = isImage() ? describe2()?.alt : code.value;
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        tell("Copied to clipboard.");
+      } catch {
+        field.focus();
+        field.select();
+        tell("Text selected. Use the Copy command on your device.");
+      }
+    };
+    async function saveFile(asPage) {
+      if (!file) return;
+      let output = file;
+      const id = revision;
+      const ext = select.value;
+      if (isImage()) {
+        const text2 = describe2();
+        if (!text2) return;
+        try {
+          output = ext === "png" ? withPngText(file, text2) : imageSVG(record, style2, layout2, text2);
+          if (asPage) {
+            output = await imagePage(output, text2, layout2);
+            if (id !== revision || !page.isConnected) return;
+          }
+        } catch (error) {
+          warning.textContent = error.message;
+          warning.hidden = false;
+          return;
+        }
+      }
+      download(output, asPage ? "bot-to-basics-image.html" : `bot-to-basics.${ext}`);
+    }
+    save.onclick = () => saveFile(false);
+    page.onclick = () => saveFile(true);
+    update();
+  }
+
+  // editor/draft.mjs
+  function readDraft(data) {
+    if (data?.draftVersion !== VERSION || typeof data.detailed !== "boolean" || typeof data.style !== "string" || !Object.hasOwn(THEMES, data.style) || "layout" in data && !["card", "line"].includes(data.layout) || Object.keys(data).some((key) => !["draftVersion", "detailed", "style", "layout", "record"].includes(key))) {
+      throw Error("Use a Bot to Basics draft 2 working file.");
+    }
+    const [error] = draftIssues(data.record);
+    if (error) throw Error(error.message);
+    return { state: { ...fromRecord(data.record), detailed: data.detailed }, style: data.style, layout: data.layout ?? "card" };
+  }
+  function draftJSON(state2, style2, layout2 = "card") {
+    const data = {
+      draftVersion: VERSION,
+      detailed: state2.detailed,
+      style: style2,
+      ...layout2 === "card" ? {} : { layout: layout2 },
+      record: { ...state2.base, profile: state2.profile, displayOrder: state2.order }
+    };
+    readDraft(data);
+    return JSON.stringify(data, null, 2);
+  }
+
+  // editor/templates.mjs
+  var PRESETS = {
+    "General": [],
+    "Journalism & nonfiction": ["Research", "Outline", "First draft", "Rewriting", "Fact-checking & copyediting"],
+    "Fiction": ["Story ideas", "Plot & characters", "Drafting", "Story revisions", "Line editing"],
+    "Photography": ["Concept", "Shot planning", "Capture", "Selection & retouching", "Final adjustments"],
+    "Illustration & design": ["Concept", "Sketches", "Artwork", "Refinements", "Production finish"],
+    "Animation": ["Concept", "Storyboard", "Animation", "Timing & motion revisions", "Compositing"],
+    "Film & video": ["Concept", "Script & shot list", "Filming", "Rough cut", "Finishing"],
+    "Podcast & audio": ["Topic research", "Episode outline", "Recording", "Assembly", "Mix & mastering"],
+    "Music": ["Musical ideas", "Arrangement", "Performance", "Production", "Mix & mastering"],
+    "Software": ["Requirements", "Architecture", "Implementation", "Review & testing", "Release preparation"],
+    "Craft & physical products": ["Concept", "Design", "Fabrication", "Adjustments", "Finishing"],
+    "Academic research": ["Question", "Study design", "Research & drafting", "Revisions", "Proofreading"],
+    "Social media": ["Idea", "Content plan", "Post creation", "Revision", "Final checks"]
+  };
+  function preset(name) {
+    return Object.fromEntries(KEYS.map((key, i) => {
+      const title = PRESETS[name][i];
+      return [key, title ? { name: title, level: null } : { level: null }];
+    }));
+  }
+  function templateFor({ profile, order }) {
+    const stages = {};
+    for (const key of KEYS) {
+      const { name, weight, level, parts } = profile[key];
+      const stage = {};
+      if (name) stage.name = name;
+      if (weight !== void 0) stage.weight = weight;
+      if (level === NA) stage.level = NA;
+      if (parts) stage.parts = parts.map(({ name: name2, share }) => share === void 0 ? { name: name2 } : { name: name2, share });
+      stages[key] = stage;
+    }
+    const template = { templateVersion: VERSION, displayOrder: [...order], stages };
+    readTemplate(template);
+    return template;
+  }
+  function readTemplate(template) {
+    const check2 = (obj, fields2) => {
+      if (!obj || typeof obj !== "object" || Array.isArray(obj) || Object.keys(obj).some((k) => !fields2.includes(k))) throw Error("Invalid task layout in this template.");
+    };
+    check2(template, ["templateVersion", "displayOrder", "stages"]);
+    if (template.templateVersion !== VERSION || !Array.isArray(template.displayOrder)) {
+      throw Error("Use a draft 2 stage template.");
+    }
+    check2(template.stages, KEYS);
+    const profile = structuredClone(template.stages);
+    for (const key of KEYS) {
+      const stage = profile[key];
+      check2(stage, ["weight", "level", "parts", "name"]);
+      if ("level" in stage && stage.level !== NA) throw Error("Templates cannot include ratings.");
+      if ("parts" in stage) {
+        if (!Array.isArray(stage.parts)) throw Error("Invalid task list.");
+        for (const part of stage.parts) {
+          check2(part, ["name", "share"]);
+          part.level = 0;
+        }
+      } else if (stage.level !== NA) stage.level = 0;
+    }
+    const record = {
+      ...blank(),
+      work: "Template",
+      scope: "Layout",
+      selectedLabel: "Human-Created",
+      contribution: "No answers",
+      profile,
+      displayOrder: template.displayOrder
+    };
+    const [error] = issues(record);
+    if (error) throw Error(error.message);
+    for (const stage of Object.values(profile)) {
+      for (const row of stage.parts || [stage]) if (row.level !== NA) row.level = null;
+    }
+    return { profile, order: [...template.displayOrder] };
+  }
+
+  // editor/files.mjs
+  function saveDraft(state2, style2, layout2) {
+    try {
+      const file = new Blob([draftJSON(state2, style2, layout2)], { type: "application/json" });
+      if (file.size > 1024 * 1024) throw Error("Reduce the draft to under 1 MiB to save a file you can import.");
+      confirmEdit(
+        "Save a private draft?",
+        "This file includes unfinished answers and hidden stages. Use Import JSON to resume. Use Export badge for a copy to share.",
+        "Save draft",
+        () => download(file, "bot-to-basics-draft.json")
+      );
+    } catch (error) {
+      show("Check the draft", '<p id="draft-error"></p><button class="primary" data-do="close">Back to editor</button>');
+      byId("draft-error").textContent = error.message;
+    }
+  }
+  function importFile(load, applyTemplate2, loadDraft) {
+    const type = load ? "a disclosure, private draft or stage template" : "a stage template";
+    show("Import JSON", `<p>Open ${type} exported from this editor. Your file stays on this device.</p>
+    <label class="dialog-stack">Choose file<input id="json-file" type="file" accept=".json,application/json"></label>
+    <label>Or paste JSON<textarea id="json-input" rows="6" spellcheck="false" placeholder="Paste your record here"></textarea></label>
+    <div class="actions confirm"><button data-do="close" class="quiet">Cancel</button>
+      <button class="primary" id="load-json">Import</button></div>`);
+    const file = byId("json-file"), input = byId("json-input"), submit = byId("load-json");
+    input.oninput = () => {
+      file.value = "";
+    };
+    file.onchange = () => {
+      if (file.files.length) input.value = "";
+    };
+    submit.onclick = async () => {
+      submit.disabled = true;
+      try {
+        const source = file.files[0];
+        if (source && source.size > 1024 * 1024) throw Error("Choose a JSON file under 1 MiB.");
+        const text2 = source ? await source.text() : input.value;
+        if (byId("load-json") !== submit || !byId("modal").open) return;
+        if (!text2.trim()) throw Error("Choose a JSON file or paste a record first.");
+        if (text2.length > 1024 * 1024) throw Error("This record is too large to edit.");
+        const value = JSON.parse(text2);
+        if (value?.templateVersion) {
+          applyTemplate2(readTemplate(value));
+        } else {
+          if (!load) throw Error("Choose a template file instead of a disclosure.");
+          if (value?.draftVersion) return loadDraft(readDraft(value));
+          const [error] = issues(value);
+          if (error) throw Error(error.message);
+          load(value);
+        }
+      } catch (error) {
+        tell(error instanceof SyntaxError ? "This JSON could not be read. Check the file and try again." : error.message);
+      } finally {
+        submit.disabled = false;
+      }
+    };
+  }
+  function pickTemplate(apply) {
+    show("Stage templates", `<p>Start with names tailored to your medium. You can adjust the stages and add tasks afterward.</p>
+    <label>Type of work<select id="medium">${Object.keys(PRESETS).map((name) => `<option>${name}</option>`).join("")}</select></label>
+    <ol class="guidelist" id="suggested"></ol>
+    <div class="actions"><button class="outline" id="browse-template">Import template</button>
+    <button class="primary" id="apply-template">Use template</button></div>`);
+    const list = byId("medium");
+    const preview2 = () => {
+      const names = PRESETS[list.value];
+      byId("suggested").innerHTML = (names.length ? names : KEYS.map((k) => k[0].toUpperCase() + k.slice(1))).map((name) => `<li>${name}</li>`).join("");
+    };
+    preview2();
+    list.onchange = preview2;
+    byId("apply-template").onclick = () => apply({ profile: preset(list.value), order: [...KEYS] });
+    byId("browse-template").onclick = () => importFile(null, apply);
+  }
+  function saveTemplate(state2) {
+    try {
+      const template = templateFor(state2);
+      confirmEdit("Save stage template?", "The file includes names, order, skipped stages, weights and shares. Check names for private details. Ratings, descriptions and notes are omitted.", "Download template", () => {
+        download(new Blob([JSON.stringify(template, null, 2)], { type: "application/json" }), "bot-to-basics-template.json");
+      });
+    } catch (error) {
+      show("Check the template", '<p id="template-error"></p><button class="primary" data-do="close">Back to editor</button>');
+      byId("template-error").textContent = error.message;
+    }
+  }
+
+  // editor/reader.mjs
+  function bindReader(hasDraft, edit) {
+    const reader = byId("reader");
+    const workspace = byId("workspace");
+    function restore() {
+      if (location.hash.startsWith("#b2b=")) history.replaceState(null, "", location.pathname + location.search);
+      reader.hidden = true;
+      workspace.hidden = byId("import").hidden = false;
+      byId("draft").hidden = !hasDraft();
+      byId("main").focus();
+    }
+    function use(record, style2, layout2) {
+      const replace2 = () => {
+        close();
+        restore();
+        edit(record, style2, layout2);
+      };
+      if (hasDraft()) confirmEdit("Replace your draft?", "This replaces your current work with a copy of the shared disclosure.", "Replace", replace2);
+      else replace2();
+    }
+    function route() {
+      if (!location.hash.startsWith("#b2b=")) {
+        if (!reader.hidden) restore();
+        return;
+      }
+      close();
+      workspace.hidden = byId("import").hidden = byId("draft").hidden = true;
+      reader.hidden = false;
+      const back = hasDraft() ? "Return to your draft" : "Create your own";
+      try {
+        const { record, style: style2, layout: layout2 } = readLink(location.hash);
+        reader.innerHTML = `<h1>AI disclosure</h1><p>This creator describes how their work was made.</p>
+        ${embed(record, style2, false, layout2)}
+        <div class="actions"><button id="edit-copy" class="outline">Edit a copy</button>
+        <button class="primary" id="new-badge">${back}</button></div>`;
+        byId("edit-copy").onclick = () => use(record, style2, layout2);
+      } catch {
+        reader.innerHTML = `<div class="paper"><h1>Link unavailable</h1><p>This disclosure is incomplete or uses an unsupported format. Ask the creator for the original JSON file.</p><button class="primary" id="new-badge">${back}</button></div>`;
+      }
+      byId("new-badge").onclick = restore;
+      byId("main").focus();
+    }
+    window.addEventListener("hashchange", route);
+    route();
+  }
+
+  // editor/app.mjs
+  var root = document.documentElement;
+  var container = byId("stages");
+  var preview = byId("preview");
+  var problems2 = byId("problems");
+  var state = fromRecord(blank());
+  var style = "light";
+  var layout = "card";
+  var dirty = false;
+  var attempted = false;
+  var fields = document.querySelectorAll("[data-field]");
+  for (const el of document.querySelectorAll("[data-icon]")) el.innerHTML = icon(el.dataset.icon);
+  byId("choices").innerHTML = LABELS.map(
+    ([name], i) => `<label title="${escape(LABELS[i][1])}"><input type="radio" id="label-${i}" name="classification" value="${name}" aria-describedby="definition">${portrait(i)}<span>${name}</span></label>`
+  ).join("");
+  function theme(dark) {
+    root.dataset.mode = dark ? "dark" : "light";
+    byId("logo").innerHTML = wordmark(root.dataset.mode, 206);
+    byId("footer-logo").innerHTML = wordmark(root.dataset.mode, 110);
+    const button2 = byId("theme");
+    button2.innerHTML = icon(dark ? "sun" : "moon");
+    button2.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    button2.setAttribute("aria-label", button2.title);
+  }
+  theme(matchMedia("(prefers-color-scheme: dark)").matches);
+  function changed(edit = true) {
+    if (edit) dirty = true;
+    byId("reset").hidden = !dirty;
+    byId("draft").hidden = !dirty;
+    byId("jump").hidden = !state.detailed;
+    const record = toRecord(state);
+    const open = preview.querySelector("details")?.open;
+    const scroll = preview.querySelector(".bot2basics")?.scrollTop || 0;
+    preview.dataset.layout = layout;
+    preview.dataset.style = style;
+    byId("line-help").hidden = layout !== "line";
+    preview.innerHTML = embed(record, style, false, layout);
+    if (record.profile) refreshWeights(record.profile);
+    const details = preview.querySelector("details");
+    if (open && details) details.open = true;
+    const card = preview.querySelector(".bot2basics");
+    if (layout === "line" || !record.profile) card.tabIndex = 0;
+    card.scrollTop = scroll;
+    if (attempted) errorsFor(record);
+  }
+  function draw(focus, edit = true) {
+    container.hidden = !state.detailed;
+    container.innerHTML = state.detailed ? stagesView(state) : "";
+    changed(edit);
+    if (focus) byId(focus)?.focus();
+  }
+  function describe() {
+    byId("definition").textContent = LABELS.find(([name]) => name === state.base.selectedLabel)?.[1] || "Choose the label that best describes who made the creative decisions.";
+  }
+  function sync(isNew = false) {
+    dirty = !isNew;
+    attempted = false;
+    clearErrors();
+    for (const el of fields) el.value = state.base[el.dataset.field] || "";
+    byId("notes").hidden = !state.base.note;
+    byId("add-note").hidden = !!state.base.note;
+    for (const el of document.querySelectorAll('input[type="radio"]')) {
+      el.checked = el.value === { classification: state.base.selectedLabel, style, layout, mode: state.detailed ? "detailed" : "quick" }[el.name];
+    }
+    describe();
+    preview.replaceChildren();
+    draw(null, false);
+  }
+  function replace(record, isNew = false, draft = null) {
+    function load() {
+      close();
+      state = draft?.state || fromRecord(record);
+      style = draft?.style || "light";
+      layout = draft?.layout || "card";
+      sync(isNew);
+      window.scrollTo(0, 0);
+      byId("work").focus({ preventScroll: true });
+      notify(isNew ? "New disclosure." : draft ? "Private draft restored." : "Disclosure loaded. You can edit every field.");
+    }
+    if (dirty) confirmEdit("Replace this disclosure?", "The current work and all stage answers will be cleared.", "Replace", load);
+    else load();
+  }
+  function applyTemplate(layout2) {
+    const apply = () => {
+      close();
+      Object.assign(state, layout2, { detailed: true });
+      document.querySelector('[name="mode"][value="detailed"]').checked = true;
+      draw("stages");
+      notify("Template applied. Rate the new stages.");
+    };
+    if (JSON.stringify(state.profile) !== JSON.stringify(freshProfile()) || state.order.join() !== KEYS.join()) {
+      confirmEdit("Replace production stages?", "This replaces all stage names, weights and ratings. Your work details and label will stay.", "Use template", apply);
+    } else apply();
+  }
+  for (const el of fields) {
+    el.oninput = () => {
+      state.base[el.dataset.field] = el.value;
+      changed();
+    };
+  }
+  document.addEventListener("change", (event) => {
+    const { name, value } = event.target;
+    if (name === "classification") {
+      state.base.selectedLabel = value;
+      describe();
+      changed();
+    } else if (name === "mode") {
+      state.detailed = value === "detailed";
+      draw(null, false);
+      notify(state.detailed ? "Rate the production stages below." : "Quick badge selected. Stage answers are kept here and omitted from exports.");
+    } else if (name === "style") {
+      style = value;
+      changed(false);
+    } else if (name === "layout") {
+      layout = value;
+      preview.replaceChildren();
+      changed(false);
+    }
+  });
+  bindStages({ container, state: () => state, draw, changed, confirm: confirmEdit, ask, notify });
+  function exportBadge() {
+    attempted = true;
+    const record = toRecord(state);
+    if (errorsFor(record)) {
+      problems2.focus();
+      notify("Check the highlighted fields before exporting.");
+      return;
+    }
+    showExport(record, style, layout);
+  }
+  function expand() {
+    show("Badge preview", `<button class="link" data-do="toggle-layout">Switch to ${layout === "card" ? "one line" : "card"}</button>
+    <div class="enlarged">${embed(toRecord(state), style, false, layout)}</div>
+    <div class="actions confirm"><button class="outline" data-do="close">Back to editor</button><button class="primary" data-do="preview-export">Export badge</button></div>`);
+  }
+  function removeNote() {
+    delete state.base.note;
+    byId("note").value = "";
+    byId("notes").hidden = true;
+    byId("add-note").hidden = false;
+    byId("add-note").focus();
+    changed();
+  }
+  var actions2 = {
+    close,
+    theme: () => theme(root.dataset.mode !== "dark"),
+    reset: () => replace(blank(), true),
+    guide: () => guide(),
+    scale: () => guide("scale"),
+    scope: () => guide("scope"),
+    import: () => importFile(replace, applyTemplate, (draft) => replace(null, false, draft)),
+    draft: () => saveDraft(state, style, layout),
+    jump: () => {
+      container.focus({ preventScroll: true });
+      container.scrollIntoView({ block: "start" });
+    },
+    examples: () => chooseExample(EXAMPLES, replace),
+    templates: () => pickTemplate(applyTemplate),
+    "save-template": () => saveTemplate(state),
+    balance: () => confirmEdit("Divide weights evenly?", "Distribute 100 whole percentage points across applicable stages.", "Divide evenly", () => {
+      distribute(state.profile, true);
+      draw("weights");
+    }),
+    note: () => {
+      byId("notes").hidden = false;
+      byId("add-note").hidden = true;
+      byId("note").focus();
+    },
+    "remove-note": () => state.base.note?.trim() ? confirmEdit("Remove your note?", "The note text will be cleared.", "Remove", removeNote) : removeNote(),
+    expand,
+    "toggle-layout": () => {
+      document.querySelector("[name=layout]:not(:checked)").click();
+      expand();
+      document.querySelector("[data-do=toggle-layout]").focus();
+    },
+    "preview-export": () => {
+      close();
+      exportBadge();
+    },
+    export: exportBadge
+  };
+  document.addEventListener("click", (event) => {
+    const button2 = event.target.closest("button");
+    if (!button2) return;
+    actions2[button2.dataset.do]?.();
+  });
+  document.querySelector(".skip").addEventListener("click", (event) => {
+    event.preventDefault();
+    byId("main").focus();
+  });
+  window.addEventListener("beforeunload", (event) => {
+    if (dirty) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  });
+  sync(true);
+  bindReader(() => dirty, (record, themeName, badgeLayout = "card") => {
+    style = themeName;
+    layout = badgeLayout;
+    state = fromRecord(record);
+    sync();
+    byId("work").focus();
+  });
+})();
+
+</script>
+</body>
+</html>
